@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0B1120; color: #F8FAFC;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 78% 28%, rgba(56,189,248,0.10), transparent 44%),
+      radial-gradient(circle at 22% 76%, rgba(245,158,11,0.09), transparent 48%),
+      linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  }
+  .frame {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 58px 84px 96px 84px;
+    display: flex; flex-direction: column;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 18px; border-bottom: 1px solid rgba(148,163,184,0.22);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 14px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 20px; letter-spacing: 2.5px; color: #F59E0B; font-weight: 700;
+  }
+  .brand-mark { width: 16px; height: 16px; background: #F59E0B; border-radius: 3px; }
+  .pill {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 18px; letter-spacing: 1.5px;
+    padding: 8px 18px; border-radius: 999px;
+    border: 1.5px solid rgba(56,189,248,0.55);
+    background: rgba(56,189,248,0.10); color: #7DD3FC; font-weight: 600;
+  }
+  .pill-amber { border-color: rgba(245,158,11,0.65); background: rgba(245,158,11,0.12); color: #FCD34D; }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .kicker {
+    font-family: Consolas, monospace; font-size: 20px; letter-spacing: 3px;
+    color: #38BDF8; font-weight: 700; text-transform: uppercase;
+  }
+  h1.hero { font-size: 74px; line-height: 1.07; font-weight: 800; letter-spacing: -1.5px; max-width: 1500px; }
+  h1.title { font-size: 56px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+  .amber { color: #F59E0B; } .cyan { color: #38BDF8; } .muted { color: #94A3B8; } .green { color: #34D399; } .red { color: #F87171; }
+  .sub { font-size: 30px; line-height: 1.38; color: #CBD5E1; max-width: 1450px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
+  .card {
+    background: rgba(17,24,39,0.88);
+    border: 1.5px solid rgba(148,163,184,0.22);
+    border-radius: 16px; padding: 34px 36px;
+  }
+  .card-amber { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.06); }
+  .card-cyan { border-color: rgba(56,189,248,0.55); background: rgba(56,189,248,0.06); }
+  .card-red { border-color: rgba(248,113,113,0.5); background: rgba(248,113,113,0.06); }
+  .card h3 { font-size: 28px; margin-bottom: 14px; font-weight: 700; }
+  .big-num { font-family: Consolas, monospace; font-size: 68px; font-weight: 800; line-height: 1; }
+  .stat-label { font-size: 22px; color: #94A3B8; margin-top: 10px; line-height: 1.35; }
+  .footer {
+    position: absolute; bottom: 32px; left: 84px; right: 84px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: Consolas, monospace; font-size: 16px; color: #64748B; letter-spacing: 1px;
+  }
+  .progress-track { width: 320px; height: 6px; background: rgba(148,163,184,0.2); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #38BDF8); }
+</style></head><body>
+  <div class="bg-grid"></div>
+  <div class="frame">
+    <div class="topbar">
+      <div class="brand"><div class="brand-mark"></div>THE BOTTLENECK LEDGER &middot; CH 08 / 10</div>
+      <div class="pill ">SHATTERING A 50-YEAR LIMIT</div>
+    </div>
+    <div class="main">
+      <div class="kicker">SOLID SILICA vs. HOLLOW-CORE DNANF</div>
+      <h1 class="title">Guiding Light Through <span class="green">Pure Air</span> Instead of Glass</h1>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="card card-red">
+          <h3 class="red">Legacy Solid Silica (SMF-28)</h3>
+          <div class="big-num red" style="margin:12px 0;">~0.14 dB/km</div>
+          <p class="stat-label" style="font-size:24px;color:#E2E8F0;">Rayleigh scattering floor at 1,550 nm</p>
+          <div style="margin-top:26px;font-size:24px;color:#CBD5E1;">Refractive index: <strong>n &approx; 1.45</strong></div>
+          <div style="margin-top:10px;font-size:24px;color:#CBD5E1;">Propagation delay: <strong class="red">~5.0 &mu;s / km</strong></div>
+        </div>
+        <div class="card" style="border-color:#34D399;background:rgba(52,211,153,0.08);">
+          <h3 class="green">Microsoft DNANF Hollow-Core Fiber</h3>
+          <div class="big-num green" style="margin:12px 0;">0.091 dB/km</div>
+          <p class="stat-label" style="font-size:24px;color:#E2E8F0;">&lt;0.2 dB/km across 66 THz bandwidth</p>
+          <div style="margin-top:26px;font-size:24px;color:#CBD5E1;">Speed vs silica: <strong class="green">+30% to +47% faster</strong></div>
+          <div style="margin-top:10px;font-size:24px;color:#CBD5E1;">Latency: <strong class="green">~3.3&ndash;3.5 &mu;s/km (&minus;33%)</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>SOURCE: Microsoft Research · Azure Fiber · Network World</span>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span>EP 01</span>
+      <div class="progress-track"><div class="progress-fill" style="width:84%"></div></div>
+    </div>
+  </div>
+</body></html>

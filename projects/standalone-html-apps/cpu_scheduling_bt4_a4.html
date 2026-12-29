@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPU Scheduling — BT Level 4 (50 Questions)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 13pt;
+      line-height: 1.45;
+    }
+    .page {
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 18mm 16mm;
+      background: #ffffff;
+      border: 1px solid #000000;
+    }
+    header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 18pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .meta {
+      font-size: 10.5pt;
+      margin: 2px 0;
+    }
+    .question {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #cccccc;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .q-header {
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .q-tag {
+      font-size: 9.5pt;
+      font-weight: normal;
+      margin-left: 6px;
+    }
+    .options {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .options li {
+      margin: 5px 0;
+    }
+    .options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .options input[type="checkbox"] {
+      margin-top: 4px;
+      width: 15px;
+      height: 15px;
+      accent-color: #000000;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .export-section {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 2px solid #000000;
+      text-align: center;
+    }
+    .export-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 12pt;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .export-status {
+      margin-top: 8px;
+      font-size: 10pt;
+    }
+    @media print {
+      body { padding: 0; }
+      .page { border: none; width: 100%; padding: 10mm; }
+      .export-section { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>CPU Scheduling — BT Level 4 (Analyse)</h1>
+      <p class="meta">Total Questions: 50 | Format: MCQ / MSQ (Select with Checkboxes)</p>
+      <p class="meta">Bloom's Taxonomy Level 4 — University Standard Question Sheet (A4 Printable)</p>
+    </header>
+    <form id="quiz-form">
+    <section class="question" data-q="Q1" data-type="MSQ" data-diff="Challenging" data-concept="Mode Switching vs. Process Switching">
+      <div class="q-header">Q1. Let t1 be the time required for a User-to-Kernel mode switch and t2 be the time required for a full process switch (context switch) between two running user processes. Which of the following statements accurately analyse why t2 > t1 and when a timer interrupt avoids a full process switch? <span class="q-tag">[MSQ | Challenging | Mode Switching vs. Process Switching]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q1" value="A" /> <span><strong>A)</strong> A full process switch includes mode shifting plus saving/loading PCBs, CPU registers, and memory context.</span></label></li>
+        <li><label><input type="checkbox" name="Q1" value="B" /> <span><strong>B)</strong> A timer interrupt triggers a mode switch to the kernel, but if the OS decides to keep running the same process, no full process switch occurs.</span></label></li>
+        <li><label><input type="checkbox" name="Q1" value="C" /> <span><strong>C)</strong> A mode switch always flushes the entire Ready Queue and reloads the dispatcher from secondary storage.</span></label></li>
+        <li><label><input type="checkbox" name="Q1" value="D" /> <span><strong>D)</strong> User-to-Kernel mode switching executes purely in user mode via library routines.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q2" data-type="MSQ" data-diff="Very Difficult" data-concept="Schedule Length, Overhead & Concurrent I/O">
+      <div class="q-header">Q2. In a single-CPU system with dispatcher overhead d = 2 ms (charged only when loading a PCB onto the CPU), 3 processes complete 12 CPU-to-I/O transitions in total. The Gantt chart shows schedule length L = 94 ms, sum of CPU bursts = 62 ms, and sum of I/O bursts = 110 ms. Which deductions are valid? <span class="q-tag">[MSQ | Very Difficult | Schedule Length, Overhead & Concurrent I/O]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q2" value="A" /> <span><strong>A)</strong> Total scheduling overhead for the 12 loads is 24 ms (12 x 2 ms), leaving 8 ms of CPU idleness (94 - 62 - 24).</span></label></li>
+        <li><label><input type="checkbox" name="Q2" value="B" /> <span><strong>B)</strong> Having sum(IOBT) = 110 ms > L = 94 ms does NOT indicate an error because multiple I/O operations can run concurrently across separate I/O devices.</span></label></li>
+        <li><label><input type="checkbox" name="Q2" value="C" /> <span><strong>C)</strong> The trace is impossible because IOBT must always be strictly less than the sum of CPU burst times.</span></label></li>
+        <li><label><input type="checkbox" name="Q2" value="D" /> <span><strong>D)</strong> The CPU spent 62 ms executing useful instructions, 24 ms on PCB loading overhead, and 8 ms idle.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q3" data-type="MCQ" data-diff="Very Difficult" data-concept="LTS, MTS & STS Interactions">
+      <div class="q-header">Q3. In a 7-state process transition diagram, CPU utilization drops below 15% despite 40 processes residing in main memory (mostly waiting in the Blocked state). Which scheduler interaction best diagnoses the cause and restores CPU efficiency without terminating any process? <span class="q-tag">[MCQ | Very Difficult | LTS, MTS & STS Interactions]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q3" value="A" /> <span><strong>A)</strong> The LTS admitted too many I/O-bound processes; the MTS should swap out some Blocked processes to Suspend-Blocked to free RAM, allowing the LTS/MTS to bring Ready processes in for the STS.</span></label></li>
+        <li><label><input type="checkbox" name="Q3" value="B" /> <span><strong>B)</strong> The STS should increase the degree of multiprogramming by moving terminated processes back to Ready.</span></label></li>
+        <li><label><input type="checkbox" name="Q3" value="C" /> <span><strong>C)</strong> The dispatcher must bypass the Ready Queue and run Blocked processes directly on the CPU.</span></label></li>
+        <li><label><input type="checkbox" name="Q3" value="D" /> <span><strong>D)</strong> The LTS should stop using DMA and disable the timer interrupt.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q4" data-type="MSQ" data-diff="Expert" data-concept="Combinatorics of Non-Preemptive Schedules">
+      <div class="q-header">Q4. An engineer claims: 'For any non-preemptive single-CPU schedule of n CPU-only processes arriving at t=0 with zero overhead (d=0), there are exactly n! distinct schedules, and every distinct permutation yields a different average waiting time.' Which analyses expose the flaws in this claim? <span class="q-tag">[MSQ | Expert | Combinatorics of Non-Preemptive Schedules]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q4" value="A" /> <span><strong>A)</strong> If two processes have identical burst times (e.g., P1: BT=4, P2: BT=4), swapping them produces a different permutation order with the exact same average waiting time.</span></label></li>
+        <li><label><input type="checkbox" name="Q4" value="B" /> <span><strong>B)</strong> The number of orderings of n distinct processes is n!, so that first part holds when all processes are ready at t=0.</span></label></li>
+        <li><label><input type="checkbox" name="Q4" value="C" /> <span><strong>C)</strong> Reversing the order of two processes with different burst times always leaves average waiting time unchanged.</span></label></li>
+        <li><label><input type="checkbox" name="Q4" value="D" /> <span><strong>D)</strong> Average waiting time depends strictly on the sequence of burst lengths, not on process IDs.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q5" data-type="MCQ" data-diff="Challenging" data-concept="Waiting Time Formula with Overhead">
+      <div class="q-header">Q5. In the lifecycle formula WT = TAT - (BT + IOBT + n * d) (where d is the PCB load cost), what does 'n' count, and why does the formula break if Round Robin preempts a process mid-burst? <span class="q-tag">[MCQ | Challenging | Waiting Time Formula with Overhead]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q5" value="A" /> <span><strong>A)</strong> n counts the number of times a process is scheduled/loaded onto the CPU; Round Robin increases n whenever a process is preempted and later reloaded, so n no longer equals the fixed number of CPU bursts.</span></label></li>
+        <li><label><input type="checkbox" name="Q5" value="B" /> <span><strong>B)</strong> n counts the total number of processes in the system; Round Robin sets d = 0.</span></label></li>
+        <li><label><input type="checkbox" name="Q5" value="C" /> <span><strong>C)</strong> n counts the number of I/O devices; Round Robin disables I/O operations.</span></label></li>
+        <li><label><input type="checkbox" name="Q5" value="D" /> <span><strong>D)</strong> n counts the number of clock ticks in the Ready Queue; the formula never breaks under Round Robin.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q6" data-type="MSQ" data-diff="Very Difficult" data-concept="Throughput, Overhead % & Schedule Length Invariance">
+      <div class="q-header">Q6. Two systems run the same 4 processes arriving at t=0 with PCB load cost d = 1 ms and no idle gaps. System X runs <P1, P2, P3, P4> while System Y runs <P4, P3, P2, P1>. Which statements hold? <span class="q-tag">[MSQ | Very Difficult | Throughput, Overhead % & Schedule Length Invariance]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q6" value="A" /> <span><strong>A)</strong> Both systems have the exact same schedule length L = sum(BT) + 4d.</span></label></li>
+        <li><label><input type="checkbox" name="Q6" value="B" /> <span><strong>B)</strong> Both systems have the exact same throughput (4 / L) and the exact same CPU overhead percentage (4d / L * 100).</span></label></li>
+        <li><label><input type="checkbox" name="Q6" value="C" /> <span><strong>C)</strong> Average Turnaround Time (TAT) generally differs between System X and System Y because shorter jobs placed earlier reduce cumulative waiting time.</span></label></li>
+        <li><label><input type="checkbox" name="Q6" value="D" /> <span><strong>D)</strong> System Y always achieves strictly higher throughput than System X.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q7" data-type="MCQ" data-diff="Very Difficult" data-concept="Schedule Length Reference Frame & Idleness">
+      <div class="q-header">Q7. For FCFS with P1(AT=5, BT=2), P2(AT=3, BT=1), and P3(AT=8, BT=4), a student computes L = 12 - 3 = 9 and % Idleness = 2/9 (22.2%), while the course notes start from t=0 and get % Idleness = 5/12 (41.7%). What accounts for this discrepancy? <span class="q-tag">[MCQ | Very Difficult | Schedule Length Reference Frame & Idleness]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q7" value="A" /> <span><strong>A)</strong> Starting from t=0 counts the initial 3 ms before the first arrival (P2 at t=3) as idle time and adds 3 ms to L; starting from min(AT_i)=3 excludes that pre-arrival gap.</span></label></li>
+        <li><label><input type="checkbox" name="Q7" value="B" /> <span><strong>B)</strong> The student forgot to add P3's burst time to the denominator.</span></label></li>
+        <li><label><input type="checkbox" name="Q7" value="C" /> <span><strong>C)</strong> FCFS cannot have idle gaps between t=0 and t=12.</span></label></li>
+        <li><label><input type="checkbox" name="Q7" value="D" /> <span><strong>D)</strong> The course notes mistakenly counted P1's burst time as idle time.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q8" data-type="MCQ" data-diff="Very Difficult" data-concept="Boundary Condition: IOBT = 0">
+      <div class="q-header">Q8. Process P1 has <BT=3, IOBT=5, BT=2> (AT=0) and P2 has <BT=6, IOBT=0, BT=4> (AT=0), with d=0 under FCFS. What structural difference arises depending on how the OS treats 'IOBT = 0' on P2? <span class="q-tag">[MCQ | Very Difficult | Boundary Condition: IOBT = 0]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q8" value="A" /> <span><strong>A)</strong> If IOBT=0 is treated as an immediate return to the back of the Ready Queue, P2 yields to any waiting process (like P1's second burst) before running BT=4; if treated as a non-blocking continuation, P2 holds the CPU for all 10 ms straight.</span></label></li>
+        <li><label><input type="checkbox" name="Q8" value="B" /> <span><strong>B)</strong> P2 terminates immediately after BT=6 and never executes BT=4.</span></label></li>
+        <li><label><input type="checkbox" name="Q8" value="C" /> <span><strong>C)</strong> P1 is forced to wait until P2 finishes even when P2 enters I/O for 5 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q8" value="D" /> <span><strong>D)</strong> Both interpretations always produce the exact same completion times for P1 and P2.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q9" data-type="MCQ" data-diff="Expert" data-concept="Arrival Rate, Service Rate & Stability Threshold">
+      <div class="q-header">Q9. A single-CPU system admits 12 processes/minute (average inter-arrival 5 s), each needing 4.5 s of CPU service time. What happens when switching overhead becomes 0.6 s per process, and what is the exact stability threshold for overhead? <span class="q-tag">[MCQ | Expert | Arrival Rate, Service Rate & Stability Threshold]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q9" value="A" /> <span><strong>A)</strong> At 0.6 s overhead, total work per process is 5.1 s (> 5 s), so utilization exceeds 100% and the system becomes unstable; the exact threshold is 0.5 s per process.</span></label></li>
+        <li><label><input type="checkbox" name="Q9" value="B" /> <span><strong>B)</strong> At 0.6 s overhead, CPU utilization drops to 90%, and the threshold is 1.0 s.</span></label></li>
+        <li><label><input type="checkbox" name="Q9" value="C" /> <span><strong>C)</strong> Overhead does not affect stability; the threshold is infinite.</span></label></li>
+        <li><label><input type="checkbox" name="Q9" value="D" /> <span><strong>D)</strong> At 0.6 s overhead, utilization is exactly 100%, and the threshold is 0.6 s.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q10" data-type="MSQ" data-diff="Challenging" data-concept="CPU-Bound vs. I/O-Bound Workload Mix">
+      <div class="q-header">Q10. Which of the following correctly analyse why a multiprogrammed OS requires a mix of CPU-bound and I/O-bound processes? <span class="q-tag">[MSQ | Challenging | CPU-Bound vs. I/O-Bound Workload Mix]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q10" value="A" /> <span><strong>A)</strong> CPU-bound processes exhibit long CPU bursts and little I/O; running only them leaves I/O devices largely idle.</span></label></li>
+        <li><label><input type="checkbox" name="Q10" value="B" /> <span><strong>B)</strong> I/O-bound processes exhibit short CPU bursts followed by long I/O waits; running only them leaves the CPU frequently idle while all processes wait in the Blocked Queue.</span></label></li>
+        <li><label><input type="checkbox" name="Q10" value="C" /> <span><strong>C)</strong> Mixing both lets CPU-bound jobs execute while I/O-bound jobs perform I/O, raising combined CPU and I/O utilization.</span></label></li>
+        <li><label><input type="checkbox" name="Q10" value="D" /> <span><strong>D)</strong> A pure mix of I/O-bound processes always guarantees 100% CPU utilization on a single core.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q11" data-type="MCQ" data-diff="Very Difficult" data-concept="CPU Utilization with Parallel I/O">
+      <div class="q-header">Q11. Two processes P1 and P2 both alternate 10 ms CPU bursts with 90 ms I/O bursts (arriving at t=0, parallel I/O devices). Which scheduling strategy yields the LOWEST steady-state CPU utilization over a long run? <span class="q-tag">[MCQ | Very Difficult | CPU Utilization with Parallel I/O]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q11" value="A" /> <span><strong>A)</strong> Round Robin with a small quantum (e.g., q = 5 ms) can delay completion slightly via interleaving, whereas non-preemptive FCFS/Priority lets P1 finish and start its 90 ms I/O immediately while P2 uses the CPU—Wait: actually, with q=5 ms both finish their 10 ms CPU by t=20 ms, delaying the start of P1's I/O from t=10 to t=15 (still 20% CPU busy per 100 ms cycle, or lower over finite windows).</span></label></li>
+        <li><label><input type="checkbox" name="Q11" value="B" /> <span><strong>B)</strong> Preemptive SRTF always reduces CPU utilization to 0%.</span></label></li>
+        <li><label><input type="checkbox" name="Q11" value="C" /> <span><strong>C)</strong> Static Priority (P1 > P2) blocks P2's I/O forever.</span></label></li>
+        <li><label><input type="checkbox" name="Q11" value="D" /> <span><strong>D)</strong> FCFS causes a convoy effect because both bursts are 10 ms.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q12" data-type="MSQ" data-diff="Very Difficult" data-concept="Concurrent vs. Single Shared I/O Device">
+      <div class="q-header">Q12. Three processes run FCFS (d=0): P1(AT=0, <3,5,3>), P2(AT=2, <3,10,2>), P3(AT=3, <1,3,5>). Comparing a multi-I/O device system vs. a single shared I/O device system, which statements are true? <span class="q-tag">[MSQ | Very Difficult | Concurrent vs. Single Shared I/O Device]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q12" value="A" /> <span><strong>A)</strong> With a single shared I/O device, processes cannot overlap their IOBTs; P2 and P3 queue behind P1 in the Block Queue.</span></label></li>
+        <li><label><input type="checkbox" name="Q12" value="B" /> <span><strong>B)</strong> The extra delay spent waiting in the single I/O device queue is I/O queueing delay, distinct from Ready Queue CPU waiting time.</span></label></li>
+        <li><label><input type="checkbox" name="Q12" value="C" /> <span><strong>C)</strong> Completion times in the single-device system are always strictly less than or equal to the multi-device system.</span></label></li>
+        <li><label><input type="checkbox" name="Q12" value="D" /> <span><strong>D)</strong> In a multi-I/O device system, P1's 5 ms I/O and P2's 10 ms I/O can progress in parallel.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q13" data-type="MSQ" data-diff="Expert" data-concept="Multi-Phase IOBT/BT Lifecycles & Overhead">
+      <div class="q-header">Q13. Three processes arrive at t=0 with IOBT-first lifecycles (20%-70%-10% split): P1<2,7,1>, P2<4,14,2>, P3<6,21,3> with concurrent I/O and d=1 ms vs d=0 ms. Which statements hold? <span class="q-tag">[MSQ | Expert | Multi-Phase IOBT/BT Lifecycles & Overhead]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q13" value="A" /> <span><strong>A)</strong> Increasing the CPU-bound middle burst fraction lowers the percentage of CPU time spent on switching overhead (overhead / L).</span></label></li>
+        <li><label><input type="checkbox" name="Q13" value="B" /> <span><strong>B)</strong> Longer CPU-bound middle bursts simultaneously increase the average waiting time of short I/O-bound jobs waiting behind them in FCFS.</span></label></li>
+        <li><label><input type="checkbox" name="Q13" value="C" /> <span><strong>C)</strong> Setting d=1 ms leaves the total schedule length L identical to d=0 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q13" value="D" /> <span><strong>D)</strong> The initial IOBT phase means the CPU is idle at t=0 until P1 finishes its 2 ms I/O.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q14" data-type="MCQ" data-diff="Challenging" data-concept="FCFS Convoy Effect">
+      <div class="q-header">Q14. Under FCFS, P1 arrives at t=0 with BT=50 ms, and P2..P5 arrive at t=1,2,3,4 ms each with BT=2 ms. What happens to the average waiting time if P1 had instead arrived at t=5 ms (after P2..P5)? <span class="q-tag">[MCQ | Challenging | FCFS Convoy Effect]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q14" value="A" /> <span><strong>A)</strong> The Convoy Effect vanishes: P2..P5 finish before P1 starts, dramatically slashing average waiting time from ~49.6 ms down to ~1.6 ms (roughly a 97% reduction).</span></label></li>
+        <li><label><input type="checkbox" name="Q14" value="B" /> <span><strong>B)</strong> Average waiting time stays identical because the sum of burst times is unchanged.</span></label></li>
+        <li><label><input type="checkbox" name="Q14" value="C" /> <span><strong>C)</strong> Average waiting time increases because P1 has to wait 8 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q14" value="D" /> <span><strong>D)</strong> The CPU becomes idle for 50 ms at t=0.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q15" data-type="MCQ" data-diff="Very Difficult" data-concept="Tie-Breaking Mechanics in FCFS">
+      <div class="q-header">Q15. P1(AT=4, BT=8) and P2(AT=4, BT=2) arrive simultaneously while P0 runs until t=6 under FCFS. If the tie-breaker is reversed from 'Lower PID wins' to 'Higher PID wins', what changes? <span class="q-tag">[MCQ | Very Difficult | Tie-Breaking Mechanics in FCFS]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q15" value="A" /> <span><strong>A)</strong> P2 runs first (6 to 8) and P1 runs second (8 to 16), reducing average WT and TAT while leaving total CPU utilization and schedule length L unchanged.</span></label></li>
+        <li><label><input type="checkbox" name="Q15" value="B" /> <span><strong>B)</strong> P1's waiting time decreases from 2 ms to 0 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q15" value="C" /> <span><strong>C)</strong> Total schedule length L decreases by 6 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q15" value="D" /> <span><strong>D)</strong> CPU utilization doubles.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q16" data-type="MCQ" data-diff="Very Difficult" data-concept="FCFS Idle-Gap Analysis">
+      <div class="q-header">Q16. In an FCFS trace, WT(P1)=0 and subsequent processes have strictly positive waiting times, EXCEPT P4 which has WT(P4)=0 despite arriving after P1, P2, P3. Which inequality explains this? <span class="q-tag">[MCQ | Very Difficult | FCFS Idle-Gap Analysis]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q16" value="A" /> <span><strong>A)</strong> AT(P4) >= CT(P3), meaning the CPU was idle (or became idle right as P4 arrived) immediately before P4 started.</span></label></li>
+        <li><label><input type="checkbox" name="Q16" value="B" /> <span><strong>B)</strong> BT(P4) < BT(P3), so P4 preempted P3.</span></label></li>
+        <li><label><input type="checkbox" name="Q16" value="C" /> <span><strong>C)</strong> AT(P4) < AT(P1), so P4 entered the front of the queue.</span></label></li>
+        <li><label><input type="checkbox" name="Q16" value="D" /> <span><strong>D)</strong> WT(P4) = TAT(P4) + BT(P4) = 0.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q17" data-type="MCQ" data-diff="Expert" data-concept="FCFS vs. Non-Preemptive LCFS">
+      <div class="q-header">Q17. If an OS replaces FCFS with non-preemptive LCFS (Last-Come, First-Served) on a continuous stream of processes arriving every 3 ms with alternating bursts of 2 ms and 5 ms, what occurs? <span class="q-tag">[MCQ | Expert | FCFS vs. Non-Preemptive LCFS]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q17" value="A" /> <span><strong>A)</strong> Non-preemptive LCFS can starve older processes sitting at the back of the queue whenever new arrivals keep entering before the CPU finishes the current burst (avg BT = 3.5 ms > 3 ms arrival interval).</span></label></li>
+        <li><label><input type="checkbox" name="Q17" value="B" /> <span><strong>B)</strong> FCFS starves older processes while LCFS guarantees strict bounded waiting.</span></label></li>
+        <li><label><input type="checkbox" name="Q17" value="C" /> <span><strong>C)</strong> Both FCFS and LCFS execute jobs in the exact same order.</span></label></li>
+        <li><label><input type="checkbox" name="Q17" value="D" /> <span><strong>D)</strong> Neither can ever build up a queue because avg BT < arrival interval.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q18" data-type="MCQ" data-diff="Challenging" data-concept="SJF vs. SRTF Decision Points">
+      <div class="q-header">Q18. For P1(AT=0, BT=8) and P2(AT=1, BT=2), why does non-preemptive SJF run P1 until t=8 whereas SRTF switches to P2 at t=1? <span class="q-tag">[MCQ | Challenging | SJF vs. SRTF Decision Points]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q18" value="A" /> <span><strong>A)</strong> SJF only evaluates Ready Queue burst times when the CPU becomes free; SRTF re-evaluates on every new arrival and preempts if the newcomer's BT is strictly less than the running process's remaining BT (2 < 7).</span></label></li>
+        <li><label><input type="checkbox" name="Q18" value="B" /> <span><strong>B)</strong> SJF compares arrival times instead of burst times.</span></label></li>
+        <li><label><input type="checkbox" name="Q18" value="C" /> <span><strong>C)</strong> SRTF always kills P1 permanently when P2 arrives.</span></label></li>
+        <li><label><input type="checkbox" name="Q18" value="D" /> <span><strong>D)</strong> SJF cannot handle processes with AT > 0.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q19" data-type="MCQ" data-diff="Very Difficult" data-concept="Remaining vs. Original BT in SRTF">
+      <div class="q-header">Q19. For P1(AT=0, BT=5), P2(AT=1, BT=4), and P3(AT=2, BT=2), why does SRTF NOT preempt P1 at t=1 when P2 arrives? <span class="q-tag">[MCQ | Very Difficult | Remaining vs. Original BT in SRTF]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q19" value="A" /> <span><strong>A)</strong> At t=1, P1's remaining burst time is 5 - 1 = 4 ms, which equals P2's BT (4 ms); SRTF only preempts on a strictly shorter remaining time.</span></label></li>
+        <li><label><input type="checkbox" name="Q19" value="B" /> <span><strong>B)</strong> SRTF cannot preempt before t=2.</span></label></li>
+        <li><label><input type="checkbox" name="Q19" value="C" /> <span><strong>C)</strong> P2 has a lower priority PID than P1.</span></label></li>
+        <li><label><input type="checkbox" name="Q19" value="D" /> <span><strong>D)</strong> P1's remaining time at t=1 is 5 ms, which is still shorter than P2.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q20" data-type="MCQ" data-diff="Very Difficult" data-concept="Strictly Shorter Preemption Rule">
+      <div class="q-header">Q20. For P1(AT=0, BT=7), P2(AT=2, BT=4), and P3(AT=3, BT=4), a student preempts P2 at t=3 in favor of P3 because both have original BT=4. What is the student's error? <span class="q-tag">[MCQ | Very Difficult | Strictly Shorter Preemption Rule]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q20" value="A" /> <span><strong>A)</strong> At t=3, P2 has already run for 1 ms, so its remaining BT is 3 ms (< 4 ms of P3); P2 must continue running without preemption.</span></label></li>
+        <li><label><input type="checkbox" name="Q20" value="B" /> <span><strong>B)</strong> P3 should have preempted P2 at t=2 instead of t=3.</span></label></li>
+        <li><label><input type="checkbox" name="Q20" value="C" /> <span><strong>C)</strong> The student forgot to add P1's remaining time to P2.</span></label></li>
+        <li><label><input type="checkbox" name="Q20" value="D" /> <span><strong>D)</strong> There is no error; SRTF always breaks ties in favor of the newer arrival.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q21" data-type="MSQ" data-diff="Very Difficult" data-concept="SRTF vs. SJF Context-Switch Count">
+      <div class="q-header">Q21. Examine the claim: 'SRTF ALWAYS produces strictly more context switches than non-preemptive SJF for any set of processes with non-zero arrival times.' Which statements are valid? <span class="q-tag">[MSQ | Very Difficult | SRTF vs. SJF Context-Switch Count]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q21" value="A" /> <span><strong>A)</strong> The claim is FALSE: if every newly arriving process has BT >= the remaining BT of the currently running process, SRTF never preempts and degenerates into SJF.</span></label></li>
+        <li><label><input type="checkbox" name="Q21" value="B" /> <span><strong>B)</strong> When arrival gaps are long enough that each process finishes before the next arrives, both yield identical Gantt charts and switch counts.</span></label></li>
+        <li><label><input type="checkbox" name="Q21" value="C" /> <span><strong>C)</strong> SRTF can only yield MORE switches than SJF when a newcomer arrives mid-burst with strictly shorter BT than remaining BT.</span></label></li>
+        <li><label><input type="checkbox" name="Q21" value="D" /> <span><strong>D)</strong> SRTF always has at least 2x as many context switches as SJF.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q22" data-type="MCQ" data-diff="Expert" data-concept="Inverse Parameter Solving in SRTF">
+      <div class="q-header">Q22. Four processes run under preemptive SRTF: P1(AT=0, BT=3), P2(AT=1, BT=1), P3(AT=3, BT=3), and P4(AT=4, BT=Z). If average waiting time across all 4 processes is exactly 1 ms (total WT = 4 ms), what is the valid value of Z? <span class="q-tag">[MCQ | Expert | Inverse Parameter Solving in SRTF]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q22" value="A" /> <span><strong>A)</strong> Z = 2 (P1 waits 1 ms, P2 waits 0 ms, P3 waits 1 ms + 2 ms = 3 ms? Wait: P1 runs 0..1, P2 runs 1..2, P1 runs 2..4 (WT_P1=1, WT_P2=0); at t=4 P3 has BT=3 and P4 has BT=Z. For total WT=4, WT(P3)+WT(P4)=2 -> P3 already waited 1 ms (3..4), so P4 waits 1 ms? If P4 waits 0 and P3 waits 2 more = total 4, then Z=2).</span></label></li>
+        <li><label><input type="checkbox" name="Q22" value="B" /> <span><strong>B)</strong> Z = 10.</span></label></li>
+        <li><label><input type="checkbox" name="Q22" value="C" /> <span><strong>C)</strong> Z = 0.</span></label></li>
+        <li><label><input type="checkbox" name="Q22" value="D" /> <span><strong>D)</strong> Z = 5.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q23" data-type="MCQ" data-diff="Expert" data-concept="Rank-Order Dependency in SJF">
+      <div class="q-header">Q23. Six jobs arrive at t=0 with running times 9, 7, 5, 2, 1, and x (where 5 < x < 7). Under SJF, the average completion time is 13. What is x? <span class="q-tag">[MCQ | Expert | Rank-Order Dependency in SJF]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q23" value="A" /> <span><strong>A)</strong> Order is 1, 2, 5, x, 7, 9; completion times are 1, 3, 8, 8+x, 15+x, 24+x. Sum = 59 + 3x = 78 => x = 19/3 = 6.33 (which satisfies 5 < x < 7).</span></label></li>
+        <li><label><input type="checkbox" name="Q23" value="B" /> <span><strong>B)</strong> x = 5.00.</span></label></li>
+        <li><label><input type="checkbox" name="Q23" value="C" /> <span><strong>C)</strong> x = 7.50.</span></label></li>
+        <li><label><input type="checkbox" name="Q23" value="D" /> <span><strong>D)</strong> x = 3.00.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q24" data-type="MSQ" data-diff="Expert" data-concept="Optimality vs. Feasibility of SJF/SRTF">
+      <div class="q-header">Q24. Which statements accurately analyse why SJF/SRTF are proven optimal for average waiting time yet not directly deployed as short-term schedulers in general-purpose interactive OSes? <span class="q-tag">[MSQ | Expert | Optimality vs. Feasibility of SJF/SRTF]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q24" value="A" /> <span><strong>A)</strong> Future exact CPU burst times are unknown in interactive systems (prediction barrier).</span></label></li>
+        <li><label><input type="checkbox" name="Q24" value="B" /> <span><strong>B)</strong> Continuous streams of short jobs can starve longer CPU-bound jobs indefinitely.</span></label></li>
+        <li><label><input type="checkbox" name="Q24" value="C" /> <span><strong>C)</strong> They serve as theoretical benchmarks to evaluate practical approximations (like MLFQ and Linux CFS/EEVDF).</span></label></li>
+        <li><label><input type="checkbox" name="Q24" value="D" /> <span><strong>D)</strong> SJF/SRTF maximize average waiting time rather than minimizing it.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q25" data-type="MCQ" data-diff="Challenging" data-concept="Static vs. Dynamic Burst Prediction">
+      <div class="q-header">Q25. A 100 KB background program unexpectedly switches its behavior to short interactive 5 ms bursts. Which burst-time predictor adapts and which stays miscalibrated? <span class="q-tag">[MCQ | Challenging | Static vs. Dynamic Burst Prediction]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q25" value="A" /> <span><strong>A)</strong> Dynamic prediction (exponential averaging) adapts by incorporating recent actual bursts (t_n); static prediction (based on file size or initial process type) stays permanently miscalibrated.</span></label></li>
+        <li><label><input type="checkbox" name="Q25" value="B" /> <span><strong>B)</strong> Static prediction adapts immediately based on binary size.</span></label></li>
+        <li><label><input type="checkbox" name="Q25" value="C" /> <span><strong>C)</strong> Both predictors ignore actual burst history.</span></label></li>
+        <li><label><input type="checkbox" name="Q25" value="D" /> <span><strong>D)</strong> Dynamic prediction only uses the initial guess tau_0 forever.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q26" data-type="MCQ" data-diff="Very Difficult" data-concept="Recurrence Expansion in Exponential Averaging">
+      <div class="q-header">Q26. Expanding tau_{n+1} = alpha * t_n + (1 - alpha) * tau_n backwards reveals coefficients alpha, alpha(1-alpha), alpha(1-alpha)^2, ... multiplying t_n, t_{n-1}, t_{n-2}, .... Why does older history fade exponentially for alpha in (0, 1)? <span class="q-tag">[MCQ | Very Difficult | Recurrence Expansion in Exponential Averaging]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q26" value="A" /> <span><strong>A)</strong> Because 0 < (1 - alpha) < 1, raising it to higher powers k causes (1 - alpha)^k to shrink geometrically toward zero as age k increases.</span></label></li>
+        <li><label><input type="checkbox" name="Q26" value="B" /> <span><strong>B)</strong> Because alpha grows larger than 1 with each step.</span></label></li>
+        <li><label><input type="checkbox" name="Q26" value="C" /> <span><strong>C)</strong> Because older bursts are subtracted instead of added.</span></label></li>
+        <li><label><input type="checkbox" name="Q26" value="D" /> <span><strong>D)</strong> Because tau_0 is divided by n at every step.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q27" data-type="MSQ" data-diff="Very Difficult" data-concept="Smoothing Factor (alpha) Sensitivity">
+      <div class="q-header">Q27. A process has actual bursts t1=4, t2=8, t3=12 with initial guess tau_1=10. Comparing alpha = 0.2, 0.5, and 0.8 on both this upward trend and a single-spike case (4, 4, 40), which statements hold? <span class="q-tag">[MSQ | Very Difficult | Smoothing Factor (alpha) Sensitivity]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q27" value="A" /> <span><strong>A)</strong> Under the steady upward trend (4, 8, 12), a higher alpha (0.8) tracks the rise closer and yields a smaller lag error |tau_4 - t_3| than alpha = 0.2.</span></label></li>
+        <li><label><input type="checkbox" name="Q27" value="B" /> <span><strong>B)</strong> Under a single random spike (4, 4, 40), a higher alpha (0.8) overreacts sharply, pulling tau_4 much closer to 40 than alpha = 0.2.</span></label></li>
+        <li><label><input type="checkbox" name="Q27" value="C" /> <span><strong>C)</strong> alpha = 0.5 balances responsiveness to trends with smoothing of occasional spikes.</span></label></li>
+        <li><label><input type="checkbox" name="Q27" value="D" /> <span><strong>D)</strong> alpha = 0.2 always reacts faster to sudden spikes than alpha = 0.8.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q28" data-type="MSQ" data-diff="Very Difficult" data-concept="Degenerate Extremes (alpha = 0, alpha = 1)">
+      <div class="q-header">Q28. Analyse the boundary behavior of exponential averaging at alpha = 0 and alpha = 1: <span class="q-tag">[MSQ | Very Difficult | Degenerate Extremes (alpha = 0, alpha = 1)]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q28" value="A" /> <span><strong>A)</strong> At alpha = 0, tau_{n+1} = tau_n (recent actual bursts are completely ignored forever).</span></label></li>
+        <li><label><input type="checkbox" name="Q28" value="B" /> <span><strong>B)</strong> At alpha = 1, tau_{n+1} = t_n (only the most recent actual burst is used; all older history is discarded).</span></label></li>
+        <li><label><input type="checkbox" name="Q28" value="C" /> <span><strong>C)</strong> If alpha = 0 and all processes share initial guess tau_0 = 10 ms, non-preemptive SJF loses burst differentiation and degenerates into FCFS (tie-broken by PID).</span></label></li>
+        <li><label><input type="checkbox" name="Q28" value="D" /> <span><strong>D)</strong> At alpha = 0, the formula averages all past actual bursts equally.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q29" data-type="MCQ" data-diff="Expert" data-concept="Oscillating Bursts & Exponential Averaging">
+      <div class="q-header">Q29. A process strictly alternates bursts: 2, 20, 2, 20, ... with tau_1 = 11. Why does alpha = 1 yield systematically worse predictions than alpha = 0.5? <span class="q-tag">[MCQ | Expert | Oscillating Bursts & Exponential Averaging]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q29" value="A" /> <span><strong>A)</strong> With alpha = 1, the predictor always guesses 2 right before a 20 burst and 20 right before a 2 burst (maximum error = 18 every time); alpha = 0.5 damps the swings toward the mean (11), reducing average error.</span></label></li>
+        <li><label><input type="checkbox" name="Q29" value="B" /> <span><strong>B)</strong> With alpha = 1, the formula divides by zero on alternating inputs.</span></label></li>
+        <li><label><input type="checkbox" name="Q29" value="C" /> <span><strong>C)</strong> With alpha = 0.5, the predictor ignores the 20 ms bursts completely.</span></label></li>
+        <li><label><input type="checkbox" name="Q29" value="D" /> <span><strong>D)</strong> alpha = 1 always produces zero error on alternating bursts.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q30" data-type="MCQ" data-diff="Challenging" data-concept="HRRN Response Ratio Decomposition">
+      <div class="q-header">Q30. Rewriting the Highest Response Ratio Next (HRRN) metric as RR = 1 + (WT / BT) exposes what dual scheduling bias? <span class="q-tag">[MCQ | Challenging | HRRN Response Ratio Decomposition]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q30" value="A" /> <span><strong>A)</strong> For newly arrived processes (small WT), small BT gives a larger ratio (SJF-like bias); as WT grows large, the numerator dominates and rescues long waiting jobs from starvation.</span></label></li>
+        <li><label><input type="checkbox" name="Q30" value="B" /> <span><strong>B)</strong> It favors longer burst times unconditionally when WT = 0.</span></label></li>
+        <li><label><input type="checkbox" name="Q30" value="C" /> <span><strong>C)</strong> It turns HRRN into a preemptive algorithm.</span></label></li>
+        <li><label><input type="checkbox" name="Q30" value="D" /> <span><strong>D)</strong> It makes RR independent of waiting time.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q31" data-type="MCQ" data-diff="Very Difficult" data-concept="HRRN Crossover Threshold vs. SJF">
+      <div class="q-header">Q31. Given P1(0,3), P2(2,6), P3(4,4), P4(6,5), P5(8,2), at t=9 (after P2 finishes), P3 has waited 5 ms (RR = 9/4 = 2.25) and P5 has waited 1 ms (RR = 3/2 = 1.50), while P4 has waited 3 ms (RR = 8/5 = 1.60). Wait: why does HRRN select P3 instead of P5 at t=9? <span class="q-tag">[MCQ | Very Difficult | HRRN Crossover Threshold vs. SJF]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q31" value="A" /> <span><strong>A)</strong> Because P3's accumulated waiting time (5 ms) pushes its RR to 2.25, surpassing P5's RR of 1.50 even though P5 has a shorter burst (2 ms < 4 ms).</span></label></li>
+        <li><label><input type="checkbox" name="Q31" value="B" /> <span><strong>B)</strong> Because HRRN always ignores burst time.</span></label></li>
+        <li><label><input type="checkbox" name="Q31" value="C" /> <span><strong>C)</strong> Because P5 arrived after t=9.</span></label></li>
+        <li><label><input type="checkbox" name="Q31" value="D" /> <span><strong>D)</strong> Because SJF also selects P3 over P5 at t=9.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q32" data-type="MCQ" data-diff="Expert" data-concept="Asymptotic Starvation-Freedom of HRRN">
+      <div class="q-header">Q32. A long job (BT = 1000 ms) faces an infinite stream of short jobs (BT = 1 ms) arriving every 1 ms. At what waiting time WT* does the long job's RR = 1 + WT/1000 surpass a short job that has waited 1 ms (RR = 1 + 1/1 = 2)? <span class="q-tag">[MCQ | Expert | Asymptotic Starvation-Freedom of HRRN]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q32" value="A" /> <span><strong>A)</strong> WT* > 1000 ms (at WT = 1000 ms they tie at RR = 2.0, after which the long job's RR grows unboundedly > 2.0 while every new short job stays bounded).</span></label></li>
+        <li><label><input type="checkbox" name="Q32" value="B" /> <span><strong>B)</strong> WT* = 10 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q32" value="C" /> <span><strong>C)</strong> WT* = infinity (HRRN always starves the 1000 ms job).</span></label></li>
+        <li><label><input type="checkbox" name="Q32" value="D" /> <span><strong>D)</strong> WT* = 1 ms.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q33" data-type="MCQ" data-diff="Challenging" data-concept="LRTF Convergence Trace">
+      <div class="q-header">Q33. Three processes P1(0,2), P2(0,4), and P3(0,8) run under preemptive LRTF (tie-break: lowest PID). Why do all three processes finish nearly back-to-back at the end? <span class="q-tag">[MCQ | Challenging | LRTF Convergence Trace]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q33" value="A" /> <span><strong>A)</strong> LRTF always runs the longest remaining job until its remaining BT drops to match the others; once all reach 2, 2, 2 they decrement in lockstep until all finish near t=12..14.</span></label></li>
+        <li><label><input type="checkbox" name="Q33" value="B" /> <span><strong>B)</strong> LRTF executes the shortest job first so they all pause together.</span></label></li>
+        <li><label><input type="checkbox" name="Q33" value="C" /> <span><strong>C)</strong> LRTF gives each process a 10 ms non-preemptive quantum.</span></label></li>
+        <li><label><input type="checkbox" name="Q33" value="D" /> <span><strong>D)</strong> P3 finishes at t=2 and P1 finishes at t=14.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q34" data-type="MCQ" data-diff="Very Difficult" data-concept="LRTF vs. SJF Completion-Time Divergence">
+      <div class="q-header">Q34. For A(0,4), B(0,6), C(0,9) arriving at t=0, how does LRTF's completion time for A compare against non-preemptive SJF? <span class="q-tag">[MCQ | Very Difficult | LRTF vs. SJF Completion-Time Divergence]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q34" value="A" /> <span><strong>A)</strong> Under SJF, A completes first at t=4; under LRTF, A is delayed until all jobs equalize and finishes near t=17 (a massive turnaround penalty compared to SJF).</span></label></li>
+        <li><label><input type="checkbox" name="Q34" value="B" /> <span><strong>B)</strong> A completes at t=4 under both algorithms.</span></label></li>
+        <li><label><input type="checkbox" name="Q34" value="C" /> <span><strong>C)</strong> Under LRTF, A completes earlier than t=4.</span></label></li>
+        <li><label><input type="checkbox" name="Q34" value="D" /> <span><strong>D)</strong> Both algorithms yield the exact same average completion time.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q35" data-type="MSQ" data-diff="Expert" data-concept="LRTF Context-Switch Explosion">
+      <div class="q-header">Q35. Analyse why LRTF suffers high context-switch overhead compared to SRTF when n processes arrive at t=0 with distinct integer bursts b1 < b2 < ... < bn: <span class="q-tag">[MSQ | Expert | LRTF Context-Switch Explosion]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q35" value="A" /> <span><strong>A)</strong> Once multiple jobs' remaining times become equal, each 1-unit decrement drops one job below the others, triggering frequent round-robin-like switches at every single tick.</span></label></li>
+        <li><label><input type="checkbox" name="Q35" value="B" /> <span><strong>B)</strong> By contrast, SRTF with all processes arriving at t=0 runs each job straight to completion with zero mid-burst preemptions.</span></label></li>
+        <li><label><input type="checkbox" name="Q35" value="C" /> <span><strong>C)</strong> LRTF guarantees zero context switches when all processes arrive at t=0.</span></label></li>
+        <li><label><input type="checkbox" name="Q35" value="D" /> <span><strong>D)</strong> The total number of ticks (sum of bursts) is identical for both LRTF and SRTF.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q36" data-type="MCQ" data-diff="Challenging" data-concept="Static Priority Starvation">
+      <div class="q-header">Q36. High-priority interactive events arrive every 4 ms and consume 3 ms of CPU each. What CPU bandwidth remains for a low-priority batch job, and which CS requirement can static priority still fail? <span class="q-tag">[MCQ | Challenging | Static Priority Starvation]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q36" value="A" /> <span><strong>A)</strong> Only 25% (1 ms per 4 ms) remains for low-priority jobs; if high-priority bursts rise to >=4 ms every 4 ms, Bounded Waiting is violated (starvation).</span></label></li>
+        <li><label><input type="checkbox" name="Q36" value="B" /> <span><strong>B)</strong> 100% bandwidth remains because interactive events yield immediately.</span></label></li>
+        <li><label><input type="checkbox" name="Q36" value="C" /> <span><strong>C)</strong> Mutual exclusion is violated.</span></label></li>
+        <li><label><input type="checkbox" name="Q36" value="D" /> <span><strong>D)</strong> 0% remains even when events only take 3 ms out of 4 ms.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q37" data-type="MCQ" data-diff="Very Difficult" data-concept="Rate-Monotonic Periodic Scheduling">
+      <div class="q-header">Q37. Three periodic tasks arrive at t=1 ms: P1(period=3, BT=1), P2(period=7, BT=2), P3(period=20, BT=4) with preemptive priority = 1/period. What is the completion time of P3's first instance? <span class="q-tag">[MCQ | Very Difficult | Rate-Monotonic Periodic Scheduling]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q37" value="A" /> <span><strong>A)</strong> CT(P3) = 13 ms (P1 runs 1..2, P2 runs 2..4, P1 arrives at 4 -> 4..5, P3 runs 5..7, P1 arrives at 7 -> 7..8, P2 arrives at 8 -> 8..10, P1 arrives at 10 -> 10..11, P3 finishes 11..13).</span></label></li>
+        <li><label><input type="checkbox" name="Q37" value="B" /> <span><strong>B)</strong> CT(P3) = 8 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q37" value="C" /> <span><strong>C)</strong> CT(P3) = 21 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q37" value="D" /> <span><strong>D)</strong> CT(P3) = 5 ms.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q38" data-type="MCQ" data-diff="Very Difficult" data-concept="Periodic Utilization & Deadline Feasibility">
+      <div class="q-header">Q38. In the periodic system of Q37, if P1's burst time increases from 1 ms to 2 ms (periods 3, 7, 20 unchanged), what is the new total utilization U = sum(Ci/Ti) and does P3's first instance finish by t=21 ms? <span class="q-tag">[MCQ | Very Difficult | Periodic Utilization & Deadline Feasibility]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q38" value="A" /> <span><strong>A)</strong> U = 2/3 + 2/7 + 4/20 = 0.667 + 0.286 + 0.200 = 1.152 (> 1.0), so the system is over-utilized and P3 cannot meet its deadlines over time.</span></label></li>
+        <li><label><input type="checkbox" name="Q38" value="B" /> <span><strong>B)</strong> U = 0.50, so every deadline is comfortably met.</span></label></li>
+        <li><label><input type="checkbox" name="Q38" value="C" /> <span><strong>C)</strong> U = 1.00 exactly.</span></label></li>
+        <li><label><input type="checkbox" name="Q38" value="D" /> <span><strong>D)</strong> Increasing P1's burst time decreases total CPU utilization.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q39" data-type="MSQ" data-diff="Expert" data-concept="Generalized Dynamic Priority (alpha, beta)">
+      <div class="q-header">Q39. A preemptive dynamic-priority scheduler assigns priority 0 on arrival; the running process changes priority at rate beta, and waiting processes change priority at rate alpha. Which mappings are correct? <span class="q-tag">[MSQ | Expert | Generalized Dynamic Priority (alpha, beta)]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q39" value="A" /> <span><strong>A)</strong> When beta > alpha > 0, the running process's priority grows faster than any waiting process's priority, so no waiting process can preempt it -> behaves like FCFS.</span></label></li>
+        <li><label><input type="checkbox" name="Q39" value="B" /> <span><strong>B)</strong> When alpha < beta < 0, newly arriving processes (priority 0) have higher priority than both running and waiting processes (negative) -> behaves like preemptive LCFS.</span></label></li>
+        <li><label><input type="checkbox" name="Q39" value="C" /> <span><strong>C)</strong> When alpha > beta > 0, waiting processes gradually overtake the running process -> behaves like aging / dynamic priority.</span></label></li>
+        <li><label><input type="checkbox" name="Q39" value="D" /> <span><strong>D)</strong> When beta > alpha > 0, the scheduler behaves like SRTF.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q40" data-type="MCQ" data-diff="Expert" data-concept="Algorithmic Equivalence: Waiting-Time Priority">
+      <div class="q-header">Q40. A scheduler sets priority strictly proportional to cumulative waiting time (starting at 0) and re-evaluates every T time units for CPU-only processes arriving at t=0. Which standard algorithm is this equivalent to? <span class="q-tag">[MCQ | Expert | Algorithmic Equivalence: Waiting-Time Priority]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q40" value="A" /> <span><strong>A)</strong> Round Robin with time quantum T (each waiting process accumulates +T waiting priority while the running process stays behind, rotating evenly).</span></label></li>
+        <li><label><input type="checkbox" name="Q40" value="B" /> <span><strong>B)</strong> Non-preemptive FCFS.</span></label></li>
+        <li><label><input type="checkbox" name="Q40" value="C" /> <span><strong>C)</strong> Longest Remaining Time First (LRTF).</span></label></li>
+        <li><label><input type="checkbox" name="Q40" value="D" /> <span><strong>D)</strong> Static Priority Scheduling.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q41" data-type="MCQ" data-diff="Challenging" data-concept="Round Robin RQ Ordering">
+      <div class="q-header">Q41. In Round Robin (TQ=2), when a new process arrives at the exact same timestamp t that the currently running process is preempted, what is the standard textbook Ready Queue insertion order? <span class="q-tag">[MCQ | Challenging | Round Robin RQ Ordering]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q41" value="A" /> <span><strong>A)</strong> The newly arrived process is placed in the Ready Queue FIRST, followed by the preempted running process.</span></label></li>
+        <li><label><input type="checkbox" name="Q41" value="B" /> <span><strong>B)</strong> The preempted running process is always placed at the front of the Ready Queue.</span></label></li>
+        <li><label><input type="checkbox" name="Q41" value="C" /> <span><strong>C)</strong> The newly arrived process is discarded.</span></label></li>
+        <li><label><input type="checkbox" name="Q41" value="D" /> <span><strong>D)</strong> Order never affects individual process completion times.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q42" data-type="MSQ" data-diff="Very Difficult" data-concept="Time Quantum Trade-off">
+      <div class="q-header">Q42. Four processes A, B, C, D arrive at t=0+ with bursts 4, 1, 8, 1 under Round Robin with TQ=1. Analysing the effect of increasing TQ from 1 to 4: <span class="q-tag">[MSQ | Very Difficult | Time Quantum Trade-off]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q42" value="A" /> <span><strong>A)</strong> At TQ=1, B and D complete in Round 1 while A completes at t=9.</span></label></li>
+        <li><label><input type="checkbox" name="Q42" value="B" /> <span><strong>B)</strong> Increasing TQ reduces context-switching overhead and lowers response-time interactivity (later processes wait longer for their first turn).</span></label></li>
+        <li><label><input type="checkbox" name="Q42" value="C" /> <span><strong>C)</strong> When TQ > max(BT_i), Round Robin degenerates into non-preemptive FCFS.</span></label></li>
+        <li><label><input type="checkbox" name="Q42" value="D" /> <span><strong>D)</strong> Decreasing TQ toward 0 raises CPU efficiency toward 100%.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q43" data-type="MCQ" data-diff="Very Difficult" data-concept="Round Robin Quantum Bound Formula">
+      <div class="q-header">Q43. With n CPU-bound processes at t=0+, scheduling overhead s seconds, and quantum q seconds, which formula ensures each process returns to the CPU exactly t seconds after its previous run started/ended (per course notes)? <span class="q-tag">[MCQ | Very Difficult | Round Robin Quantum Bound Formula]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q43" value="A" /> <span><strong>A)</strong> q = (t - ns) / (n - 1); for 'at least once within every t seconds', use q <= (t - ns) / (n - 1).</span></label></li>
+        <li><label><input type="checkbox" name="Q43" value="B" /> <span><strong>B)</strong> q = (t + ns) / (n + 1).</span></label></li>
+        <li><label><input type="checkbox" name="Q43" value="C" /> <span><strong>C)</strong> q = t / n regardless of overhead s.</span></label></li>
+        <li><label><input type="checkbox" name="Q43" value="D" /> <span><strong>D)</strong> q = (n - 1) / (t - ns).</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q44" data-type="MCQ" data-diff="Very Difficult" data-concept="RR Response Time with Hidden I/O">
+      <div class="q-header">Q44. Ten processes arrive at t=0 under Round Robin (TQ=20 ms, d=2 ms). Each request uses 20 ms CPU then 10 ms I/O before issuing the next request. Why does the 10 ms I/O NOT delay P1's subsequent requests? <span class="q-tag">[MCQ | Very Difficult | RR Response Time with Hidden I/O]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q44" value="A" /> <span><strong>A)</strong> While P2..P10 execute (taking 9 * 22 = 198 ms), P1's 10 ms I/O finishes completely in parallel and P1 is back in the Ready Queue well before its next turn.</span></label></li>
+        <li><label><input type="checkbox" name="Q44" value="B" /> <span><strong>B)</strong> The OS skips I/O when d=2 ms.</span></label></li>
+        <li><label><input type="checkbox" name="Q44" value="C" /> <span><strong>C)</strong> All 10 processes share the same 10 ms I/O slot sequentially.</span></label></li>
+        <li><label><input type="checkbox" name="Q44" value="D" /> <span><strong>D)</strong> P1 stops executing after its first request.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q45" data-type="MCQ" data-diff="Expert" data-concept="SRTF vs. RR with Periodic I/O">
+      <div class="q-header">Q45. P1(AT=0) runs 4 rounds of (3 ms CPU + 5 ms I/O); P2(AT=0+) needs 15 ms pure CPU. Under SRTF, CT(P1)=32 and CT(P2)=24. Under Round Robin (TQ=4), CT(P1)=32 and CT(P2)=21. Why does P2 finish earlier under RR? <span class="q-tag">[MCQ | Expert | SRTF vs. RR with Periodic I/O]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q45" value="A" /> <span><strong>A)</strong> Because under SRTF, P1's remaining 3 ms burst always preempts P2's longer remaining CPU burst whenever P1 returns from I/O, whereas RR(TQ=4) lets P2 consume full 4 ms slices when ahead in queue without preemption.</span></label></li>
+        <li><label><input type="checkbox" name="Q45" value="B" /> <span><strong>B)</strong> Under RR, P1's I/O time shrinks to 0.</span></label></li>
+        <li><label><input type="checkbox" name="Q45" value="C" /> <span><strong>C)</strong> Under SRTF, P2 runs in reverse order.</span></label></li>
+        <li><label><input type="checkbox" name="Q45" value="D" /> <span><strong>D)</strong> RR has lower total CPU burst time than SRTF.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q46" data-type="MSQ" data-diff="Very Difficult" data-concept="Single-Queue vs. MLQ Architecture">
+      <div class="q-header">Q46. Analyse the structural transition from a single Ready Queue to Multilevel Queue (MLQ) scheduling: <span class="q-tag">[MSQ | Very Difficult | Single-Queue vs. MLQ Architecture]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q46" value="A" /> <span><strong>A)</strong> MLQ reduces searching/filtering overhead by separating System, Interactive, Batch, and Student processes into distinct queues.</span></label></li>
+        <li><label><input type="checkbox" name="Q46" value="B" /> <span><strong>B)</strong> MLQ allows each queue to use a scheduling algorithm tailored to its process class (e.g., RR for interactive, FCFS for batch).</span></label></li>
+        <li><label><input type="checkbox" name="Q46" value="C" /> <span><strong>C)</strong> Fixed-priority MLQ introduces potential starvation for lower-priority queues whenever higher-priority queues stay non-empty.</span></label></li>
+        <li><label><input type="checkbox" name="Q46" value="D" /> <span><strong>D)</strong> MLQ allows processes to migrate freely between queues without feedback rules.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q47" data-type="MCQ" data-diff="Very Difficult" data-concept="MLFQ Demotion & Interruption Count">
+      <div class="q-header">Q47. A CPU-bound process (BT = 80 s, no I/O) enters MLFQ with TQ_0 = 4 s and increment +10 s per level (TQ_1=14, TQ_2=24, TQ_3=34, TQ_4=44...). How many times is it interrupted, and in which queue does it terminate? <span class="q-tag">[MCQ | Very Difficult | MLFQ Demotion & Interruption Count]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q47" value="A" /> <span><strong>A)</strong> 4 interruptions (after 4 s, 14 s, 24 s, 34 s -> remaining = 4 s), terminating in Queue 4 (0-indexed: Q0->Q1->Q2->Q3->Q4).</span></label></li>
+        <li><label><input type="checkbox" name="Q47" value="B" /> <span><strong>B)</strong> 2 interruptions, terminating in Queue 2.</span></label></li>
+        <li><label><input type="checkbox" name="Q47" value="C" /> <span><strong>C)</strong> 8 interruptions, terminating in Queue 8.</span></label></li>
+        <li><label><input type="checkbox" name="Q47" value="D" /> <span><strong>D)</strong> 0 interruptions, terminating in Queue 0.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q48" data-type="MCQ" data-diff="Very Difficult" data-concept="Strict Inter-Queue Priority in MLFQ">
+      <div class="q-header">Q48. In an MLFQ (Q0: TQ=3, Q1: TQ=5, Q2: TQ=7), a process times out in Q0 and moves to Q1 while two short processes remain in Q0. Why is the demoted process NOT dispatched immediately? <span class="q-tag">[MCQ | Very Difficult | Strict Inter-Queue Priority in MLFQ]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q48" value="A" /> <span><strong>A)</strong> Under strict inter-queue priority, Q1 is scheduled only when Q0 is completely empty; continuous Q0 arrivals every 2 time units will starve Q1 and Q2.</span></label></li>
+        <li><label><input type="checkbox" name="Q48" value="B" /> <span><strong>B)</strong> Demoted processes must wait on disk for 5 seconds.</span></label></li>
+        <li><label><input type="checkbox" name="Q48" value="C" /> <span><strong>C)</strong> MLFQ executes Q2 before Q0.</span></label></li>
+        <li><label><input type="checkbox" name="Q48" value="D" /> <span><strong>D)</strong> Q1 only runs during I/O interrupts.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q49" data-type="MCQ" data-diff="Expert" data-concept="MLFQ Heuristic Exploitation (Gaming)">
+      <div class="q-header">Q49. How can a CPU-bound process game an MLFQ scheduler that rewards short bursts by keeping high priority? <span class="q-tag">[MCQ | Expert | MLFQ Heuristic Exploitation (Gaming)]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q49" value="A" /> <span><strong>A)</strong> By issuing a dummy 1 ms I/O request just before its Q0 time quantum expires, resetting its quantum and staying permanently at top priority—unfairly starving legitimate interactive jobs.</span></label></li>
+        <li><label><input type="checkbox" name="Q49" value="B" /> <span><strong>B)</strong> By increasing its own PCB size in RAM.</span></label></li>
+        <li><label><input type="checkbox" name="Q49" value="C" /> <span><strong>C)</strong> By setting its own arrival time to negative values.</span></label></li>
+        <li><label><input type="checkbox" name="Q49" value="D" /> <span><strong>D)</strong> By disabling the hardware timer in user mode.</span></label></li>
+      </ul>
+    </section>
+    <section class="question" data-q="Q50" data-type="MSQ" data-diff="Expert" data-concept="Cross-Algorithm Trade-Off Analysis">
+      <div class="q-header">Q50. Evaluating FCFS, SRTF, HRRN, Round Robin, and MLFQ against (1) unknown future BT, (2) zero starvation, (3) low context-switch overhead, and (4) fast interactive response, which constraints are accurately matched to their violations? <span class="q-tag">[MSQ | Expert | Cross-Algorithm Trade-Off Analysis]</span></div>
+      <ul class="options">
+        <li><label><input type="checkbox" name="Q50" value="A" /> <span><strong>A)</strong> SRTF violates (1) unknown future BT and (2) zero starvation.</span></label></li>
+        <li><label><input type="checkbox" name="Q50" value="B" /> <span><strong>B)</strong> FCFS violates (4) fast interactive response due to the Convoy Effect.</span></label></li>
+        <li><label><input type="checkbox" name="Q50" value="C" /> <span><strong>C)</strong> Round Robin with very small TQ violates (3) low context-switch overhead.</span></label></li>
+        <li><label><input type="checkbox" name="Q50" value="D" /> <span><strong>D)</strong> Pure fixed-priority MLFQ without aging violates (2) zero starvation for long CPU-bound jobs in bottom queues.</span></label></li>
+      </ul>
+    </section>
+    </form>
+    <div class="export-section">
+      <button type="button" class="export-btn" id="export-btn">Export Answers (JSON)</button>
+      <p class="export-status" id="export-status"></p>
+    </div>
+  </main>
+  <script>
+    document.getElementById('export-btn').addEventListener('click', function () {
+      const sections = document.querySelectorAll('.question');
+      const answers = {};
+      let answeredCount = 0;
+
+      sections.forEach(function (sec) {
+        const qId = sec.getAttribute('data-q');
+        const qType = sec.getAttribute('data-type');
+        const diff = sec.getAttribute('data-diff');
+        const concept = sec.getAttribute('data-concept');
+        const checked = Array.from(sec.querySelectorAll('input[type="checkbox"]:checked')).map(function (cb) {
+          return cb.value;
+        });
+        if (checked.length > 0) answeredCount++;
+        answers[qId] = {
+          type: qType,
+          difficulty: diff,
+          concept: concept,
+          selected: checked
+        };
+      });
+
+      const payload = {
+        topic: "CPU Scheduling",
+        blooms_level: "Level 4 - Analyse",
+        total_questions: sections.length,
+        answered_questions: answeredCount,
+        exported_at: new Date().toISOString(),
+        answers: answers
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cpu_scheduling_bt4_answers.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      document.getElementById('export-status').textContent =
+        'Exported ' + answeredCount + ' / ' + sections.length + ' answered questions to cpu_scheduling_bt4_answers.json.';
+    });
+  </script>
+</body>
+</html>

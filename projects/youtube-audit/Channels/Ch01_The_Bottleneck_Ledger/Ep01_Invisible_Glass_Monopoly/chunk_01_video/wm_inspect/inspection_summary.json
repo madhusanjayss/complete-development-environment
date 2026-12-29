@@ -1,0 +1,40 @@
+﻿{
+    "InspectedAt":  "2026-12-29T18:51:00.6417682+05:30",
+    "SourcePath":  "C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\YouTube_Audit\\Channels\\Ch01_The_Bottleneck_Ledger\\Ep01_Invisible_Glass_Monopoly\\assets\\flow_images\\flow_01_datacenter.png",
+    "SourceSha256":  "337BA1B8779B384B3D085CB1404FEF8898FA059D171BC2365476E67281E8EEE2",
+    "MediaKind":  "image",
+    "FormatName":  "png_pipe",
+    "CodecName":  "png",
+    "PixelFormat":  "rgba",
+    "Width":  1600,
+    "Height":  900,
+    "DisplayAspect":  "16:9",
+    "AspectRatioFloat":  1.77778,
+    "DurationSec":  null,
+    "Fps":  25,
+    "FrameCount":  null,
+    "AudioStreamCount":  0,
+    "AudioCodecs":  [
+
+                    ],
+    "SizeBytes":  3170533,
+    "CornerCropBoxPx":  {
+                            "Width":  352,
+                            "Height":  198,
+                            "RightX":  1248,
+                            "BottomY":  702
+                        },
+    "SampleTimestamps":  [
+
+                         ],
+    "ProvenanceTags":  {
+
+                       },
+    "SynthIDNote":  "Pixel-level SynthID presence cannot be verified locally by ffprobe; absence of metadata tags does not prove media is unmarked.",
+    "InspectionFiles":  [
+                            "C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\YouTube_Audit\\Channels\\Ch01_The_Bottleneck_Ledger\\Ep01_Invisible_Glass_Monopoly\\chunk_01_video\\wm_inspect\\preview_full.png",
+                            "C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\YouTube_Audit\\Channels\\Ch01_The_Bottleneck_Ledger\\Ep01_Invisible_Glass_Monopoly\\chunk_01_video\\wm_inspect\\corners_sheet_TL_TR_BL_BR.png"
+                        ],
+    "FFmpegUsed":  "C:\\Users\\Madhu Sanjay\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.exe",
+    "FFprobeUsed":  "C:\\Users\\Madhu Sanjay\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffprobe.exe"
+}

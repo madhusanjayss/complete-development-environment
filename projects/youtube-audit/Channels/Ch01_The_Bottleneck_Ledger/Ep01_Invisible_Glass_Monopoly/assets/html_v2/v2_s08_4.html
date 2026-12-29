@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0B1120; color: #F8FAFC;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  .photo-bg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover;
+    transform: scale(1.02);
+  }
+  /* Subtle watermark corner mask in far bottom-right (keeps Flow framing clean & balanced) */
+  .scrim-cinema {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7,11,20,0.68) 0%, rgba(7,11,20,0.12) 28%, rgba(7,11,20,0.10) 62%, rgba(7,11,20,0.88) 100%);
+  }
+  .scrim-data {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(7,11,20,0.86) 0%, rgba(11,17,32,0.78) 55%, rgba(7,11,20,0.88) 100%);
+    backdrop-filter: blur(2px);
+  }
+  .frame {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 52px 80px 88px 80px;
+    display: flex; flex-direction: column;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 1px solid rgba(248,250,252,0.18);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 14px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 20px; letter-spacing: 2.5px; color: #F59E0B; font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.75);
+  }
+  .brand-mark { width: 15px; height: 15px; background: #F59E0B; border-radius: 3px; }
+  .pill {
+    font-family: Consolas, monospace; font-size: 17px; letter-spacing: 1.5px;
+    padding: 8px 18px; border-radius: 999px;
+    border: 1.5px solid rgba(56,189,248,0.65);
+    background: rgba(7,11,20,0.68); color: #7DD3FC; font-weight: 700;
+  }
+  .pill-amber { border-color: rgba(245,158,11,0.75); color: #FCD34D; }
+  .lower-third {
+    margin-top: auto; max-width: 1320px;
+    border-left: 5px solid #F59E0B; padding: 10px 0 10px 28px;
+    text-shadow: 0 3px 18px rgba(0,0,0,0.88);
+  }
+  .lower-third .k { font-family: Consolas, monospace; font-size: 20px; letter-spacing: 2.5px; color: #38BDF8; font-weight: 700; }
+  .lower-third .h { font-size: 52px; font-weight: 800; line-height: 1.08; margin-top: 6px; }
+  .lower-third .p { font-size: 26px; color: #E2E8F0; line-height: 1.35; margin-top: 8px; }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .kicker { font-family: Consolas, monospace; font-size: 20px; letter-spacing: 3px; color: #38BDF8; font-weight: 700; text-transform: uppercase; }
+  h1.hero { font-size: 72px; line-height: 1.06; font-weight: 800; letter-spacing: -1.5px; max-width: 1520px; text-shadow: 0 4px 20px rgba(0,0,0,0.7); }
+  h1.title { font-size: 54px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; text-shadow: 0 4px 18px rgba(0,0,0,0.65); }
+  .amber { color: #F59E0B; } .cyan { color: #38BDF8; } .muted { color: #CBD5E1; } .green { color: #34D399; } .red { color: #F87171; }
+  .sub { font-size: 29px; line-height: 1.38; color: #E2E8F0; max-width: 1460px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; }
+  .card {
+    background: rgba(11,17,32,0.82);
+    border: 1.5px solid rgba(148,163,184,0.32);
+    border-radius: 16px; padding: 30px 34px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  }
+  .card-amber { border-color: rgba(245,158,11,0.65); background: rgba(17,18,22,0.82); }
+  .card-cyan { border-color: rgba(56,189,248,0.65); background: rgba(10,20,34,0.82); }
+  .card-red { border-color: rgba(248,113,113,0.6); background: rgba(24,14,18,0.84); }
+  .card h3 { font-size: 27px; margin-bottom: 12px; font-weight: 700; }
+  .big-num { font-family: Consolas, monospace; font-size: 66px; font-weight: 800; line-height: 1; }
+  .stat-label { font-size: 21px; color: #CBD5E1; margin-top: 10px; line-height: 1.35; }
+  .footer {
+    position: absolute; bottom: 28px; left: 80px; right: 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: Consolas, monospace; font-size: 16px; color: #CBD5E1; letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+  }
+  .progress-track { width: 320px; height: 6px; background: rgba(248,250,252,0.22); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #38BDF8); }
+</style></head><body>
+    <img class="photo-bg" src="file:///C:/Users/Madhu%20Sanjay/.gemini/antigravity/scratch/YouTube_Audit/Channels/Ch01_The_Bottleneck_Ledger/Ep01_Invisible_Glass_Monopoly/assets/flow_images/flow_14_ledger_trio.png">
+    <div class="scrim-data"></div>
+    <div class="frame">
+      <div class="topbar">
+        <div class="brand"><div class="brand-mark"></div>THE BOTTLENECK LEDGER &middot; CH 08 / 10</div>
+        <div class="pill pill-amber">INDUSTRIAL SCALE-UP</div>
+      </div>
+      <div class="main">
+      <div class="kicker">DOUBLE NESTED ANTIRESONANT NODELESS FIBER</div>
+      <h1 class="title">How Five Paper-Thin Glass Petals <span class="cyan">Cage a Laser in Air</span></h1>
+      <div class="grid-2" style="align-items:center;">
+        <svg viewBox="0 0 600 430" style="width:100%;height:430px;">
+          <circle cx="300" cy="215" r="192" fill="rgba(11,17,32,0.86)" stroke="#38BDF8" stroke-width="8"/>
+          <circle cx="300" cy="101" r="57" fill="none" stroke="#34D399" stroke-width="5"/>
+                    <circle cx="300" cy="83" r="35" fill="none" stroke="#34D399" stroke-width="3.5"/>
+                    <circle cx="300" cy="67" r="18" fill="none" stroke="#34D399" stroke-width="2.5"/><circle cx="408.4204428576475" cy="179.772062641256" r="57" fill="none" stroke="#34D399" stroke-width="5"/>
+                    <circle cx="425.5394601509603" cy="174.20975674250695" r="35" fill="none" stroke="#34D399" stroke-width="3.5"/>
+                    <circle cx="440.75636441168274" cy="169.26548483250778" r="18" fill="none" stroke="#34D399" stroke-width="2.5"/><circle cx="367.00751876134194" cy="307.22793735874404" r="57" fill="none" stroke="#34D399" stroke-width="5"/>
+                    <circle cx="377.58765330260644" cy="321.79024325749305" r="35" fill="none" stroke="#34D399" stroke-width="3.5"/>
+                    <circle cx="386.992217339286" cy="334.7345151674922" r="18" fill="none" stroke="#34D399" stroke-width="2.5"/><circle cx="232.99248123865806" cy="307.22793735874404" r="57" fill="none" stroke="#34D399" stroke-width="5"/>
+                    <circle cx="222.41234669739356" cy="321.79024325749305" r="35" fill="none" stroke="#34D399" stroke-width="3.5"/>
+                    <circle cx="213.00778266071399" cy="334.7345151674922" r="18" fill="none" stroke="#34D399" stroke-width="2.5"/><circle cx="191.57955714235248" cy="179.77206264125596" r="57" fill="none" stroke="#34D399" stroke-width="5"/>
+                    <circle cx="174.46053984903972" cy="174.2097567425069" r="35" fill="none" stroke="#34D399" stroke-width="3.5"/>
+                    <circle cx="159.2436355883173" cy="169.26548483250775" r="18" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          <circle cx="300" cy="215" r="46" fill="rgba(56,189,248,0.28)" stroke="#E0F2FE" stroke-width="3"/>
+          <circle cx="300" cy="215" r="18" fill="#E0F2FE"/>
+          <text x="300" y="222" text-anchor="middle" fill="#0B1120" font-family="Consolas" font-size="14" font-weight="800">AIR</text>
+        </svg>
+        <div class="card">
+          <h3 class="amber">Key Verified Breakthroughs</h3>
+          <ul style="font-size:25px;line-height:1.6;margin-left:28px;color:#F8FAFC;">
+            <li>Early Lumenisity HCF loss: <strong>~2.5 dB/km</strong></li>
+            <li>Microsoft Research DNANF: <strong>0.091 dB/km</strong> (27&times; lower!)</li>
+            <li>Shaves <strong>&gt;1.5 ms</strong> per 1,000 km link</li>
+            <li>Industrial partners: <strong>Corning &amp; Heraeus Covantics</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="footer">
+      <span>SOURCE: Microsoft Research · Lumenisity · Fiber Infrastructure</span>
+      <div style="display:flex;align-items:center;gap:14px;"><span>EP 01</span><div class="progress-track"><div class="progress-fill" style="width:92%"></div></div></div>
+    </div>
+  </body></html>

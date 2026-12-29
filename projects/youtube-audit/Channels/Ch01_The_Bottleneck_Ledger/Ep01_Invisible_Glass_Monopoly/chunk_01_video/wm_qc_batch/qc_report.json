@@ -1,0 +1,33 @@
+﻿{
+    "VerifiedAt":  "2026-12-29T19:27:51.2398202+05:30",
+    "OriginalPath":  "C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\YouTube_Audit\\Channels\\Ch01_The_Bottleneck_Ledger\\Ep01_Invisible_Glass_Monopoly\\chunk_01_video\\images_raw\\c01_001.webp",
+    "EditedPath":  "C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\YouTube_Audit\\Channels\\Ch01_The_Bottleneck_Ledger\\Ep01_Invisible_Glass_Monopoly\\chunk_01_video\\images_blurred\\c01_001.png",
+    "OriginalSha256":  "3576B4B872A7AD587EF83F6B880D28C66E914AF42685FBB45DD07D1AF777CAD8",
+    "OriginalIntegrity":  "MATCH - INTACT",
+    "SameDimensions":  true,
+    "OriginalDims":  "1600x900",
+    "EditedDims":  "1600x900",
+    "OriginalAspect":  "16:9",
+    "EditedAspect":  "16:9",
+    "AspectDeltaPct":  0,
+    "OriginalCodec":  "webp",
+    "EditedCodec":  "png",
+    "OriginalPixFmt":  "argb",
+    "EditedPixFmt":  "rgba",
+    "OriginalDuration":  null,
+    "EditedDuration":  null,
+    "DurationDeltaSec":  null,
+    "OriginalFps":  25,
+    "EditedFps":  25,
+    "OriginalAudioCount":  0,
+    "EditedAudioCount":  0,
+    "OriginalSizeBytes":  1982222,
+    "EditedSizeBytes":  2913330,
+    "SizeDeltaPct":  46.97,
+    "PsnrAverageDb":  "44.888877",
+    "SsimAll":  "0.996643",
+    "QcArtifacts":  [
+                        "C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\YouTube_Audit\\Channels\\Ch01_The_Bottleneck_Ledger\\Ep01_Invisible_Glass_Monopoly\\chunk_01_video\\wm_qc_batch\\qc_side_by_side_full.png"
+                    ],
+    "SynthIDNote":  "Local QC verifies pixel/container metrics only. Invisible SynthID or cryptographic C2PA provenance requires official verification tools."
+}

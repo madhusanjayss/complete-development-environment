@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live Timer Notification Palette (Dark shade) -->
+    <color name="notif_timer_title">#FFF2F5EC</color>
+    <color name="notif_flow_running_high">#FFCCFF66</color>
+    <color name="notif_flow_running_mid">#B8CCFF66</color>
+    <color name="notif_flow_running_low">#73CCFF66</color>
+    <color name="notif_flow_paused">#FF9AA391</color>
+    <color name="notif_pause_btn_bg">#FFCCFF66</color>
+    <color name="notif_pause_btn_text">#FF12160D</color>
+    <color name="notif_resume_btn_bg">#FF2B3224</color>
+    <color name="notif_resume_btn_text">#FFCCFF66</color>
+</resources>

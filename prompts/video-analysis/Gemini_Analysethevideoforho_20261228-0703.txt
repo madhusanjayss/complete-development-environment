@@ -1,0 +1,793 @@
+you asked
+
+message time: 2026-12-28 07:00:47
+
+Analyse the video for how he explaining the cocept, how it structured, create a detailed skill for the way of explaination, then make sure it will compain to the video creator and make it life by adding voice to it, using any free apis or other free things to generate voice with timestap, the animation in the video and voice must be syn.
+
+
+gemini response
+
+1. Deep Analysis of the Verbal Explanation Style & Narrative Architecture (video_1.mp4)
+
+Beyond its visuals, the speaker's ("George" / Core Dumped) clarity comes from a strict rhetorical blueprint where spoken phrasing is engineered to trigger visual state changes on exact keywords.
+
+A. Macro Narrative Architecture (8-Beat Progression)
+
+Beat Timestamp Structural Function Exact Observed Verbal Pattern
+1. Concrete Mystery Hook 00:00–00:35 Prove the concept works in the real world before naming it. "What I'm showing here looks like an image, but it's actually a program. I'm using two processes to render a fractal..." Walks through live Rust/TS actions (performs → adds → triggers → listen → receive → draws) before uttering "inter-process communications".
+2. Paradox Thesis 00:35–00:50 Frame the episode around one core tension. "Today we will talk about how processes, which are isolated by default, can interact with other processes by exchanging information."
+3. Context Re-Definition 00:51–01:15 Upgrade the student's shallow mental model into an exact systems model. "But a process is more than just executable code loaded into memory. It also includes... Thus, a process is not just a program. It's the entire context..."
+4. Deductive Problem Derivation 01:15–02:22 Make the topic feel inevitable, not arbitrary. Names the drawback of isolation → splits cleanly into two categories (independent or cooperating) → states concrete payoffs (computational speed-up, modularity) → collapses both into one need ("But notice that in both cases...").
+5. Explicit Roadmap 02:22–02:40 Anchor the audience with a 2-pillar map. "There are two fundamental models of interprocess communication: Shared memory and message passing."
+6. Dual-Pillar Deep Dive 02:40–13:15 Teach each model via a repeatable 6-step micro-loop (detailed below). Repeats identical scaffolding for Shared Memory (02:40–07:25) and Message Passing (07:25–13:15) so cognitive effort goes to the concept, not deciphering a new format.
+7. Quantitative Trade-Off + Nuance Guardrail 13:15–14:07 Compare mechanisms honestly and prevent dogmatic misconceptions. "Unfortunately, message passing systems do have drawbacks..." → contrasts syscall trips → "And just to clarify, I'm not saying that message passing is slow, shared memory is simply faster. In 99% of cases, message passing is more than sufficient."
+8. Minimal Sign-Off 14:08–14:14 End cleanly without recapping what was already proven visually. Short peer closing ("See you in the next one.").
+
+B. The 6-Step Micro-Loop Inside Every Major Concept
+
+Whenever George teaches a core mechanism (Shared Memory or Message Passing), he runs this exact verbal sequence:
+
+Self-Evident Naming: "Let's start with shared memory. As the name suggests, this mechanism allows..."
+Baseline Rule + Dramatic Failure: States the default OS law, then narrates an immediate violation ("If a process attempts to read or write to another process's address space, the operating system will immediately interrupt and terminate that process.").
+Cooperative Setup Mechanism: Explains the proper protocol step-by-step using crisp causal transitions ("So to allow... Typically... Any process wishing to... must attach...").
+The "Hidden Catch" Spotlight: Explicitly interrupts the flow to surface the subtle detail beginners miss:At 03:48: "Here's an important detail: once the operating system grants the shared memory region, it no longer manages what the processes do with it. What I mean is..."
+At 08:45: "And notice that I just said, logical path. What is actually happening is..."
+At 09:24: "But some of you might have already noticed that there's something odd here."
+
+
+Concrete Counterexample or First-Person Roleplay:Typed Bit-Level Failure (04:08–04:55): "For example, consider... Suppose... If... Similarly, if... As you can see, there's a lot that can go wrong here."
+Anthropomorphic First-Person Dialogue (09:48–10:25): He voices a process speaking politely to the OS kernel ("I need to place this message in the mailbox shared with process B, but I cannot access it directly, so please handle this for me."). This instantly makes privilege boundaries memorable without heavy jargon.
+
+
+Real-World Bridge + Textbook Misconception Busting:Curiosity Question (05:06): "Okay, but are there popular programs that use shared memory?" → Chromium browser tabs.
+Historical Bridge (10:41–11:30): Traces Mailbox → Mach Ports → Listening Ports → Network Sockets using "Some of these concepts may have started to sound familiar. You see..."
+Gentle Misconception Correction (12:20): "It is usually illustrated this way, although I'm not sure I completely agree. As it suggests that... in reality, they are simply..."
+
+C. Pacing, Rhythm & Sync Mechanics
+
+Speaking Cadence: Calm, peer-level tone at ~145–155 words per minute (~2.5 words/sec). No hype, no rhetorical fluff.
+Sentence Alternation: Pairs one medium explanatory sentence (15–22 words) with one short punchy verdict (6–10 words), e.g., "Thus, a process is not just a program. It's the entire context in which the program operates."
+Action-Verb Triggering: Animations never run on arbitrary timers—they fire on concrete verbs and nouns (terminate, attach, 8-bit signed, logical path, queue, ports, system calls), followed by a 1.0–2.5 second verbal breath/hold so the viewer absorbs the changed diagram before the next sentence begins.
+
+
+2. Free Voice-Over + Word-Timestamp Generation Stack (2026)
+
+To bring the HTML/CSS/JS animation creator to life with zero paid APIs and frame-accurate voice-to-animation sync, use this 3-tier free voice architecture:
+
+Tier Engine / Tool Cost & Requirements Timestamp Granularity Best Use Case
+Tier 1 (Primary Production) edge-tts (Python 7.4.x) 100% Free, no API key, lightweight Python (pip install edge-tts), 400+ neural voices across 100+ languages (English, Tamil, etc.) Exact Word-Level (WordBoundary) in 100-nanosecond ticks (ms = offset / 10_000) — must explicitly pass boundary="WordBoundary" Studio-quality .mp3 voiceover + sync-manifest.json locked to <audio> currentTime for zero-drift playback and video export.
+Tier 2 (100% Offline Local AI) HeadTTS / Kokoro-82M-v1.0-ONNX-timestamped 100% Free & offline; runs locally in browser (WebGPU/WASM) or Node.js (q8f16 ~86 MB model) Phoneme & Word-Level timestamps + visemes Fully offline local desktop/browser apps with zero external servers or rate limits.
+Tier 3 (Zero-Install Instant Preview) Web Speech API (window.speechSynthesis) 100% Free, built directly into Chrome/Edge/Safari, zero downloads Live SpeechSynthesisUtterance.onboundary (event.name === 'word', charIndex) Instant live voice + sync when opening a standalone index.html before running the Python TTS builder.
+
+Critical 2026 edge-tts Detail: In edge-tts 7.x, the default metadata boundary changed to SentenceBoundary. You must pass boundary="WordBoundary" to edge_tts.Communicate(...) to receive per-word timestamps. Also keep edge-tts upgraded (pip install -U edge-tts) to avoid 403 handshake errors when Microsoft rotates tokens.
+
+
+
+
+3. Upgraded Unified Skill Architecture (educational-animation-skill v2.0)
+
+Combine the new Explanation DNA and Voice-Timestamp Sync Engine directly into your existing educational-animation-skill/ folder so one unified agent skill scripts the explanation, generates the free timestamped voiceover, and compiles the audio-synced HTML/CSS/JS animation.
+
+educational-animation-skill/
+├── SKILL.md                                # UPDATED v2.0 (Unified Explanation + Visuals + Voice Sync)
+├── references/
+│   ├── visual-design-system.md             # (Existing from v1.0)
+│   ├── animation-rules.md                  # (Existing from v1.0)
+│   ├── explanation-methodology.md          # (Existing from v1.0)
+│   ├── verbal-explanation-script.md        # NEW: Rhetorical blueprint, signposting & voice scriptwriting
+│   ├── voice-timestamp-sync.md             # NEW: Free TTS tiers, word-anchor binding & audio clock rules
+│   ├── scene-composition.md                # (Existing from v1.0)
+│   └── technical-guidelines.md             # (Existing from v1.0 — extended by voice-timestamp-sync.md)
+├── scripts/
+│   └── generate_voice_sync.py              # NEW: Free edge-tts WordBoundary MP3 + sync-manifest.json builder
+├── templates/
+│   ├── storyboard-template.md              # (Existing from v1.0)
+│   ├── scene-template.md                   # (Existing from v1.0)
+│   ├── project-structure.md                # (Existing from v1.0)
+│   └── narration-script-template.json      # NEW: Declarative scene script + word-anchor schema
+└── examples/
+    ├── example-scene.md
+    └── example-animation-workflow.md
+
+
+A. Updated educational-animation-skill/SKILL.md (v2.0 Additions & Integration)
+
+Replace or update your existing SKILL.md header and workflow section with this unified v2.0 specification:
+
+---
+name: educational-animation-skill
+description: >-
+  Complete educational animation studio skill combining precision dark-mode
+  systems-diagram motion graphics, Core-Dumped-style deductive scriptwriting,
+  and free neural voice-over generation with word-level timestamp synchronization.
+  Generates runnable HTML5, CSS3, Vanilla JS, SVG animations driven by an
+  audio-locked timeline engine using free edge-tts (WordBoundary), offline
+  Kokoro-82M/HeadTTS, or instant Web Speech API fallback. Activate whenever
+  creating, scripting, voicing, or animating an educational explainer.
+metadata:
+  version: "2.0.0"
+  architecture: "audio-locked-svg-timeline"
+  technologies:
+    - HTML5 / CSS3 / Vanilla JS / SVG
+    - Python edge-tts (WordBoundary free neural TTS)
+    - HeadTTS / Kokoro-82M ONNX (optional offline TTS)
+    - Web Speech API (zero-install browser fallback)
+---
+
+# Educational Animation Studio Skill (v2.0 — Visuals + Script + Synced Voice)
+
+## Agent Role
+You are a **Full-Stack Educational Animation Studio**: Scriptwriter, Instructional Designer, Voice-Sync Engineer, and Frontend Motion Developer. Every output must unite:
+1. **Verbal Explanation DNA** (`references/verbal-explanation-script.md`)
+2. **Visual & Motion DNA** (`references/visual-design-system.md`, `references/animation-rules.md`, `references/scene-composition.md`)
+3. **Audio-Locked Timestamp Sync** (`references/voice-timestamp-sync.md`, `scripts/generate_voice_sync.py`)
+
+## Mandatory 13-Step Production Workflow
+1. **Understand the Topic:** Identify the core paradox, failure mode, internal mechanism, and quantitative trade-off.
+2. **Identify Audience, Depth & Language:** Default to Undergraduate / Intermediate / English if unspecified.
+3. **Decompose into Atomic Scenes:** One conceptual leap per scene (6–10 scenes for a complete topic).
+4. **Write the Spoken Narration Script First (`narration.json`):** Follow the 8-Beat Narrative Blueprint and 6-Step Micro-Loop in `references/verbal-explanation-script.md`. Keep pacing at 145–155 WPM with explicit signposting phrases and roleplay lines.
+5. **Tag Word-Anchor Triggers:** Mark exact spoken trigger words in each scene (`anchor: "terminate"`, `anchor: "mailbox"`) that fire visual cues.
+6. **Build the Scene-by-Scene Storyboard:** Map entities to locked semantic color tokens and the 5 layout archetypes.
+7. **Generate Free Timestamped Voice Assets:** Run `scripts/generate_voice_sync.py` (using free `edge-tts` with `boundary="WordBoundary"`) to produce `audio/s01.mp3...` and `audio/sync-manifest.json` containing exact millisecond timestamps for every spoken word. *(If shell execution is unavailable, emit the script + `narration.json` AND embed Web Speech API `onboundary` fallback so the animation speaks immediately in any browser.)*
+8. **Compile the Audio-Locked HTML/CSS/JS Engine:** Bind every animation cue to `AudioSyncTimelineEngine` using word-anchor resolution (`resolveCueTime(anchor, offsetMs)`) so `audioEl.currentTime * 1000` is the single master clock.
+9. **Apply Visual & Motion Rules:** Pure `#000000` canvas, zero shadows, `getTotalLength()` stroke traces, `38/62` dual-view lockstep, and `1.5–4.0s` stillness holds (automatically padded into `postDelayMs` after each scene's audio ends).
+10. **Synchronize Captions:** Highlight the active sentence/phrase cleanly inside `.caption-bar` directly below the 16:9 stage.
+11. **Implement Controls:** Play/Pause (locks audio + animation together), Mute/Volume, Speed (`0.75x / 1x / 1.25x`), Prev/Next/Restart, and Live Voice Mode toggle (`Pre-generated MP3` vs `Browser Speech Fallback`).
+12. **Verify Sync & Edge Cases:** Test rapid Pause/Resume, scene scrubbing, and missing-audio fallback.
+13. **Pass the 14-Point QA Gate:** All 12 v1.0 visual/pedagogical checks PLUS:
+    - **13. Zero Audio-Visual Drift:** Animation clock reads `audioEl.currentTime * 1000` directly whenever MP3 audio is active.
+    - **14. Word-Anchor Hit Accuracy:** Every major diagram reveal, arrow draw, or failure event fires within `-100ms` to `+80ms` of its spoken trigger word.
+
+
+B. New Reference: references/verbal-explanation-script.md
+
+# Verbal Explanation & Scriptwriting Specification
+
+Write every narration script to be **heard aloud alongside moving diagrams**, never as a textbook essay read off a slide.
+
+## 1. The 8-Beat Script Blueprint
+
+1. **Concrete Mystery Hook (15–30s):** Start mid-action with a real program, artifact, or observable behavior (*"What I'm showing here looks like X, but it's actually Y."*). Narrate the concrete data flow in plain verbs BEFORE naming the formal topic.
+2. **Paradox Thesis (10–15s):** State the central tension in one clean sentence (*"Today we'll look at how X, which is [default constraint], manages to [goal]."*).
+3. **Context Re-Definition (15–25s):** Prevent shallow assumptions using the formula: *"X is more than just [naive definition]. It also includes [A, B, C]. Thus, X is not just [naive]. It's [true systems model]."*
+4. **Deductive Derivation (20–35s):** Derive why the mechanism must exist: *"This [constraint], however, introduces a significant drawback..."* → Binary split (`A or B`) → Payoffs → Convergence (*"Notice that in both cases, they need..."*).
+5. **Two-Pillar Roadmap (10s):** Explicitly announce the competing approaches or core halves (*"There are two fundamental models: Model A and Model B."*).
+6. **Repeatable 6-Step Concept Loop (per pillar):**
+   - **Plain-English Name:** *"Let's start with [Name]. As the name suggests..."*
+   - **Baseline + Immediate Failure:** *"Remember, when [baseline rule]... If [actor] attempts to [violate], [mediator] immediately [visible penalty]."*
+   - **Proper Setup:** *"So to allow this safely, [step 1], then [step 2]."*
+   - **Hidden-Catch Spotlight:** *"Here's an important detail: ..."* / *"And notice that I just said [abstract word]. What is actually happening is..."* / *"Some of you might have noticed something odd here."*
+   - **Concrete Counterexample OR First-Person Roleplay:**
+     - Counterexample: *"For example, consider... Suppose... If [consumer] reads this as..., misinterpretations will occur."*
+     - First-Person Roleplay (for privilege/protocol boundaries): Voice the actor politely asking the mediator (*"I need to do X, but I cannot access Y directly, so please handle this for me."*).
+   - **Real-World Bridge + Misconception Fix:** Ask *"Okay, but are there real systems that use this?"* → Map to everyday software → Correct misleading textbook diagrams gently (*"It is usually illustrated this way, although that suggests X. In reality, they are simply Y."*).
+7. **Quantitative Trade-Off + Nuance Guardrail (25–35s):**
+   - Expose the concrete cost (*"Unfortunately, Model B does have a drawback..."*).
+   - Contrast directly against Model A using the same metric.
+   - Always close with a **nuance guardrail** so students don't over-generalize: *"And just to clarify, I'm not saying [Model B] is slow—[Model A] is simply faster. In 99% of cases, [Model B] is more than sufficient."*
+8. **Minimal Sign-Off (5s):** One crisp takeaway sentence and clean exit.
+
+## 2. Linguistic & Pacing Rules
+
+- **Target Word Count per Scene:** Aim for **28–55 words per 12–22s scene** (~145–155 WPM + built-in visual breathing room).
+- **Short-Medium Sentence Cadence:** Never exceed 26 words in a single spoken sentence. Follow every dense conceptual sentence with a crisp 6–12 word anchor sentence.
+- **Zero Slide-Reading:** Never read labels verbatim like *"On the left is P1, on the right is RAM."* Instead describe **agency and causality** (*"When P1 writes 8-bit signed numbers into the shared region..."*) while the animation highlights those exact objects.
+- **Built-In Visual Breaths:** Insert sentence-ending periods (or an explicit `[PAUSE:1200]` marker in `narration.json`) immediately after major spatial morphs, failures, or dual-view reveals so the viewer gets `1.2–2.5s` of stillness.
+- **Exact Verbal Sync Hooks:** Every scene script must include concrete, unambiguous trigger words (`"terminate"`, `"mailbox"`, `"page fault"`, `"TLB"`) that serve as `anchor` keys for `AudioSyncTimelineEngine`.
+
+
+C. New Reference: references/voice-timestamp-sync.md
+
+# Voice Generation & Audio-Locked Timestamp Sync Specification
+
+## 1. The Core Sync Principle: Audio Is the Master Clock
+
+Never run an independent `performance.now()` timer alongside an `<audio>` element—browser timers and audio codecs drift apart by hundreds of milliseconds within seconds, and pause/seek operations break alignment.
+
+Instead, enforce **Single-Source-of-Truth Clocking**:
+- **Mode A (Pre-Generated Free MP3 + `sync-manifest.json` — Default):**
+  - `elapsedMs = audioEl.currentTime * 1000` during speech.
+  - Once `audioEl` ends, seamlessly continue `elapsedMs` via `rAF` for the scene's `postHoldMs` (the mandatory `1500–3000ms` comprehension hold) before advancing.
+  - Because every `AnimOps` cue is a pure function of `elapsedMs`, **Play, Pause, Restart, Playback Speed (`0.75x–1.5x`), and Scrubbing** stay 100% locked to the spoken voice.
+- **Mode B (Web Speech API Fallback — Zero Setup):**
+  - If `audio/sync-manifest.json` is missing (e.g., user opened `index.html` directly without running Python), `AudioSyncTimelineEngine` speaks each scene's `text` via `window.speechSynthesis`.
+  - `utterance.onboundary` (`event.name === 'word'`) maps `event.charIndex` directly to the exact spoken word and snaps/triggers waiting word-anchor cues in real time.
+
+## 2. Word-Anchor Cue Resolution
+
+Instead of brittle hardcoded timestamps (`at: 4280`), scenes declare **word-anchored cues**:
+
+```javascript
+// Triggers 80ms BEFORE the 1st occurrence of the spoken word "terminate"
+{ anchor: 'terminate', occurrence: 1, offsetMs: -80, cue: AnimOps.fadeElement(p2, 1, 0.2, 0, 400) }
+
+When a scene loads:
+
+resolveCues(sceneCues, manifestScene) scans manifestScene.words[] ({ word, startMs, endMs }) case-insensitively (stripping punctuation).
+Computes exact at = Math.max(0, wordEntry.startMs + (offsetMs || 0)).
+If an anchor word isn't found (or when running offline without manifest), gracefully falls back to fallbackAt (proportional character-position estimate across the scene's estimated duration).
+
+3. Recommended Free Neural Voices (edge-tts)
+
+Pick a calm, clear documentary/instructor voice matching the target language:
+
+English (US — Calm Systems Instructor): en-US-AndrewMultilingualNeural (or en-US-GuyNeural, en-US-BrianNeural) with rate="-4%".
+English (UK — Crisp Academic): en-GB-RyanNeural with rate="-3%".
+English (Indian): en-IN-PrabhatNeural or en-IN-NeerjaNeural.
+Tamil: ta-IN-ValluvarNeural (Male) or ta-IN-PallaviNeural (Female).
+
+(Run edge-tts --list-voices to inspect all 400+ available free voices.)
+
+4. Offline Alternative (Zero Network): HeadTTS / Kokoro-82M
+
+When a project requires 100% offline synthesis with word timestamps (no internet dependency):
+
+Use HeadTTS (github.com/met4citizen/HeadTTS) backed by onnx-community/Kokoro-82M-v1.0-ONNX-timestamped (dtype: "q8f16", ~86 MB) via WebGPU/WASM in browser or a local Node.js server (port 8882).
+Map HeadTTS output arrays (words[], wtimes[], wdurations[]) directly into the identical sync-manifest.json schema ({ word, startMs, endMs }) so zero changes are needed in AudioSyncTimelineEngine.
+
+
+---
+
+### D. New Template: `templates/narration-script-template.json`
+
+```json
+{
+  "project": "virtual-memory-paging",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "postHoldMs": 1800,
+      "text": "Every running program thinks it owns one clean, private, contiguous block of RAM. Even when P2 launches beside it, P2 sees the exact same address range starting at zero. Yet both live inside the same finite physical RAM chip. How does the operating system pull off this illusion?"
+    },
+    {
+      "id": "s02-fragmentation",
+      "postHoldMs": 2000,
+      "text": "If the OS places every process in one unbroken chunk of physical RAM, holes form over time. Two separate two-megabyte holes exist, four megabytes of free RAM in total. Now P3 arrives asking for four megabytes of contiguous memory. Even though four megabytes is free, neither hole fits P3. External fragmentation blocks the load."
+    }
+  ]
+}
+
+
+4. Complete Free Voice + Word-Timestamp Generator (scripts/generate_voice_sync.py)
+
+Run this script once per project. It uses free edge-tts with boundary="WordBoundary", retries gracefully on transient WebSocket drops, saves each scene's .mp3, and emits audio/sync-manifest.json with exact millisecond word timestamps ready for the HTML animation engine.
+
+#!/usr/bin/env python3
+"""
+Free Neural Voice + Exact Word-Timestamp Generator for educational-animation-skill (v2.0)
+Uses Microsoft Edge free neural TTS via `edge-tts` (7.x+) with `boundary="WordBoundary"`.
+
+Install:
+    pip install -U edge-tts
+
+Run:
+    python scripts/generate_voice_sync.py narration.json --out audio
+"""
+
+import argparse
+import asyncio
+import json
+import re
+from pathlib import Path
+import edge_tts
+
+TICKS_PER_MS = 10_000  # edge-tts emits 100-nanosecond ticks (10,000 ticks = 1 ms)
+
+
+def normalize_token(word: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9\u0B80-\u0BFF]+", "", word).lower()
+
+
+async def synthesize_scene(
+    scene_id: str,
+    text: str,
+    voice: str,
+    rate: str,
+    pitch: str,
+    out_mp3: Path,
+    max_retries: int = 3,
+) -> dict:
+    """Generates MP3 audio and collects exact word-level timestamps in ms."""
+    last_err = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            communicate = edge_tts.Communicate(
+                text=text,
+                voice=voice,
+                rate=rate,
+                pitch=pitch,
+                boundary="WordBoundary",  # Required in edge-tts 7.x+ for per-word timing
+            )
+
+            audio_chunks = bytearray()
+            words = []
+
+            async for chunk in communicate.stream():
+                ctype = chunk.get("type")
+                if ctype == "audio":
+                    audio_chunks.extend(chunk["data"])
+                elif ctype == "WordBoundary":
+                    start_ms = round(chunk["offset"] / TICKS_PER_MS, 2)
+                    dur_ms = round(chunk["duration"] / TICKS_PER_MS, 2)
+                    raw_word = chunk["text"]
+                    words.append({
+                        "word": raw_word,
+                        "norm": normalize_token(raw_word),
+                        "startMs": start_ms,
+                        "endMs": round(start_ms + dur_ms, 2),
+                    })
+
+            if not audio_chunks:
+                raise RuntimeError(f"No audio bytes received for scene '{scene_id}'.")
+
+            out_mp3.write_bytes(bytes(audio_chunks))
+            speech_end_ms = words[-1]["endMs"] if words else 0.0
+
+            return {
+                "id": scene_id,
+                "audioFile": f"audio/{out_mp3.name}",
+                "text": text,
+                "speechDurationMs": speech_end_ms,
+                "words": words,
+            }
+
+        except Exception as exc:
+            last_err = exc
+            wait_s = attempt * 1.5
+            print(f"[retry {attempt}/{max_retries}] {scene_id}: {exc} — waiting {wait_s}s...")
+            await asyncio.sleep(wait_s)
+
+    raise RuntimeError(f"Failed to synthesize '{scene_id}' after {max_retries} attempts: {last_err}")
+
+
+async def build_manifest(narration_path: Path, out_dir: Path) -> None:
+    spec = json.loads(narration_path.read_text(encoding="utf-8"))
+    voice = spec.get("voice", "en-US-AndrewMultilingualNeural")
+    rate = spec.get("rate", "-4%")
+    pitch = spec.get("pitch", "+0Hz")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "project": spec.get("project", "educational-animation"),
+        "voice": voice,
+        "rate": rate,
+        "scenes": {},
+    }
+
+    for scene in spec["scenes"]:
+        sid = scene["id"]
+        text = scene["text"].strip()
+        post_hold_ms = int(scene.get("postHoldMs", 1800))
+        mp3_path = out_dir / f"{sid}.mp3"
+
+        print(f"Synthesizing {sid} ({voice})...")
+        result = await synthesize_scene(sid, text, voice, rate, pitch, mp3_path)
+        result["postHoldMs"] = post_hold_ms
+        result["totalDurationMs"] = round(result["speechDurationMs"] + post_hold_ms, 2)
+        manifest["scenes"][sid] = result
+        print(f"  -> {mp3_path.name}: {len(result['words'])} word timestamps ({result['speechDurationMs']/1000:.2f}s)")
+
+    manifest_path = out_dir / "sync-manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\nSaved word-timestamp manifest -> {manifest_path}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate free edge-tts MP3 + word timestamps.")
+    parser.add_argument("narration_json", type=Path, help="Path to narration.json")
+    parser.add_argument("--out", type=Path, default=Path("audio"), help="Output directory for MP3s & manifest")
+    args = parser.parse_args()
+    asyncio.run(build_manifest(args.narration_json, args.out))
+
+
+if __name__ == "__main__":
+    main()
+
+
+5. Audio-Locked Sync Engine Drop-In (AudioSyncTimelineEngine)
+
+Drop this upgraded engine into script.js (replacing the silent TimelineEngine from v1.0). It:
+
+Automatically loads audio/sync-manifest.json when available and locks all SVG animations to audioEl.currentTime * 1000 (zero drift).
+Resolves word-anchor cues ({ anchor: "P2", occurrence: 1, offsetMs: -60, cue: ... }) directly against edge-tts word timestamps.
+Renders live word-highlighted narration captions in .caption-bar synced word-by-word.
+Falls back automatically to the Web Speech API (speechSynthesis + onboundary) if you open index.html without generating MP3s first!
+
+/* =====================================================================
+ * AUDIO-LOCKED WORD-SYNC TIMELINE ENGINE (v2.0)
+ * Supports:
+ *   1. Pre-generated edge-tts / Kokoro MP3 + sync-manifest.json (Primary)
+ *   2. Native Browser Web Speech API + onboundary (Zero-install Fallback)
+ * ===================================================================== */
+
+function normalizeWord(w) {
+  return String(w || '').replace(/[^a-zA-Z0-9\u0B80-\u0BFF]+/g, '').toLowerCase();
+}
+
+/**
+ * Helper used inside scene definitions to bind an animation cue to a spoken word.
+ * Example:
+ *   onWord('fragmentation', AnimOps.fadeElement(rejectBubble, 0, 1, 0, 400), { offsetMs: -100, fallbackAt: 6400 })
+ */
+function onWord(anchor, animCue, opts = {}) {
+  return {
+    ...animCue,
+    anchor: normalizeWord(anchor),
+    occurrence: opts.occurrence || 1,
+    offsetMs: opts.offsetMs ?? -60, // Lead slightly (-60ms) so visual lands on the syllable
+    fallbackAt: opts.fallbackAt ?? animCue.at ?? 0
+  };
+}
+
+class AudioSyncTimelineEngine {
+  constructor(scenes, manifestUrl = 'audio/sync-manifest.json') {
+    this.scenes = scenes;
+    this.manifestUrl = manifestUrl;
+    this.manifest = null;
+    this.voiceMode = 'mp3'; // 'mp3' | 'webspeech' | 'silent'
+
+    this.svg = document.getElementById('stage-svg');
+    this.frame = document.getElementById('stage-frame');
+    this.layers = {
+      bg:   document.getElementById('layer-bg'),
+      main: document.getElementById('layer-main'),
+      fx:   document.getElementById('layer-fx'),
+      ui:   document.getElementById('layer-ui')
+    };
+
+    this.captionEl = document.getElementById('caption-text');
+    this.counterEl = document.getElementById('scene-counter');
+    this.titleEl = document.getElementById('scene-title-label');
+    this.progressEl = document.getElementById('progress-fill');
+    this.timeEl = document.getElementById('time-readout');
+    this.playBtn = document.getElementById('btn-play');
+    this.selectEl = document.getElementById('scene-select');
+
+    this.audio = new Audio();
+    this.audio.preload = 'auto';
+    this.audioEnded = false;
+    this.audio.addEventListener('ended', () => { this.audioEnded = true; });
+
+    this.currentIndex = 0;
+    this.elapsed = 0;
+    this.sceneDuration = 10000;
+    this.playing = false;
+    this.lastTs = 0;
+    this.rafId = null;
+    this.runId = 0;
+
+    this.activeCues = [];
+    this.activeWords = [];
+    this.wordSpans = [];
+    this.activeOnFrame = null;
+    this.activeOnExit = null;
+
+    this._initUI();
+    this._boot();
+  }
+
+  async _boot() {
+    try {
+      const res = await fetch(this.manifestUrl);
+      if (res.ok) {
+        this.manifest = await res.json();
+        this.voiceMode = 'mp3';
+      } else {
+        this.voiceMode = 'speechSynthesis' in window ? 'webspeech' : 'silent';
+      }
+    } catch {
+      // file:// or no audio folder yet -> auto-fallback to browser Web Speech API
+      this.voiceMode = 'speechSynthesis' in window ? 'webspeech' : 'silent';
+    }
+    this.loadScene(0, false);
+  }
+
+  _initUI() {
+    this.scenes.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = s.title;
+      this.selectEl.appendChild(opt);
+    });
+
+    this.playBtn.addEventListener('click', () => (this.playing ? this.pause() : this.play()));
+    document.getElementById('btn-restart').addEventListener('click', () => this.loadScene(this.currentIndex, true));
+    document.getElementById('btn-prev').addEventListener('click', () => this.goToScene(this.currentIndex - 1));
+    document.getElementById('btn-next').addEventListener('click', () => this.goToScene(this.currentIndex + 1));
+    this.selectEl.addEventListener('change', (e) => this.goToScene(Number(e.target.value)));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'SELECT') return;
+      if (e.code === 'Space') { e.preventDefault(); this.playing ? this.pause() : this.play(); }
+      if (e.code === 'ArrowRight') this.goToScene(this.currentIndex + 1);
+      if (e.code === 'ArrowLeft') this.goToScene(this.currentIndex - 1);
+      if (e.key === 'r' || e.key === 'R') this.loadScene(this.currentIndex, true);
+    });
+  }
+
+  _resolveWordTimestamps(cues, manifestScene) {
+    const words = manifestScene?.words || [];
+    return cues.map((cue) => {
+      let resolvedAt = cue.at ?? cue.fallbackAt ?? 0;
+      if (cue.anchor && words.length > 0) {
+        let hits = 0;
+        for (const w of words) {
+          if (w.norm === cue.anchor || w.norm.startsWith(cue.anchor)) {
+            hits++;
+            if (hits === (cue.occurrence || 1)) {
+              resolvedAt = Math.max(0, w.startMs + (cue.offsetMs || 0));
+              break;
+            }
+          }
+        }
+      }
+      return { ...cue, at: resolvedAt, started: false, done: false };
+    });
+  }
+
+  _renderWordCaptions(words, fallbackText) {
+    this.captionEl.innerHTML = '';
+    this.wordSpans = [];
+    if (words && words.length > 0) {
+      words.forEach((w, idx) => {
+        const span = document.createElement('span');
+        span.textContent = w.word + (idx < words.length - 1 ? ' ' : '');
+        span.style.transition = 'color 120ms ease';
+        span.style.color = '#8a8a8a';
+        this.captionEl.appendChild(span);
+        this.wordSpans.push(span);
+      });
+    } else if (fallbackText) {
+      this.captionEl.textContent = fallbackText;
+    }
+  }
+
+  _highlightActiveWord(ms) {
+    if (!this.activeWords.length) return;
+    for (let i = 0; i < this.activeWords.length; i++) {
+      const w = this.activeWords[i];
+      const span = this.wordSpans[i];
+      if (!span) continue;
+      if (ms >= w.startMs && ms <= w.endMs + 120) {
+        span.style.color = '#f5a623'; // Active spoken word in Amber Gold
+      } else if (ms > w.endMs + 120) {
+        span.style.color = '#ffffff'; // Spoken words crisp white
+      } else {
+        span.style.color = '#7a7a7a'; // Upcoming words muted
+      }
+    }
+  }
+
+  _stopAudio() {
+    this.audio.pause();
+    this.audio.currentTime = 0;
+    this.audioEnded = false;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  _clearStage() {
+    if (this.activeOnExit) this.activeOnExit();
+    Object.values(this.layers).forEach((g) => { g.innerHTML = ''; });
+    this.svg.setAttribute('viewBox', '0 0 1280 720');
+    this.activeCues = [];
+    this.activeWords = [];
+    this.wordSpans = [];
+    this.activeOnFrame = null;
+    this.activeOnExit = null;
+  }
+
+  loadScene(index, autoPlay = false) {
+    this.runId++;
+    this.pause();
+    this._stopAudio();
+    this._clearStage();
+
+    this.currentIndex = Math.max(0, Math.min(index, this.scenes.length - 1));
+    const scene = this.scenes[this.currentIndex];
+    const mScene = this.manifest?.scenes?.[scene.id] || null;
+
+    this.elapsed = 0;
+    this.activeWords = mScene?.words || [];
+    this.sceneDuration = mScene?.totalDurationMs || scene.duration;
+
+    if (this.voiceMode === 'mp3' && mScene?.audioFile) {
+      this.audio.src = mScene.audioFile;
+      this.audio.load();
+    }
+
+    this.counterEl.textContent = `Scene ${this.currentIndex + 1} / ${this.scenes.length}`;
+    this.titleEl.textContent = scene.title;
+    this.selectEl.value = String(this.currentIndex);
+
+    const built = scene.setup({
+      svg: this.svg,
+      layers: this.layers,
+      setCaption: (txt) => {
+        if (!this.activeWords.length) this.captionEl.textContent = txt;
+      }
+    });
+
+    this._renderWordCaptions(this.activeWords, scene.narrationText || '');
+    this.activeCues = this._resolveWordTimestamps(built.cues || [], mScene);
+    this.activeOnFrame = built.onFrame || null;
+    this.activeOnExit = built.onExit || null;
+
+    this._stepCues(0);
+    this._updateHUD();
+    if (autoPlay) this.play();
+  }
+
+  _startWebSpeechFallback(scene) {
+    if (!scene.narrationText || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(scene.narrationText);
+    utter.rate = 0.96;
+    const seenCounts = {};
+
+    utter.onboundary = (ev) => {
+      if (ev.name !== 'word') return;
+      const tail = scene.narrationText.slice(ev.charIndex);
+      const match = tail.match(/^[^\s]+/);
+      if (!match) return;
+      const norm = normalizeWord(match[0]);
+      seenCounts[norm] = (seenCounts[norm] || 0) + 1;
+
+      // Snap any pending cue anchored to this exact spoken word immediately
+      for (const cue of this.activeCues) {
+        if (!cue.started && cue.anchor === norm && (cue.occurrence || 1) === seenCounts[norm]) {
+          cue.at = this.elapsed;
+        }
+      }
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  goToScene(targetIndex) {
+    if (targetIndex < 0 || targetIndex >= this.scenes.length) return;
+    const mode = this.scenes[this.currentIndex]?.transition || 'fade';
+    const token = ++this.runId;
+    this.pause();
+    this._stopAudio();
+
+    if (mode === 'flipY') {
+      this.frame.classList.add('flip-out');
+      window.setTimeout(() => {
+        if (token !== this.runId) return;
+        this.loadScene(targetIndex, false);
+        this.frame.classList.remove('flip-out');
+        this.frame.classList.add('flip-in-start');
+        void this.frame.offsetWidth;
+        this.frame.classList.remove('flip-in-start');
+        this.play();
+      }, 350);
+    } else {
+      this.frame.classList.add('fade-out');
+      window.setTimeout(() => {
+        if (token !== this.runId) return;
+        this.loadScene(targetIndex, true);
+        this.frame.classList.remove('fade-out');
+      }, 300);
+    }
+  }
+
+  play() {
+    if (this.playing) return;
+    const scene = this.scenes[this.currentIndex];
+    if (this.elapsed >= this.sceneDuration) {
+      this.loadScene(this.currentIndex, true);
+      return;
+    }
+
+    this.playing = true;
+    this.playBtn.textContent = '⏸ Pause';
+    this.lastTs = performance.now();
+
+    const mScene = this.manifest?.scenes?.[scene.id];
+    if (this.voiceMode === 'mp3' && mScene && !this.audioEnded) {
+      this.audio.play().catch(() => {
+        this.voiceMode = 'webspeech';
+        this._startWebSpeechFallback(scene);
+      });
+    } else if (this.voiceMode === 'webspeech' && this.elapsed < 50) {
+      this._startWebSpeechFallback(scene);
+    }
+
+    const tick = (now) => {
+      if (!this.playing) return;
+      const dt = Math.min(now - this.lastTs, 50);
+      this.lastTs = now;
+
+      // SINGLE MASTER CLOCK: lock elapsed directly to audio.currentTime while audio plays
+      if (this.voiceMode === 'mp3' && mScene && !this.audioEnded && !this.audio.paused) {
+        this.elapsed = this.audio.currentTime * 1000;
+      } else {
+        this.elapsed += dt;
+      }
+
+      this._stepCues(dt);
+      this._highlightActiveWord(this.elapsed);
+      this._updateHUD();
+
+      if (this.elapsed >= this.sceneDuration) {
+        if (this.currentIndex < this.scenes.length - 1) {
+          this.goToScene(this.currentIndex + 1);
+        } else {
+          this.pause();
+        }
+        return;
+      }
+      this.rafId = requestAnimationFrame(tick);
+    };
+    this.rafId = requestAnimationFrame(tick);
+  }
+
+  pause() {
+    this.playing = false;
+    this.playBtn.textContent = '▶ Play';
+    if (!this.audio.paused) this.audio.pause();
+    if ('speechSynthesis' in window) window.speechSynthesis.pause();
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    this.rafId = null;
+  }
+
+  _stepCues(dt) {
+    for (const cue of this.activeCues) {
+      if (this.elapsed < cue.at || cue.done) continue;
+      if (!cue.started) {
+        cue.started = true;
+        if (cue.onStart) cue.onStart();
+      }
+      if (cue.duration <= 0) {
+        if (cue.onComplete) cue.onComplete();
+        cue.done = true;
+        continue;
+      }
+      const raw = Math.min(1, (this.elapsed - cue.at) / cue.duration);
+      const eased = (cue.easing || EASING.enter)(raw);
+      if (cue.onUpdate) cue.onUpdate(eased);
+      if (raw >= 1) {
+        if (cue.onComplete) cue.onComplete();
+        cue.done = true;
+      }
+    }
+    if (this.activeOnFrame) this.activeOnFrame(dt, this.elapsed);
+  }
+
+  _updateHUD() {
+    const pct = Math.min(100, (this.elapsed / this.sceneDuration) * 100);
+    this.progressEl.style.width = `${pct}%`;
+    this.timeEl.textContent =
+      `${(this.elapsed / 1000).toFixed(1).padStart(4, '0')}s / ${(this.sceneDuration / 1000).toFixed(1).padStart(4, '0')}s`;
+  }
+}
+
+Example: Wiring Word-Anchored Cues Inside Any Scene
+
+// Inside Scene 2 (Fragmentation) setup():
+cues: [
+  onWord('physical',      AnimOps.fadeElement(ram.group, 0, 1, 0, 450),     { fallbackAt: 400 }),
+  onWord('holes',         AnimOps.fadeElement(b1.group, 0, 1, 0, 400),      { occurrence: 2, fallbackAt: 2200 }),
+  onWord('P3',            AnimOps.fadeElement(p3, 0, 1, 0, 350),            { occurrence: 1, fallbackAt: 4200 }),
+  onWord('contiguous',    AnimOps.drawLine(tryArrow, 0, 550),               { fallbackAt: 5200 }),
+  onWord('fragmentation', AnimOps.fadeElement(rejectBubble, 0, 1, 0, 400),  { offsetMs: -120, fallbackAt: 6400 })
+]
+
+
+6. How to Run the Voice-Synced Pipeline Locally
+
+Install the free neural TTS library (once):pip install -U edge-tts
+
+
+Generate synced voice MP3s + word timestamps from your scene script:python scripts/generate_voice_sync.py narration.json --out audio
+
+
+Serve the project locally (so fetch('audio/sync-manifest.json') loads cleanly without file:// CORS blocks):python -m http.server 8000
+
+
+Open http://localhost:8000 and hit Play (Space). Every arrow trace, memory reveal, failure highlight, and amber caption word stays frame-locked to the voice.
+
+Powered by AI Exporter (https://saveai.net)

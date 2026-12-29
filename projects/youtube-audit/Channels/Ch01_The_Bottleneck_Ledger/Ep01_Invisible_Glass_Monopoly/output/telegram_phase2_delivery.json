@@ -1,0 +1,47 @@
+﻿{
+    "deliveries":  [
+                       {
+                           "item":  "phase2_summary",
+                           "ok":  true,
+                           "message_id":  18
+                       },
+                       {
+                           "item":  "ep01_thumbnail_1280x720.png",
+                           "ok":  true,
+                           "message_id":  19
+                       },
+                       {
+                           "item":  "Ep01_Ch01_Telegram_Preview_720p.mp4",
+                           "ok":  true,
+                           "message_id":  20
+                       },
+                       {
+                           "item":  "ep01_full_script.md",
+                           "ok":  true,
+                           "message_id":  21
+                       },
+                       {
+                           "item":  "ep01_captions.srt",
+                           "ok":  true,
+                           "message_id":  22
+                       },
+                       {
+                           "item":  "ep01_youtube_chapters.txt",
+                           "ok":  true,
+                           "message_id":  23
+                       },
+                       {
+                           "item":  "qa_report.json",
+                           "ok":  true,
+                           "message_id":  24
+                       },
+                       {
+                           "item":  "youtube_packaging.md",
+                           "ok":  true,
+                           "message_id":  25
+                       }
+                   ],
+    "bot":  "@YTAIAnalyzerbot",
+    "items":  8,
+    "delivered_at":  "2026-12-29T15:11:18.8726620+05:30"
+}

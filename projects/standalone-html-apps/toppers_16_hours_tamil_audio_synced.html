@@ -1,0 +1,3136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Topper's 16 Hours — Tamil Audio Synced (English Visuals)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ui-bg: #0b0b0d;
+    --ui-panel: #141418;
+    --ui-border: #26262e;
+    --ui-text: #f2f2f5;
+    --ui-muted: #8b8b99;
+    --ui-accent: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    gap: 14px;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 12px rgba(255,255,255,0.65);
+  }
+
+  .brand h1 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .brand span {
+    font-size: 12px;
+    color: var(--ui-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  canvas#stage {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #000;
+  }
+
+  .export-hud {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 10;
+    pointer-events: auto;
+  }
+
+  .export-hud.active { display: flex; }
+
+  .export-card {
+    background: #111116;
+    border: 1px solid #2e2e38;
+    border-radius: 14px;
+    padding: 22px 28px;
+    width: min(460px, 90%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .export-title {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff3b3b;
+    animation: pulseRec 1s infinite;
+  }
+
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #23232c;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #ffffff;
+    transition: width 0.1s linear;
+  }
+
+  .export-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ui-muted);
+  }
+
+  .controls-panel {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .time-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ui-text);
+    min-width: 118px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrubber-wrap {
+    position: relative;
+    flex: 1;
+    height: 28px;
+    display: flex;
+    align-items: center;
+  }
+
+  input[type="range"]#scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #272732;
+    border-radius: 99px;
+    outline: none;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  input[type="range"]#scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #000;
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+    cursor: pointer;
+  }
+
+  .scene-ticks {
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    transform: translateY(-50%);
+    height: 12px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .scene-tick {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 12px;
+    background: rgba(255,255,255,0.18);
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button, select, label.file-btn {
+    background: #1d1d24;
+    color: var(--ui-text);
+    border: 1px solid #2e2e3a;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button:hover, select:hover, label.file-btn:hover {
+    background: #272732;
+    border-color: #444456;
+  }
+
+  button:active { transform: scale(0.97); }
+
+  button.primary {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  button.primary:hover {
+    background: #e4e4ec;
+  }
+
+  button.danger {
+    background: #2a1418;
+    color: #ff8a93;
+    border-color: #55232a;
+  }
+
+  button.active-toggle {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  select {
+    max-width: 260px;
+    text-overflow: ellipsis;
+  }
+
+  .offset-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #1d1d24;
+    border: 1px solid #2e2e3a;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    color: var(--ui-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .offset-box input {
+    width: 58px;
+    background: #111116;
+    color: #fff;
+    border: 1px solid #2e2e3a;
+    border-radius: 5px;
+    padding: 2px 5px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    text-align: right;
+  }
+
+  input[type="file"] { display: none; }
+
+  .scene-info-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #202028;
+    font-size: 12px;
+    color: var(--ui-muted);
+  }
+
+  .scene-badge {
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+    background: #22222c;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+
+  .status-msg {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #a5f3c0;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>Topper's 16 Hours (English · Tamil Audio Sync)</h1>
+      <span>47 Scenes · 1920×1080 · 04:15.2</span>
+    </div>
+
+    <div class="top-actions">
+      <label class="file-btn" title="Load your Tamil MP3 narration to sync playback and mux into exported video">
+        ♫ Load Tamil Audio
+        <input type="file" id="audioInput" accept="audio/*,video/*" />
+      </label>
+
+      <label class="file-btn" title="Optional: Load custom circular portrait photo for Pratham scenes (04:02–04:09)">
+        ☺ Avatar
+        <input type="file" id="avatarInput" accept="image/*" />
+      </label>
+
+      <select id="exportRes" title="Export Resolution">
+        <option value="1920x1080" selected>1080p (1920×1080)</option>
+        <option value="1280x720">720p (1280×720)</option>
+      </select>
+
+      <select id="exportFps" title="Export Frame Rate">
+        <option value="60" selected>60 FPS</option>
+        <option value="30">30 FPS</option>
+      </select>
+
+      <button id="exportSceneBtn" title="Quickly record and download only the currently selected scene">
+        ● Export Scene
+      </button>
+
+      <button id="exportFullBtn" class="primary" title="Record full 00:00 → 04:15.2 animation with Tamil audio and download video">
+        ⬇ Export Full Video
+      </button>
+    </div>
+  </div>
+
+  <!-- 16:9 Canvas Stage -->
+  <div class="stage-wrap">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+
+    <div class="export-hud" id="exportHud">
+      <div class="export-card">
+        <div class="export-title"><span class="rec-dot"></span><span id="exportHudTitle">Recording Video...</span></div>
+        <div class="progress-track"><div class="progress-fill" id="exportProgress"></div></div>
+        <div class="export-meta" id="exportMeta">00:00.0 / 04:15.2 · 0% · Keep tab visible</div>
+        <div style="display:flex; justify-content:center; gap:8px; margin-top:4px;">
+          <button id="cancelExportBtn" class="danger">Cancel Export</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Playback & Scene Controls -->
+  <div class="controls-panel">
+    <div class="timeline-row">
+      <div class="time-readout" id="timeReadout">00:00.0 / 04:15.2</div>
+      <div class="scrubber-wrap">
+        <div class="scene-ticks" id="sceneTicks"></div>
+        <input type="range" id="scrubber" min="0" max="255.24" step="0.05" value="0" />
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="btn-group">
+        <button id="playBtn" class="primary">▶ Play</button>
+        <button id="restartBtn" title="Restart (R)">↺</button>
+        <button id="prevBtn" title="Previous Scene (←)">⏮</button>
+        <button id="nextBtn" title="Next Scene (→)">⏭</button>
+        <select id="speedSelect" title="Playback Speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2.0×</option>
+        </select>
+        <select id="captionMode" title="On-Canvas Subtitles">
+          <option value="off" selected>CC: Off</option>
+          <option value="en">CC: English</option>
+          <option value="ta">CC: Tamil</option>
+        </select>
+        <div class="offset-box" title="Fine-tune animation alignment relative to audio (positive = visuals earlier, negative = visuals later)">
+          Sync
+          <input type="number" id="syncOffsetMs" value="0" step="50" min="-3000" max="3000" />
+          ms
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <select id="sceneSelect" title="Jump to any of the 47 scenes"></select>
+        <button id="fullscreenBtn" title="Fullscreen Stage (F)">⛶</button>
+      </div>
+    </div>
+
+    <div class="scene-info-strip">
+      <div>
+        <span class="scene-badge" id="sceneBadge">SCENE 01 / 47</span>
+        <span id="narrationPreview" style="margin-left:8px;"></span>
+      </div>
+      <div class="status-msg" id="statusMsg">Load your Tamil MP3 above, then press Space to preview or Export Full Video</div>
+    </div>
+  </div>
+</div>
+
+<audio id="bgAudio" crossorigin="anonymous"></audio>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. CONSTANTS & LOGICAL COORDINATE SPACE (1920 x 1080)
+  // =========================================================================
+  const W = 1920;
+  const H = 1080;
+  const TOTAL_DURATION = 255.24; // Exact duration of Tamil MP3 narration
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  const FONT_SANS = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  const FONT_MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+
+  // =========================================================================
+  // 2. MATH & EASING HELPERS
+  // =========================================================================
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const invLerp = (a, b, v) => clamp((v - a) / (b - a || 1e-6));
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInCubic = t => Math.pow(clamp(t), 3);
+  const easeInOutCubic = t => {
+    t = clamp(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+  const easeOutQuart = t => 1 - Math.pow(1 - clamp(t), 4);
+  const easeOutBack = t => {
+    t = clamp(t);
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
+  const hash = n => {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  };
+  const noise2D = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const n00 = hash(xi * 57 + yi * 131);
+    const n10 = hash((xi + 1) * 57 + yi * 131);
+    const n01 = hash(xi * 57 + (yi + 1) * 131);
+    const n11 = hash((xi + 1) * 57 + (yi + 1) * 131);
+    return lerp(lerp(n00, n10, u), lerp(n01, n11, u), v);
+  };
+
+  function formatTime(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const rem = s - m * 60;
+    return `${String(m).padStart(2, '0')}:${rem < 10 ? '0' : ''}${rem.toFixed(1)}`;
+  }
+
+  // =========================================================================
+  // 3. ALL 47 SCENES — PAUSE-LOCKED TO TAMIL AUDIO (00:00.0 – 04:15.24)
+  //    AND 100% ENGLISH ON-SCREEN VISUALS
+  // =========================================================================
+  const SCENES = [
+    // ACT 1: The 16-Hour Illusion (00:00.0 - 00:44.5)
+    { id: 1,  start: 0.00,   end: 5.21,   act: 1, headline: "Topper's [16 hours]",
+      en: "Every topper says in interviews that they studied 16 hours a day.",
+      ta: "ஒவ்வொரு டாப்பரும் இன்டர்வியூல சொல்லுவாங்க, அவங்க 16 மணி நேரம் படிச்சாங்கன்னு." },
+    { id: 2,  start: 5.21,   end: 13.22,  act: 1, headline: "Never [planned] it",
+      en: "But one thing they never tell you: they never planned those 16 hours.",
+      ta: "ஆனா ஒரு விஷயம் அவங்க எப்பவுமே சொல்றதில்ல. அவங்க அந்த 16 மணி நேரத்த எப்பவுமே பிளான் பண்ணல." },
+    { id: 3,  start: 13.22,  end: 15.56,  act: 1, headline: "Then [how]?",
+      en: "Then how did it happen?",
+      ta: "அப்போ, அது எப்படி நடந்துச்சு?" },
+    { id: 4,  start: 15.56,  end: 21.64,  act: 1, headline: "Not forced, it [just happens]",
+      en: "Actually, nobody forces 16 hours — it just happens on its own.",
+      ta: "ஆக்சுவலி 16 மணி நேரம் யாரும் உட்கார்ந்து பண்றதில்ல. அது தானாவே நடந்திடும்." },
+    { id: 5,  start: 21.64,  end: 27.90,  act: 1, headline: "[8 hours] can be planned",
+      en: "You can plan 8 hours. Make a timetable, keep some discipline, and it gets done.",
+      ta: "எட்டு மணி நேரம் நீங்க பிளான் பண்ணலாம். ஒரு டைம் டேபிள் போடுங்க, கொஞ்சம் டிசிப்ளின் வைங்க, முடிஞ்சிரும்." },
+    { id: 6,  start: 27.90,  end: 37.30,  act: 1, headline: "What if you [force] it?",
+      en: "Force 16 hours and you'll last two or three days, hit guilt, and crash back to 4 hours.",
+      ta: "ஆனா 16 மணி நேரத்த ஃபோர்ஸ் பண்ண போனீங்கன்னா ரெண்டு மூணு நாள் ஓடும். அப்புறம் கில்ட் வரும், மறுபடியும் அதே நாலு மணி நேரத்துக்கு வந்துடுவீங்க." },
+    { id: 7,  start: 37.30,  end: 44.50,  act: 1, headline: "What's inside [them]?",
+      en: "So what do people who reach 16 hours have that you don't?",
+      ta: "அப்போ கேள்வி என்னன்னா 16 மணி நேரம் வரைக்கும் போறவங்ககிட்ட அப்படி என்ன இருக்கு உங்ககிட்ட இல்லாதது?" },
+
+    // ACT 2: Flow State, Dopamine & Noise (00:44.5 - 02:09.53)
+    { id: 8,  start: 44.50,  end: 49.76,  act: 2, headline: "A state: [flow]",
+      en: "They have a state — it's called flow.",
+      ta: "அவங்ககிட்ட ஒரு ஸ்டேட் இருக்கு. அதைத்தான் ஃப்ளோ அப்படின்னு சொல்லுவாங்க." },
+    { id: 9,  start: 49.76,  end: 60.06,  act: 2, headline: "Everything else is [effort]",
+      en: "In flow, everything besides studying feels like effort — even picking up your phone feels heavy.",
+      ta: "ஃப்ளோ இருக்கும்போது படிப்ப தவிர மத்த எல்லாமே ஒரு பெரிய எஃபர்ட் மாதிரி தெரியும். போன் எடுக்கிறது கூட பாரமா தோணும்." },
+    { id: 10, start: 60.06,  end: 65.16,  act: 2, headline: "[Normally]?",
+      en: "Normally, watching reels feels easy while studying feels hard.",
+      ta: "நார்மலி என்ன ஆகும்? ரீல்ஸ் பாக்குறது ரொம்ப ஈஸி, ஆனா படிப்பு கஷ்டம்." },
+    { id: 11, start: 65.16,  end: 68.94,  act: 2, headline: "In flow, it [flips]",
+      en: "In flow, that flips completely upside down.",
+      ta: "ஃப்ளோ இருக்கும்போது இது அப்படியே தலைகீழா மாறிடும்." },
+    { id: 12, start: 68.94,  end: 79.11,  act: 2, headline: "The [source] of dopamine",
+      en: "Why does it flip? Because the same dopamine you get from reels now starts coming from studying.",
+      ta: "இப்போ இது ஏன் தலைகீழா மாறுது? ஏன்னா ரீல்ஸ் பார்த்தா கிடைக்கிற அதே டோபமைன் ஃப்ளோ இருக்கும்போது படிப்புல இருந்து கிடைக்க ஆரம்பிச்சிடும்." },
+    { id: 13, start: 79.11,  end: 94.09,  act: 2, headline: "Source: [improvement]",
+      en: "There is only one source: seeing yourself improve. You study and notice you're better than before.",
+      ta: "இதுக்கு சோர்ஸ் ஒன்னே ஒன்னுதான் — நீங்க இம்ப்ரூவ் ஆகுறத நீங்களே பாக்குறது. நான் முன்னாடிய விட பெட்டர் ஆகிருக்கேன்னு தெரியுது." },
+    { id: 14, start: 94.09,  end: 99.32,  act: 2, headline: "See it, then [study more]",
+      en: "That feels great, so you naturally study even more.",
+      ta: "அது ஒரு நல்ல ஃபீல் கொடுக்குது. அதனால நீங்க இன்னும் அதிகமா படிக்கிறீங்க." },
+    { id: 15, start: 99.32,  end: 104.80, act: 2, headline: "This [loop] is flow",
+      en: "Study, improve, study again — that loop is flow.",
+      ta: "படிங்க, இம்ப்ரூவ் ஆகுங்க, மறுபடியும் படிங்க. இந்த லூப் தான் ஃப்ளோ." },
+    { id: 16, start: 104.80, end: 109.45, act: 2, headline: "Why isn't everyone in [flow]?",
+      en: "If it's this simple, why can't everyone enter flow?",
+      ta: "ஆனா இது இவ்வளவு சிம்பிள் தானே. அப்போ ஏன் எல்லாராலயும் ஃப்ளோக்குள்ள போக முடியல?" },
+    { id: 17, start: 109.45, end: 113.67, act: 2, headline: "Improvement is [quiet]",
+      en: "Because improvement from studying happens very quietly — small and slow.",
+      ta: "ஏன்னா படிப்புல இருந்து வர்ற இம்ப்ரூவ்மென்ட் ரொம்ப அமைதியா நடக்கும். ரொம்ப சின்னதா, மெதுவா." },
+    { id: 18, start: 113.67, end: 120.82, act: 2, headline: "The noise is [loud]",
+      en: "Meanwhile, the noise around you is loud — every notification and reel drowns out that tiny signal.",
+      ta: "ஆனா உங்களை சுத்தி இருக்கிற சத்தம் ரொம்ப லவுட். ஒவ்வொரு நோட்டிபிகேஷன், ஒவ்வொரு ரீல் அந்த சின்ன சிக்னல அமுக்கிடுது." },
+    { id: 19, start: 120.82, end: 125.81, act: 2, headline: "You [are improving]",
+      en: "So even while you are improving, you never actually see it.",
+      ta: "அதனால நீங்க இம்ப்ரூவ் ஆகிட்டு இருந்தாலும் அது உங்க கண்ணுக்கு தெரியவே தெரியாது." },
+    { id: 20, start: 125.81, end: 129.53, act: 2, headline: "The loop never [starts]",
+      en: "And that's why the loop never starts.",
+      ta: "அதனாலதான் அந்த லூப் எப்பவுமே ஸ்டார்ட் ஆகுறதில்ல." },
+
+    // ACT 3: Strategy #1 — Rewiring Intention (02:09.53 - 02:51.48)
+    { id: 21, start: 129.53, end: 133.63, act: 3, headline: "How do you [start]?",
+      en: "So the real question is: how do you start it?",
+      ta: "அப்போ இப்போ கேள்வி என்னன்னா இத எப்படி ஸ்டார்ட் பண்றது?" },
+    { id: 22, start: 133.63, end: 139.05, act: 3, headline: "[Two] ways",
+      en: "There are two ways — and the first one will feel backwards.",
+      ta: "இதுக்கு ரெண்டு வழி இருக்கு. அதுல முதல் வழி உங்களுக்கு கொஞ்சம் தலைகீழா தோணலாம்." },
+    { id: 23, start: 139.05, end: 142.47, act: 3, headline: "Only for the [answer]?",
+      en: "Stop solving questions just to get the answer.",
+      ta: "ஆன்சர் கண்டுபிடிக்கிறதுக்காக கொஸ்டின் சால்வ் பண்ணாதீங்க." },
+    { id: 24, start: 142.47, end: 153.34, act: 3, headline: "Unsolved = [failure]?",
+      en: "When you solve only for answers, any question you can't solve feels like failure — and the loop breaks right there.",
+      ta: "வெறும் ஆன்சர் கண்டுபிடிக்க சால்வ் பண்ணும்போது போட முடியாத கொஸ்டின் ஃபெயிலியர் மாதிரி தோணும். அந்த இடத்துலயே லூப் உடைஞ்சு போயிடும்." },
+    { id: 25, start: 153.34, end: 155.99, act: 3, headline: "Change your [intention]",
+      en: "So change your intention.",
+      ta: "அதனால உங்க இன்டென்ஷன் மாத்துங்க." },
+    { id: 26, start: 155.99, end: 160.25, act: 3, headline: "Not [failure]",
+      en: "Now, if you can't solve a question, it's not failure...",
+      ta: "இப்போ ஒரு கொஸ்டின் உங்களால போட முடியலைன்னா அது ஃபெயிலியர் இல்ல." },
+    { id: 27, start: 160.25, end: 163.75, act: 3, headline: "A new [lesson]",
+      en: "...it means you just found something new to learn.",
+      ta: "புதுசா கத்துக்க உங்களுக்கு ஒரு விஷயம் கிடைச்சிருக்குன்னு அர்த்தம்.",
+      invertWindow: [160.50, 163.10] },
+    { id: 28, start: 163.75, end: 169.72, act: 3, headline: "Even unsolved gives [dopamine]",
+      en: "With this perspective, even an unsolved question gives you dopamine.",
+      ta: "இந்த பர்ஸ்பெக்டிவ் வச்சு பார்த்தீங்கன்னா ஒரு அன்சால்வ்டு கொஸ்டின் கூட உங்களுக்கு டோபமைன் கொடுக்கும்." },
+    { id: 29, start: 169.72, end: 171.48, act: 3, headline: "Not [enough] yet",
+      en: "But this alone isn't enough.",
+      ta: "ஆனா இது மட்டும் போதாது." },
+
+    // ACT 4: Strategy #2 — The Break Trap (02:51.48 - 03:39.69)
+    { id: 30, start: 171.48, end: 174.90, act: 4, headline: "Breaks your [flow] daily",
+      en: "There is one more thing that breaks your flow every single day.",
+      ta: "தினமும் உங்க ஃப்ளோ உடைக்கிற இன்னும் ஒரு விஷயம் இருக்கு." },
+    { id: 31, start: 174.90, end: 176.51, act: 4, headline: "It's [not] your phone",
+      en: "It's not your phone.",
+      ta: "அது உங்க போன் இல்ல." },
+    { id: 32, start: 176.51, end: 178.06, act: 4, headline: "It's your [break]",
+      en: "It's your break.",
+      ta: "அது உங்க பிரேக்." },
+    { id: 33, start: 178.06, end: 187.18, act: 4, headline: "What do you do on [breaks]?",
+      en: "Be honest: what do you do on breaks? Watch anime, open Instagram, or scroll Shorts?",
+      ta: "உண்மைய சொல்லுங்க. பிரேக் எடுக்கும்போது நீங்க என்ன பண்றீங்க? அனிமே, இன்ஸ்டாகிராம், இல்ல ஷார்ட்ஸ் ஸ்க்ரோல் பண்றீங்களா?" },
+    { id: 34, start: 187.18, end: 192.90, act: 4, headline: "Not rest, a [loop]",
+      en: "These don't give you rest — worse, they trap you inside another loop.",
+      ta: "இதெல்லாம் உங்களுக்கு ரெஸ்ட் கொடுக்காது. இன்னும் மோசமா உங்கள ஒரு லூப்க்குள்ள மாட்டி விட்டுடும்." },
+    { id: 35, start: 192.90, end: 197.08, act: 4, headline: "5 minutes → [40 minutes]",
+      en: "You won't even notice when a 5-minute break turns into 40 minutes.",
+      ta: "அஞ்சு நிமிஷம் பிரேக் எப்போ 40 நிமிஷமா மாறுச்சுன்னே தெரியாது." },
+    { id: 36, start: 197.08, end: 201.27, act: 4, headline: "Studying feels [boring]",
+      en: "And when you return to your desk, studying feels even more boring.",
+      ta: "அப்புறம் திரும்ப டெஸ்க்குக்கு வரும்போது படிப்பு இன்னும் போரிங் ஆயிடும்." },
+    { id: 37, start: 201.27, end: 212.14, act: 4, headline: "Break = [peace]",
+      en: "So on breaks, do what genuinely brings peace: take a short walk, drink water, or sit quietly.",
+      ta: "பிரேக் எடுக்கும்போது நிஜமாவே நிம்மதி கொடுக்கிற விஷயத்தை பண்ணுங்க. கொஞ்சம் வாக் பண்ணுங்க, தண்ணி குடிங்க, இல்ல அமைதியா உட்காருங்க." },
+    { id: 38, start: 212.14, end: 219.69, act: 4, headline: "Good vs [bad] break",
+      en: "A good break sends you back to your desk. A bad break only demands more breaks.",
+      ta: "ஒரு நல்ல பிரேக் உங்கள திரும்ப டெஸ்க்குக்கு அனுப்பி வைக்கும். ஆனா ஒரு கெட்ட பிரேக் இன்னும் பிரேக் கேக்கும்." },
+
+    // ACT 5: Action Plan, Payoff & Outro (03:39.69 - 04:15.24)
+    { id: 39, start: 219.69, end: 223.03, act: 5, headline: "Drop the [target]",
+      en: "So drop that 16-hour target.",
+      ta: "அதனால அந்த 16 மணி நேர டார்கெட் விடுங்க." },
+    { id: 40, start: 223.03, end: 232.12, act: 5, headline: "Just [three] things",
+      en: "Plan 8 hours, treat every unsolved question as a new lesson, and seek peace on your breaks.",
+      ta: "எட்டு மணி நேரம் பிளான் பண்ணுங்க. அன்சால்வ்டு கொஸ்டின் புது விஷயமா எடுத்துக்கோங்க. பிரேக் நேரத்துல நிம்மதி தேடுங்க." },
+    { id: 41, start: 232.12, end: 234.85, act: 5, headline: "One day, check the [clock]",
+      en: "Then one day, you'll glance at the clock...",
+      ta: "அப்புறம் ஒரு நாள் நீங்க கடிகாரத்தை பாப்பீங்க." },
+    { id: 42, start: 234.85, end: 238.81, act: 5, headline: "[12 hours] passed",
+      en: "...12 hours will have passed, and you won't even know where the time went.",
+      ta: "12 மணி நேரம் ஆகிருக்கும். எப்ப போச்சுன்னே உங்களுக்கு தெரியாது.",
+      invertWindow: [234.90, 238.81] },
+    { id: 43, start: 238.81, end: 242.31, act: 5, headline: "Make sure to [follow]",
+      en: "If you enjoyed this video, make sure to follow.",
+      ta: "இந்த வீடியோ உங்களுக்கு புடிச்சிருந்தா கண்டிப்பா ஃபாலோ பண்ணுங்க." },
+    { id: 44, start: 242.31, end: 243.49, act: 5, headline: "My name is [Pratham]",
+      en: "My name is Pratham.",
+      ta: "என் பேர் பிரதம்." },
+    { id: 45, start: 243.49, end: 246.86, act: 5, headline: "[1000+] students",
+      en: "I've taught maths to over 1,000 students...",
+      ta: "நான் ஆயிரத்துக்கும் மேற்பட்ட ஸ்டூடென்ட்ஸ்க்கு மேத்ஸ் சொல்லிக் கொடுத்திருக்கேன்." },
+    { id: 46, start: 246.86, end: 248.92, act: 5, headline: "Now at [IIT]",
+      en: "...who are at IIT today.",
+      ta: "அவங்க இன்னைக்கு ஐஐடில இருக்காங்க." },
+    { id: 47, start: 248.92, end: 255.24, act: 5, headline: "Join the [community]",
+      en: "If you'd like to join our community, the Telegram channel link is in the bio — join there.",
+      ta: "நீங்களும் எங்க கம்யூனிட்டி கூட சேரணும்னு நினைச்சா டெலிகிராம் சேனல் லிங்க் பயோல இருக்கு, அதுல ஜாயின் பண்ணிக்கோங்க." }
+  ];
+
+  // =========================================================================
+  // 4. AMBIENT STARFIELD (Deterministic by time `t`, fades before Act 4 solid lines)
+  // =========================================================================
+  const STARS = Array.from({ length: 130 }, (_, i) => ({
+    x: hash(i * 3.1 + 1) * W,
+    y: hash(i * 7.3 + 2) * H,
+    r: 1 + hash(i * 11.7 + 3) * 1.4,
+    a: 0.07 + hash(i * 17.9 + 4) * 0.16,
+    vx: (hash(i * 23.1 + 5) - 0.5) * 9,
+    vy: (hash(i * 29.3 + 6) - 0.5) * 7,
+    phase: hash(i * 37.7 + 7) * Math.PI * 2
+  }));
+
+  function drawStarfield(t, inverted) {
+    if (inverted) return;
+    // Fade out as crisp solid vector style starts at Scene 32 (176.51s)
+    const masterAlpha = 1 - invLerp(175.5, 177.0, t);
+    if (masterAlpha <= 0.005) return;
+
+    ctx.save();
+    for (let i = 0; i < STARS.length; i++) {
+      const s = STARS[i];
+      const x = ((s.x + s.vx * t) % W + W) % W;
+      const y = ((s.y + s.vy * t) % H + H) % H;
+      const twinkle = 0.72 + 0.28 * Math.sin(t * 1.6 + s.phase);
+      ctx.fillStyle = `rgba(255,255,255,${(s.a * twinkle * masterAlpha).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 5. DRAWING PRIMITIVES
+  // =========================================================================
+  function getTheme(inverted) {
+    return inverted ? {
+      bg: '#FFFFFF',
+      fg: '#000000',
+      fgRGB: '0,0,0',
+      dim: 'rgba(0,0,0,0.22)',
+      mid: 'rgba(0,0,0,0.52)',
+      label: '#444444',
+      pillBg: '#000000',
+      pillFg: '#FFFFFF'
+    } : {
+      bg: '#000000',
+      fg: '#FFFFFF',
+      fgRGB: '255,255,255',
+      dim: 'rgba(255,255,255,0.20)',
+      mid: 'rgba(255,255,255,0.48)',
+      label: '#8A8A94',
+      pillBg: '#FFFFFF',
+      pillFg: '#000000'
+    };
+  }
+
+  function dot(x, y, r, color, glow = 0) {
+    ctx.save();
+    if (glow > 0) {
+      ctx.shadowColor = color;
+      ctx.shadowBlur = glow;
+    }
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDottedLine(x1, y1, x2, y2, spacing = 9, r = 2, color = '#fff', progress = 1) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 1) return;
+    const steps = Math.max(1, Math.floor(dist / spacing));
+    const maxStep = Math.floor(steps * clamp(progress));
+    ctx.fillStyle = color;
+    for (let i = 0; i <= maxStep; i++) {
+      const f = i / steps;
+      ctx.beginPath();
+      ctx.arc(x1 + dx * f, y1 + dy * f, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawDottedCircle(cx, cy, radius, count, r = 2.2, color = '#fff', startAngle = -Math.PI / 2, span = Math.PI * 2) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < count; i++) {
+      const a = startAngle + (i / count) * span;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawDottedRoundedRect(x, y, w, h, rad = 18, spacing = 10, dotR = 2, color = '#fff', alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.fillStyle = color;
+    const pts = [];
+    const addLine = (ax, ay, bx, by) => {
+      const d = Math.hypot(bx - ax, by - ay);
+      const n = Math.max(1, Math.round(d / spacing));
+      for (let i = 0; i < n; i++) pts.push([lerp(ax, bx, i / n), lerp(ay, by, i / n)]);
+    };
+    const addArc = (cx, cy, a0, a1) => {
+      const arcLen = rad * Math.abs(a1 - a0);
+      const n = Math.max(2, Math.round(arcLen / spacing));
+      for (let i = 0; i < n; i++) {
+        const a = lerp(a0, a1, i / n);
+        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
+      }
+    };
+    addLine(x + rad, y, x + w - rad, y);
+    addArc(x + w - rad, y + rad, -Math.PI / 2, 0);
+    addLine(x + w, y + rad, x + w, y + h - rad);
+    addArc(x + w - rad, y + h - rad, 0, Math.PI / 2);
+    addLine(x + w - rad, y + h, x + rad, y + h);
+    addArc(x + rad, y + h - rad, Math.PI / 2, Math.PI);
+    addLine(x, y + h - rad, x, y + rad);
+    addArc(x + rad, y + rad, Math.PI, Math.PI * 1.5);
+
+    for (let i = 0; i < pts.length; i++) {
+      ctx.beginPath();
+      ctx.arc(pts[i][0], pts[i][1], dotR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawTrackedText(text, x, y, size, color, opts = {}) {
+    const {
+      weight = 600,
+      font = FONT_MONO,
+      align = 'center',
+      tracking = 2.4,
+      alpha = 1
+    } = opts;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.font = `${weight} ${size}px ${font}`;
+    ctx.fillStyle = color;
+    ctx.textBaseline = 'middle';
+    if (tracking <= 0.2) {
+      ctx.textAlign = align;
+      ctx.fillText(text, x, y);
+      ctx.restore();
+      return;
+    }
+    const chars = [...text];
+    const widths = chars.map(c => ctx.measureText(c).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + tracking * Math.max(0, chars.length - 1);
+    let cursor = align === 'center' ? x - totalW / 2 : (align === 'right' ? x - totalW : x);
+    ctx.textAlign = 'left';
+    for (let i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], cursor, y);
+      cursor += widths[i] + tracking;
+    }
+    ctx.restore();
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // =========================================================================
+  // 6. HERO HEADLINE WITH HIGHLIGHT PILL + VERTICAL SWAP TRANSITION
+  // =========================================================================
+  function parseHeadline(str) {
+    const parts = [];
+    const regex = /\[([^\]]+)\]/g;
+    let last = 0, m;
+    while ((m = regex.exec(str)) !== null) {
+      if (m.index > last) parts.push({ text: str.slice(last, m.index), pill: false });
+      parts.push({ text: m[1], pill: true });
+      last = regex.lastIndex;
+    }
+    if (last < str.length) parts.push({ text: str.slice(last), pill: false });
+    return parts;
+  }
+
+  function renderHeadlineBlock(headlineStr, yCenter, alpha, theme) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    const fontSize = 44;
+    ctx.font = `700 ${fontSize}px ${FONT_SANS}`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+
+    const parts = parseHeadline(headlineStr);
+    const padX = 14, pillH = 56, pillR = 8;
+    const segments = parts.map(p => {
+      const tw = ctx.measureText(p.text).width;
+      return { ...p, tw, w: p.pill ? tw + padX * 2 : tw };
+    });
+
+    const totalW = segments.reduce((sum, s) => sum + s.w, 0);
+    let cx = W / 2 - totalW / 2;
+
+    for (const seg of segments) {
+      if (seg.pill) {
+        ctx.fillStyle = theme.pillBg;
+        roundRectPath(cx, yCenter - pillH / 2, seg.w, pillH, pillR);
+        ctx.fill();
+        ctx.fillStyle = theme.pillFg;
+        ctx.fillText(seg.text, cx + padX, yCenter + 1);
+      } else {
+        ctx.fillStyle = theme.fg;
+        ctx.fillText(seg.text, cx, yCenter + 1);
+      }
+      cx += seg.w;
+    }
+    ctx.restore();
+  }
+
+  function drawAnimatedHeadline(sceneIdx, t, theme) {
+    const scene = SCENES[sceneIdx];
+    const dt = t - scene.start;
+    const yBase = H * 0.125;
+
+    if (sceneIdx > 0 && dt < 0.35) {
+      const prev = SCENES[sceneIdx - 1];
+      const p = easeOutCubic(dt / 0.35);
+      renderHeadlineBlock(prev.headline, yBase - 14 * p, 1 - p, theme);
+    }
+
+    const enterP = easeOutCubic(clamp(dt / 0.42));
+    const exitFade = (sceneIdx === SCENES.length - 1) ? (1 - invLerp(TOTAL_DURATION - 1.0, TOTAL_DURATION - 0.1, t)) : 1;
+    renderHeadlineBlock(scene.headline, yBase + 14 * (1 - enterP), enterP * exitFade, theme);
+  }
+
+  // =========================================================================
+  // 7. PARTICLE MORPH TRANSITION ENGINE
+  // =========================================================================
+  function sampleCirclePoints(cx, cy, r, n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+    return pts;
+  }
+
+  function sampleSplitPoints(n) {
+    const pts = [];
+    const half = Math.floor(n / 2);
+    for (let i = 0; i < half; i++) {
+      const col = i % 10, row = Math.floor(i / 10) % 10;
+      pts.push([450 + col * 32, 410 + row * 32]);
+    }
+    for (let i = half; i < n; i++) {
+      const a = ((i - half) / (n - half)) * Math.PI * 2;
+      pts.push([1310 + Math.cos(a) * 185, 560 + Math.sin(a) * 185]);
+    }
+    return pts;
+  }
+
+  function sampleSilhouettesPoints(n) {
+    const pts = [];
+    const half = Math.floor(n / 2);
+    for (let side = 0; side < 2; side++) {
+      const cx = side === 0 ? 660 : 1260;
+      const count = side === 0 ? half : n - half;
+      const headN = Math.floor(count * 0.45);
+      for (let i = 0; i < headN; i++) {
+        const a = (i / headN) * Math.PI * 2;
+        pts.push([cx + Math.cos(a) * 58, 450 + Math.sin(a) * 58]);
+      }
+      for (let i = headN; i < count; i++) {
+        const f = (i - headN) / (count - headN);
+        const a = Math.PI + f * Math.PI;
+        pts.push([cx + Math.cos(a) * 125, 670 + Math.sin(a) * 110]);
+      }
+    }
+    return pts;
+  }
+
+  function sampleGridPoints(cols, rows, x0, y0, w, h, n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const idx = i % (cols * rows);
+      const c = idx % cols, r = Math.floor(idx / cols);
+      pts.push([x0 + (c / (cols - 1)) * w, y0 + (r / (rows - 1)) * h]);
+    }
+    return pts;
+  }
+
+  function sampleValleyPoints(n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      const x = lerp(340, 1580, u);
+      const z = (u - 0.5) * 2;
+      const y = 410 + 300 * Math.exp(-z * z * 4.5);
+      pts.push([x, y]);
+    }
+    return pts;
+  }
+
+  function sampleTenCirclesPoints(n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const k = i % 10;
+      const col = k % 5, row = Math.floor(k / 5);
+      const cx = 480 + col * 240, cy = 445 + row * 230;
+      const a = (Math.floor(i / 10) / (n / 10)) * Math.PI * 2;
+      pts.push([cx + Math.cos(a) * 52, cy + Math.sin(a) * 52]);
+    }
+    return pts;
+  }
+
+  function sampleSevenCirclesPoints(n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const k = i % 7;
+      const cx = 360 + k * 200, cy = 560;
+      const a = (Math.floor(i / 7) / (n / 7)) * Math.PI * 2;
+      pts.push([cx + Math.cos(a) * 54, cy + Math.sin(a) * 54]);
+    }
+    return pts;
+  }
+
+  function drawParticleMorph(fromPts, toPts, progress, swirlAmp = 140, color = '#fff') {
+    const p = easeInOutCubic(progress);
+    const bell = Math.sin(p * Math.PI);
+    const n = Math.min(fromPts.length, toPts.length);
+    ctx.save();
+    for (let i = 0; i < n; i++) {
+      const fx = fromPts[i][0], fy = fromPts[i][1];
+      const tx = toPts[i][0], ty = toPts[i][1];
+      const angle = hash(i * 19.3) * Math.PI * 2 + p * 3.8;
+      const swirl = swirlAmp * bell * (0.4 + 0.6 * hash(i * 7.7));
+      const x = lerp(fx, tx, p) + Math.cos(angle) * swirl;
+      const y = lerp(fy, ty, p) + Math.sin(angle) * swirl;
+      const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(i));
+      const rad = 1.8 + 1.4 * bell;
+      ctx.fillStyle = color === '#fff' ? `rgba(255,255,255,${alpha.toFixed(2)})` : color;
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  const N_MORPH = 320;
+  const CLOUD_RING = sampleCirclePoints(960, 560, 185, N_MORPH);
+  const CLOUD_SPLIT = sampleSplitPoints(N_MORPH);
+  const CLOUD_GRAPH = sampleGridPoints(16, 20, 340, 330, 1240, 460, N_MORPH);
+  const CLOUD_SILH = sampleSilhouettesPoints(N_MORPH);
+  const CLOUD_FLOWGRID = sampleGridPoints(20, 16, 420, 320, 1080, 480, N_MORPH);
+  const CLOUD_VALLEY = sampleValleyPoints(N_MORPH);
+  const CLOUD_3NODES = [
+    ...sampleCirclePoints(520, 520, 74, 106),
+    ...sampleCirclePoints(960, 520, 74, 107),
+    ...sampleCirclePoints(1400, 520, 74, 107)
+  ];
+  const CLOUD_TEN = sampleTenCirclesPoints(N_MORPH);
+  const CLOUD_SEVEN = sampleSevenCirclesPoints(N_MORPH);
+
+  // =========================================================================
+  // 8. SHARED COMPONENT RENDERERS
+  // =========================================================================
+  function draw24HourRing(cx, cy, radius, litCount, opts = {}) {
+    const {
+      centerNum = '16',
+      centerSub = '',
+      bottomLabel = '',
+      alpha = 1,
+      outerRing = true,
+      litProgress = 1,
+      theme = getTheme(false)
+    } = opts;
+
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+
+    if (outerRing) {
+      drawDottedCircle(cx, cy, radius + 34, 96, 1.5, `rgba(${theme.fgRGB},0.16)`);
+    }
+
+    const activeDots = litCount * clamp(litProgress);
+    for (let i = 0; i < 24; i++) {
+      const a = -Math.PI / 2 + (i / 24) * Math.PI * 2;
+      const x = cx + Math.cos(a) * radius;
+      const y = cy + Math.sin(a) * radius;
+      const isLit = i < activeDots;
+      const partial = clamp(activeDots - i);
+      if (isLit) {
+        dot(x, y, lerp(5.5, 8.2, partial), theme.fg, 10 * partial);
+      } else {
+        dot(x, y, 5.2, `rgba(${theme.fgRGB},0.22)`);
+      }
+    }
+
+    if (centerNum) {
+      ctx.font = `800 74px ${FONT_SANS}`;
+      ctx.fillStyle = theme.fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(centerNum, cx, centerSub ? cy - 12 : cy);
+    }
+    if (centerSub) {
+      drawTrackedText(centerSub, cx, cy + 40, 15, theme.label, { tracking: 2.8 });
+    }
+    if (bottomLabel) {
+      drawTrackedText(bottomLabel, cx, cy + radius + 82, 16, theme.label, { tracking: 3.2 });
+    }
+    ctx.restore();
+  }
+
+  function drawTimeTableBox(cx, cy, filledCells = 0, bottomLabel = '0 PLANNED', alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    const boxW = 330, boxH = 340;
+    const x0 = cx - boxW / 2, y0 = cy - boxH / 2;
+
+    drawDottedRoundedRect(x0, y0, boxW, boxH, 22, 10, 2, 'rgba(255,255,255,0.45)');
+    drawTrackedText('TIME TABLE', cx, y0 + 34, 15, '#9A9AA6', { tracking: 3.2 });
+
+    const gridX = x0 + 34, gridY = y0 + 64;
+    const cellW = 56, cellH = 54, gap = 12;
+
+    for (let i = 0; i < 16; i++) {
+      const r = Math.floor(i / 4), c = i % 4;
+      const bx = gridX + c * (cellW + gap);
+      const by = gridY + r * (cellH + gap);
+      const fillAmt = clamp(filledCells - i);
+      const borderCol = fillAmt > 0.1 ? `rgba(255,255,255,${lerp(0.25, 0.85, fillAmt)})` : 'rgba(255,255,255,0.22)';
+      drawDottedRoundedRect(bx, by, cellW, cellH, 8, 8, 1.5, borderCol);
+
+      if (fillAmt > 0.05) {
+        const s = easeOutBack(fillAmt);
+        for (let dr = 0; dr < 3; dr++) {
+          for (let dc = 0; dc < 3; dc++) {
+            const dx = bx + 14 + dc * 14;
+            const dy = by + 13 + dr * 14;
+            dot(dx, dy, 2.5 * s, '#FFFFFF', 4 * fillAmt);
+          }
+        }
+      }
+    }
+
+    if (bottomLabel) {
+      drawTrackedText(bottomLabel, cx, y0 + boxH + 46, 16, '#8A8A94', { tracking: 3.2 });
+    }
+    ctx.restore();
+  }
+
+  function draw3DWavePlane(t, dt, dur, mode, alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    const cols = 38, rows = 18;
+    const isZoom = mode === 'zoom';
+    const zoomP = isZoom ? easeInOutCubic(invLerp(0.0, Math.min(2.0, dur * 0.5), dt)) : 0;
+    const hillGrow = mode === 'calm' ? easeOutCubic(invLerp(0.35, Math.min(3.2, dur * 0.85), dt)) : 1;
+    const noiseAmp = mode === 'calm' ? 0 : (mode === 'loud' ? easeOutCubic(invLerp(0.0, 1.6, dt)) : 0.85);
+
+    const fov = lerp(740, 1020, zoomP);
+    const camY = lerp(-240, -165, zoomP);
+    const camZ = lerp(640, 410, zoomP);
+    const centerY = lerp(590, 625, zoomP);
+
+    for (let r = rows - 1; r >= 0; r--) {
+      const v = (r / (rows - 1)) * 2 - 1;
+      for (let c = 0; c < cols; c++) {
+        const u = (c / (cols - 1)) * 2 - 1;
+        const wx = u * 660;
+        const wz = v * 360;
+
+        const dist2 = u * u * 5.2 + v * v * 7.5;
+        const hillY = Math.exp(-dist2) * 86 * hillGrow;
+
+        let loudY = 0;
+        if (noiseAmp > 0.01) {
+          const n1 = Math.sin(u * 14 + t * 6.2) * Math.cos(v * 10 - t * 4.5);
+          const n2 = Math.sin((u * 23 - v * 17) + t * 9.5) * 0.55;
+          const n3 = (noise2D(c * 0.45 + t * 3.1, r * 0.45 - t * 2.2) - 0.5) * 2.2;
+          const centerMask = isZoom ? (0.32 + 0.68 * clamp(dist2 * 0.9)) : 1;
+          loudY = (n1 * 62 + n2 * 48 + n3 * 52) * noiseAmp * centerMask;
+        }
+
+        const wy = -(hillY + loudY);
+        const depth = wz + camZ;
+        if (depth <= 60) continue;
+
+        const scale = fov / depth;
+        const sx = W / 2 + wx * scale;
+        const sy = centerY + (wy - camY) * scale * 0.62 + (wz * 0.36) * scale;
+
+        const hillHighlight = Math.exp(-dist2 * 1.1) * hillGrow;
+        const dotR = clamp((2.1 + hillHighlight * 1.8) * scale * 0.85, 1.0, 6.5);
+        const depthFade = clamp(1.15 - (depth / 1050), 0.16, 1);
+        const bright = clamp(0.28 + hillHighlight * 0.72 + Math.abs(loudY) * 0.004, 0.2, 1) * depthFade;
+
+        ctx.fillStyle = `rgba(255,255,255,${bright.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    if (mode === 'calm') {
+      const lblA = easeOutCubic(invLerp(0.6, 1.8, dt));
+      drawTrackedText('IMPROVEMENT', W / 2, 430, 17, '#FFFFFF', { tracking: 3.8, alpha: lblA });
+    } else if (mode === 'zoom') {
+      const lblA = easeOutCubic(invLerp(0.5, 1.8, dt)) * 0.65;
+      drawTrackedText('IMPROVEMENT', W / 2, 415, 17, '#CFCFD8', { tracking: 3.8, alpha: lblA });
+    }
+    ctx.restore();
+  }
+
+  const CONST_NODES = [
+    [0, -145], [115, -105], [190, -18], [135, 95], [22, 140],
+    [-110, 118], [-195, 25], [-145, -90], [-32, -25], [72, 18]
+  ];
+  const CONST_EDGES = [
+    [1, 0], [1, 2], [1, 9], [0, 8], [0, 7], [9, 2], [9, 3], [9, 8],
+    [2, 3], [3, 4], [4, 5], [4, 8], [5, 6], [6, 7], [7, 8], [5, 8]
+  ];
+
+  function drawConstellation(cx, cy, scale, edgeProgress, theme, label = 'LEARNED', edgesFade = 1) {
+    ctx.save();
+    const totalE = CONST_EDGES.length;
+    const activeE = totalE * clamp(edgeProgress);
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < totalE; i++) {
+      const ep = clamp(activeE - i);
+      if (ep <= 0) continue;
+      const keep = clamp(edgesFade * totalE - (totalE - 1 - i));
+      if (keep <= 0.01) continue;
+      const [a, b] = CONST_EDGES[i];
+      const ax = cx + CONST_NODES[a][0] * scale, ay = cy + CONST_NODES[a][1] * scale;
+      const bx = cx + CONST_NODES[b][0] * scale, by = cy + CONST_NODES[b][1] * scale;
+      ctx.strokeStyle = `rgba(${theme.fgRGB},${(0.45 * keep).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(lerp(ax, bx, ep), lerp(ay, by, ep));
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < CONST_NODES.length; i++) {
+      const np = clamp(edgeProgress * 1.4 - i * 0.06);
+      if (np <= 0) continue;
+      const nx = cx + CONST_NODES[i][0] * scale;
+      const ny = cy + CONST_NODES[i][1] * scale;
+      const r = (i === 1 || i === 8 ? 6.5 : 4.8) * easeOutBack(np);
+      dot(nx, ny, r, theme.fg, theme.bg === '#000000' ? 10 : 0);
+    }
+
+    if (label) {
+      drawTrackedText(label, cx, cy + 205 * scale, 17, theme.label, { tracking: 3.6 });
+    }
+    ctx.restore();
+  }
+
+  let customAvatarImg = null;
+  function drawPrathamAvatar(cx, cy, r, alpha = 1) {
+    if (r <= 1 || alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    if (customAvatarImg) {
+      ctx.filter = 'grayscale(100%) contrast(1.08)';
+      const aspect = customAvatarImg.width / customAvatarImg.height;
+      let dw = r * 2, dh = r * 2;
+      if (aspect > 1) dw = dh * aspect; else dh = dw / aspect;
+      ctx.drawImage(customAvatarImg, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.filter = 'none';
+    } else {
+      const grad = ctx.createRadialGradient(cx, cy - r * 0.25, r * 0.1, cx, cy, r);
+      grad.addColorStop(0, '#3a3a42');
+      grad.addColorStop(1, '#121216');
+      ctx.fillStyle = grad;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+      ctx.fillStyle = '#c8c8d0';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + r * 0.92, r * 0.68, r * 0.52, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#a8a8b2';
+      ctx.fillRect(cx - r * 0.16, cy + r * 0.15, r * 0.32, r * 0.35);
+
+      ctx.fillStyle = '#dcdce2';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - r * 0.12, r * 0.34, r * 0.41, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#18181d';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - r * 0.34, r * 0.36, r * 0.24, -0.06, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#1e1e24';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(cx - r * 0.26, cy - r * 0.18, r * 0.21, r * 0.13);
+      ctx.strokeRect(cx + r * 0.05, cy - r * 0.18, r * 0.21, r * 0.13);
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.05, cy - r * 0.12);
+      ctx.lineTo(cx + r * 0.05, cy - r * 0.12);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy + r * 0.04, r * 0.11, 0.18 * Math.PI, 0.82 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const IIT_CARDS = [
+    { row: 0, col: 0, inst: 'IIT Delhi',       quote: 'Calculus & flow strategy changed my mocks completely.' },
+    { row: 0, col: 1, inst: 'IIT Kanpur',      quote: 'Stopped forcing 16h; 8h deep work got me under AIR 400.' },
+    { row: 0, col: 2, inst: 'IIT Delhi',       quote: 'Unsolved = New Lesson removed all my exam fear.' },
+    { row: 0, col: 3, inst: 'IIT BHU',         quote: 'Best maths mentorship & honest study mindset.' },
+    { row: 1, col: 0, inst: 'IIT Kharagpur',   quote: 'Real breaks fixed my burnout during JEE prep.' },
+    { row: 1, col: 1, inst: 'BITS Pilani',     quote: 'Went from 45%ile maths to 99.4%ile in 6 months.' },
+    { row: 1, col: 2, inst: 'MNNIT Allahabad', quote: 'Consistent improvement loop actually works daily.' }
+  ];
+
+  function drawReviewCard(x, y, w, h, card, alpha) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+
+    ctx.fillStyle = '#111115';
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1.5;
+    roundRectPath(x, y, w, h, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.fillStyle = '#8A8A96';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('@iitexpress', x + 14, y + 22);
+
+    ctx.fillStyle = '#1d1d24';
+    roundRectPath(x + 14, y + 36, w - 28, 66, 7);
+    ctx.fill();
+    ctx.fillStyle = '#383842';
+    ctx.fillRect(x + 32, y + 72, w - 64, 24);
+    ctx.fillStyle = '#4e4e5a';
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y + 72, 22, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = '#9a9aa6';
+    ctx.font = `700 13px ${FONT_SANS}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(card.inst, x + w / 2, y + 86);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `700 14px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.fillText('★★★★★', x + 14, y + 122);
+
+    ctx.font = `700 15px ${FONT_SANS}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(card.inst, x + 14, y + 144);
+
+    ctx.font = `400 12px ${FONT_SANS}`;
+    ctx.fillStyle = '#9e9ea8';
+    const words = card.quote.split(' ');
+    let line = '', ly = y + 166;
+    for (const word of words) {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width > w - 28) {
+        ctx.fillText(line, x + 14, ly);
+        line = word;
+        ly += 16;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, x + 14, ly);
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 9. ALL 47 SCENE RENDERERS (ENGLISH VISUALS, TAMIL-PACED MOTIONS)
+  // =========================================================================
+  function renderSceneContent(sceneIdx, t, theme) {
+    const s = SCENES[sceneIdx];
+    const dt = t - s.start;
+    const dur = s.end - s.start;
+
+    switch (s.id) {
+      // --- SCENE 1: 00:00.00 - 00:05.21 | Topper's [16 hours]
+      case 1: {
+        const slideP = easeInOutCubic(invLerp(dur - 0.85, dur, dt));
+        const cx = lerp(W / 2, 1310, slideP);
+        const litP = easeOutCubic(invLerp(0.15, 2.2, dt));
+        const textFade = 1 - easeOutCubic(invLerp(dur - 1.0, dur - 0.4, dt));
+        const botFade = easeOutCubic(invLerp(1.0, 1.8, dt)) * textFade;
+        draw24HourRing(cx, 560, 185, 16, {
+          centerNum: textFade > 0.05 ? '16' : '',
+          centerSub: textFade > 0.05 ? 'HOURS / DAY' : '',
+          bottomLabel: botFade > 0.05 ? '24 HOURS IN A DAY' : '',
+          litProgress: litP,
+          theme
+        });
+        break;
+      }
+
+      // --- SCENE 2: 00:05.21 - 00:13.22 | Never [planned] it
+      case 2: {
+        const leftIn = easeOutCubic(invLerp(0.0, 1.1, dt));
+        const numIn = easeOutCubic(invLerp(0.3, 1.2, dt));
+        drawTimeTableBox(600, 560, 0, '0 PLANNED', leftIn);
+        drawDottedLine(795, 560, 1085, 560, 12, 2, 'rgba(255,255,255,0.22)', leftIn);
+        draw24HourRing(1310, 560, 185, 16, {
+          centerNum: numIn > 0.05 ? '16' : '',
+          bottomLabel: numIn > 0.05 ? 'HAPPENED' : '',
+          theme
+        });
+        break;
+      }
+
+      // --- SCENE 3: 00:13.22 - 00:15.56 | Then [how]?
+      case 3: {
+        drawTimeTableBox(600, 560, 0, '0 PLANNED', 1);
+        drawDottedLine(795, 560, 1085, 560, 12, 2, 'rgba(255,255,255,0.22)', 1);
+        draw24HourRing(1310, 560, 185, 16, {
+          centerNum: '16',
+          bottomLabel: 'HAPPENED',
+          theme
+        });
+        break;
+      }
+
+      // --- SCENE 4: 00:15.56 - 00:21.64 | Not forced, it [just happens]
+      case 4: {
+        if (dt < 0.9) {
+          drawParticleMorph(CLOUD_SPLIT, CLOUD_RING, dt / 0.9, 110);
+        } else {
+          const litP = easeOutCubic(invLerp(0.9, 2.6, dt));
+          const lblA = easeOutCubic(invLerp(2.4, 3.3, dt));
+          draw24HourRing(W / 2, 560, 185, 16, {
+            centerNum: '16',
+            bottomLabel: lblA > 0.05 ? 'EFFORTLESSLY' : '',
+            litProgress: litP,
+            theme
+          });
+        }
+        break;
+      }
+
+      // --- SCENE 5: 00:21.64 - 00:27.90 | [8 hours] can be planned
+      case 5: {
+        if (dt < 0.85) {
+          drawParticleMorph(CLOUD_RING, CLOUD_SPLIT, dt / 0.85, 110);
+        } else {
+          const fillP = invLerp(0.9, 3.8, dt);
+          const lit8 = easeOutCubic(fillP);
+          drawTimeTableBox(600, 560, lit8 * 8, '8 PLANNED', 1);
+          drawDottedLine(795, 560, 1085, 560, 11, 2.2, 'rgba(255,255,255,0.75)', easeOutCubic(invLerp(0.85, 1.7, dt)));
+          draw24HourRing(1310, 560, 185, 8, {
+            centerNum: '8',
+            bottomLabel: 'WITH DISCIPLINE',
+            litProgress: lit8,
+            theme
+          });
+        }
+        break;
+      }
+
+      // --- SCENE 6: 00:27.90 - 00:37.30 | What if you [force] it?
+      case 6: {
+        const axIn = easeOutCubic(invLerp(0, 0.8, dt));
+        const x0 = 360, x1 = 1560, yTop = 340, yBot = 810;
+        const valToY = v => lerp(yBot, yTop, v / 18);
+
+        drawDottedLine(x0, yBot, x0, yTop - 30, 10, 1.8, 'rgba(255,255,255,0.45)', axIn);
+        drawDottedLine(x0, yBot, x1, yBot, 10, 1.8, 'rgba(255,255,255,0.45)', axIn);
+        drawTrackedText('HOURS / DAY', x0, yTop - 58, 14, '#8A8A94', { tracking: 2.6, alpha: axIn });
+
+        for (const v of [16, 8, 4]) {
+          const gy = valToY(v);
+          drawDottedLine(x0 + 8, gy, x1, gy, 16, 1.4, 'rgba(255,255,255,0.14)', axIn);
+          drawTrackedText(String(v), x0 - 34, gy, 15, '#8A8A94', { tracking: 1, alpha: axIn });
+        }
+
+        const data = [16, 16, 15, 6, 4, 4, 4];
+        const pts = data.map((v, i) => [lerp(x0 + 60, x1 - 40, i / 6), valToY(v)]);
+
+        for (let i = 0; i < 7; i++) {
+          drawTrackedText(`DAY ${i + 1}`, pts[i][0], yBot + 36, 14, '#8A8A94', { tracking: 2, alpha: axIn });
+        }
+
+        const drawP = easeInOutCubic(invLerp(0.6, 6.8, dt)) * 6;
+        for (let i = 0; i < 6; i++) {
+          const segP = clamp(drawP - i);
+          if (segP > 0) {
+            drawDottedLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 9, 2.4, '#FFFFFF', segP);
+          }
+        }
+        for (let i = 0; i < 7; i++) {
+          const np = easeOutBack(clamp((drawP + 0.15) - i));
+          if (np > 0.05) {
+            const pulse = i === 6 ? (1 + 0.18 * Math.sin(t * 5)) : 1;
+            dot(pts[i][0], pts[i][1], (i === 6 ? 8.5 : 6.2) * np * pulse, '#FFFFFF', i === 6 ? 16 : 6);
+          }
+        }
+
+        // GUILT fades in right as Tamil narrator says "அப்புறம் கில்ட் வரும்"
+        const guiltA = easeOutCubic(invLerp(4.2, 5.1, dt));
+        drawTrackedText('GUILT', (pts[2][0] + pts[3][0]) / 2 + 52, (pts[2][1] + pts[3][1]) / 2 - 14, 17, '#FFFFFF', { tracking: 3.4, alpha: guiltA });
+        break;
+      }
+
+      // --- SCENE 7: 00:37.30 - 00:44.50 | What's inside [them]?
+      case 7: {
+        if (dt < 1.0) {
+          drawParticleMorph(CLOUD_GRAPH, CLOUD_SILH, dt / 1.0, 145);
+        } else {
+          const fIn = easeOutCubic(invLerp(0.9, 1.7, dt));
+          const drawPerson = (cx, bright, label, litCount, numStr) => {
+            const col = bright ? '#FFFFFF' : 'rgba(255,255,255,0.28)';
+            drawDottedCircle(cx, 450, 58, 36, 2.4, col);
+            drawDottedCircle(cx, 665, 118, 42, 2.4, col, Math.PI * 1.05, Math.PI * 0.9);
+            if (bright) {
+              const pulse = 1 + 0.14 * Math.sin(t * 4.5);
+              dot(cx, 450, 11 * pulse, '#FFFFFF', 24);
+            }
+            drawTrackedText(label, cx, 715, 18, bright ? '#FFFFFF' : '#7A7A86', { tracking: 3.5, alpha: fIn });
+            const rowW = 240;
+            for (let i = 0; i < 16; i++) {
+              const dx = cx - rowW / 2 + (i / 15) * rowW;
+              const isLit = i < litCount;
+              dot(dx, 760, isLit ? 4.2 : 3.2, isLit ? '#FFFFFF' : 'rgba(255,255,255,0.2)', isLit ? 6 : 0);
+            }
+            ctx.font = `800 32px ${FONT_SANS}`;
+            ctx.fillStyle = bright ? '#FFFFFF' : '#7A7A86';
+            ctx.textAlign = 'center';
+            ctx.fillText(numStr, cx, 814);
+          };
+          drawPerson(660, true, 'THEM', 16, '16');
+          drawPerson(1260, false, 'YOU', 4, '4');
+        }
+        break;
+      }
+
+      // --- SCENE 8: 00:44.50 - 00:49.76 | A state: [flow]
+      case 8: {
+        if (dt < 0.8) {
+          drawParticleMorph(CLOUD_SILH, CLOUD_FLOWGRID, dt / 0.8, 120);
+        } else {
+          const cols = 28, rows = 13;
+          const x0 = 400, y0 = 320, gw = 1120, gh = 480;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = x0 + (c / (cols - 1)) * gw;
+              const y = y0 + (r / (rows - 1)) * gh;
+              const d = Math.hypot((x - W / 2) / 1.15, y - 560);
+              const wave = Math.sin(d * 0.032 - dt * 5.0);
+              const norm = 0.5 + 0.5 * wave;
+              const rad = 1.6 + norm * 3.8;
+              const a = 0.16 + norm * 0.84;
+              ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, rad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        break;
+      }
+
+      // --- SCENE 9: 00:49.76 - 01:00.06 | Everything else is [effort]
+      case 9: {
+        if (dt < 0.85) {
+          drawParticleMorph(CLOUD_FLOWGRID, CLOUD_VALLEY, dt / 0.85, 110);
+        } else {
+          const curveY = u => 410 + 300 * Math.exp(-Math.pow((u - 0.5) * 2, 2) * 4.5);
+          const N = 130;
+          for (let i = 0; i < N; i++) {
+            const u = i / (N - 1);
+            dot(lerp(340, 1580, u), curveY(u), 2.3, 'rgba(255,255,255,0.65)');
+          }
+          dot(440, curveY(0.08), 8, 'rgba(255,255,255,0.35)');
+          drawTrackedText('PHONE', 440, curveY(0.08) - 34, 15, '#7E7E8A', { tracking: 3 });
+          dot(1480, curveY(0.92), 8, 'rgba(255,255,255,0.35)');
+          drawTrackedText('REELS', 1480, curveY(0.92) - 34, 15, '#7E7E8A', { tracking: 3 });
+          const bob = Math.sin(t * 3) * 3;
+          dot(W / 2, curveY(0.5) - 12 + bob, 14, '#FFFFFF', 24);
+          drawTrackedText('STUDY', W / 2, curveY(0.5) + 46, 17, '#FFFFFF', { tracking: 3.4 });
+          const effA = easeOutCubic(invLerp(3.0, 4.0, dt));
+          drawTrackedText('EFFORT', 715, 535, 15, '#7A7A86', { tracking: 3, alpha: effA });
+        }
+        break;
+      }
+
+      // --- SCENE 10: 01:00.06 - 01:05.16 | [Normally]?
+      case 10: {
+        const shift = easeInOutCubic(invLerp(0, 1.0, dt));
+        const xStart = lerp(340, 220, shift), xEnd = lerp(1580, 880, shift);
+        const normalY = u => 430 + 250 * Math.exp(-Math.pow((u - 0.28) * 3.1, 2));
+        for (let i = 0; i < 95; i++) {
+          const u = i / 94;
+          dot(lerp(xStart, xEnd, u), normalY(u), 2.2, 'rgba(255,255,255,0.62)');
+        }
+        const rx = lerp(xStart, xEnd, 0.28), ry = normalY(0.28);
+        const px = lerp(xStart, xEnd, 0.82), py = normalY(0.82);
+        dot(rx, ry - 12, 13, '#FFFFFF', 22);
+        drawTrackedText('REELS', rx, ry + 42, 15, '#FFFFFF', { tracking: 3 });
+        dot(px, py - 10, 8, 'rgba(255,255,255,0.34)');
+        drawTrackedText('STUDY', px, py - 38, 15, '#7A7A86', { tracking: 3 });
+        drawTrackedText('NORMAL', (xStart + xEnd) / 2, 790, 17, '#8A8A94', { tracking: 3.6 });
+        break;
+      }
+
+      // --- SCENE 11: 01:05.16 - 01:08.94 | In flow, it [flips]
+      case 11: {
+        const rightIn = easeOutCubic(invLerp(0, 0.9, dt));
+        const normalY = u => 430 + 250 * Math.exp(-Math.pow((u - 0.28) * 3.1, 2));
+        for (let i = 0; i < 85; i++) {
+          const u = i / 84;
+          dot(lerp(220, 880, u), normalY(u), 2.1, 'rgba(255,255,255,0.35)');
+        }
+        dot(lerp(220, 880, 0.28), normalY(0.28) - 12, 11, 'rgba(255,255,255,0.65)');
+        drawTrackedText('REELS', lerp(220, 880, 0.28), normalY(0.28) + 42, 14, '#8A8A94', { tracking: 3 });
+        dot(lerp(220, 880, 0.82), normalY(0.82) - 10, 7, 'rgba(255,255,255,0.28)');
+        drawTrackedText('STUDY', lerp(220, 880, 0.82), normalY(0.82) - 36, 14, '#7A7A86', { tracking: 3 });
+        drawTrackedText('NORMAL', 550, 790, 16, '#7A7A86', { tracking: 3.4 });
+
+        drawDottedLine(W / 2, 330, W / 2, 815, 12, 1.5, 'rgba(255,255,255,0.2)', rightIn);
+
+        ctx.save();
+        ctx.globalAlpha *= rightIn;
+        const flowY = u => 430 + 250 * Math.exp(-Math.pow((u - 0.5) * 2.5, 2));
+        for (let i = 0; i < 85; i++) {
+          const u = i / 84;
+          dot(lerp(1040, 1700, u), flowY(u), 2.3, 'rgba(255,255,255,0.85)');
+        }
+        dot(1370, flowY(0.5) - 12, 14, '#FFFFFF', 24);
+        drawTrackedText('STUDY', 1370, flowY(0.5) + 44, 16, '#FFFFFF', { tracking: 3.4 });
+        dot(lerp(1040, 1700, 0.88), flowY(0.88) - 10, 8, 'rgba(255,255,255,0.35)');
+        drawTrackedText('REELS', lerp(1040, 1700, 0.88), flowY(0.88) - 36, 14, '#7A7A86', { tracking: 3 });
+        drawTrackedText('FLOW', 1370, 790, 17, '#FFFFFF', { tracking: 3.8 });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 12: 01:08.94 - 01:19.11 | The [source] of dopamine
+      case 12: {
+        // Flip stream right as Tamil narrator shifts from Reels -> Study (~dt=5.5s)
+        const flip = easeInOutCubic(invLerp(5.3, 6.4, dt));
+        const reelsA = lerp(1.0, 0.24, flip);
+        const studyA = lerp(0.24, 1.0, flip);
+
+        drawDottedRoundedRect(320, 495, 220, 110, 18, 9, 2.2, '#FFFFFF', reelsA);
+        drawTrackedText('REELS', 430, 550, 19, '#FFFFFF', { tracking: 3.6, alpha: reelsA });
+
+        drawDottedRoundedRect(1380, 495, 220, 110, 18, 9, 2.2, '#FFFFFF', studyA);
+        drawTrackedText('STUDY', 1490, 550, 19, '#FFFFFF', { tracking: 3.6, alpha: studyA });
+
+        const pulse = 1 + 0.1 * Math.sin(t * 5);
+        dot(W / 2, 550, 22 * pulse, '#FFFFFF', 26);
+        drawTrackedText('YOU', W / 2, 608, 17, '#FFFFFF', { tracking: 3.4 });
+        drawTrackedText('DOPAMINE', W / 2, 468, 14, '#8A8A94', { tracking: 3.4 });
+
+        const drawStream = (xFrom, xTo, strength) => {
+          if (strength <= 0.02) return;
+          for (let i = 0; i < 24; i++) {
+            const p = ((i / 24) + t * 0.72) % 1;
+            const x = lerp(xFrom, xTo, p);
+            const y = 550 + Math.sin(p * Math.PI * 4 - t * 6) * 20 * Math.sin(p * Math.PI);
+            const r = 2 + 2.5 * Math.sin(p * Math.PI);
+            dot(x, y, r, `rgba(255,255,255,${(strength * Math.sin(p * Math.PI)).toFixed(2)})`, 6);
+          }
+        };
+        drawStream(550, 930, 1 - flip);
+        drawStream(1370, 990, flip);
+        break;
+      }
+
+      // --- SCENE 13: 01:19.11 - 01:34.09 | Source: [improvement]
+      case 13: {
+        const x0 = 400, x1 = 1500, yTop = 340, yBot = 780;
+        drawDottedLine(x0, yBot, x0, yTop, 10, 1.8, 'rgba(255,255,255,0.45)');
+        drawDottedLine(x0, yBot, x1, yBot, 10, 1.8, 'rgba(255,255,255,0.45)');
+        drawTrackedText('SCORE', x0, yTop - 36, 15, '#8A8A94', { tracking: 3 });
+        drawTrackedText('WEEKS', x1 + 65, yBot, 14, '#8A8A94', { tracking: 2.6 });
+
+        const vals = [0.14, 0.22, 0.34, 0.48, 0.62, 0.78, 0.94];
+        const pts = vals.map((v, i) => [lerp(x0 + 60, x1 - 40, i / 6), lerp(yBot - 25, yTop + 30, v)]);
+        for (let i = 0; i < 7; i++) {
+          drawTrackedText(`W${i + 1}`, pts[i][0], yBot + 36, 14, '#8A8A94', { tracking: 2 });
+        }
+
+        const prog = easeInOutCubic(invLerp(0.6, 8.5, dt)) * 6;
+        for (let i = 0; i < 6; i++) {
+          const sp = clamp(prog - i);
+          if (sp > 0) drawDottedLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 9, 2.3, '#FFFFFF', sp);
+        }
+        for (let i = 0; i < 7; i++) {
+          const np = easeOutBack(clamp(prog + 0.15 - i));
+          if (np > 0.05) dot(pts[i][0], pts[i][1], (i === 6 ? 9.5 : 5.5) * np, '#FFFFFF', i === 6 ? 18 : 5);
+        }
+        const haloP = easeOutCubic(invLerp(8.0, 9.6, dt));
+        if (haloP > 0.02) {
+          drawDottedCircle(pts[6][0], pts[6][1], 34 * haloP, 24, 1.8, `rgba(255,255,255,${haloP * 0.7})`);
+          drawTrackedText('VISIBLE', pts[6][0] + 104, pts[6][1], 18, '#FFFFFF', { tracking: 3.4, alpha: haloP });
+        }
+        break;
+      }
+
+      // --- SCENE 14: 01:34.09 - 01:39.32 | See it, then [study more]
+      case 14: {
+        const nodes = [
+          { x: 520, y: 510, lbl: 'STUDY' },
+          { x: 960, y: 510, lbl: 'VISIBLE' },
+          { x: 1400, y: 510, lbl: 'FEELS GOOD' }
+        ];
+        drawDottedLine(606, 510, 874, 510, 10, 2, 'rgba(255,255,255,0.35)');
+        drawDottedLine(1046, 510, 1314, 510, 10, 2, 'rgba(255,255,255,0.35)');
+
+        const arcPts = 72;
+        for (let i = 0; i <= arcPts; i++) {
+          const f = i / arcPts;
+          const x = lerp(1400, 520, f);
+          const y = 595 + Math.sin(f * Math.PI) * 165;
+          dot(x, y, 1.9, 'rgba(255,255,255,0.3)');
+        }
+
+        const phase = (dt / 4.6) % 1;
+        let ox, oy;
+        if (phase < 0.33) {
+          const p = easeInOutCubic(phase / 0.33);
+          ox = lerp(520, 960, p); oy = 510;
+        } else if (phase < 0.66) {
+          const p = easeInOutCubic((phase - 0.33) / 0.33);
+          ox = lerp(960, 1400, p); oy = 510;
+        } else {
+          const p = easeInOutCubic((phase - 0.66) / 0.34);
+          ox = lerp(1400, 520, p);
+          oy = 595 + Math.sin(p * Math.PI) * 165;
+        }
+
+        for (const n of nodes) {
+          const dist = Math.hypot(ox - n.x, oy - n.y);
+          const glow = clamp(1 - dist / 150);
+          drawDottedCircle(n.x, n.y, 76, 42, 2.2, `rgba(255,255,255,${(0.32 + 0.68 * glow).toFixed(2)})`);
+          drawTrackedText(n.lbl, n.x, n.y, 15, `rgba(255,255,255,${(0.55 + 0.45 * glow).toFixed(2)})`, { tracking: 2.2 });
+        }
+        dot(ox, oy, 10, '#FFFFFF', 22);
+        break;
+      }
+
+      // --- SCENE 15: 01:39.32 - 01:44.80 | This [loop] is flow
+      case 15: {
+        if (dt < 0.8) {
+          drawParticleMorph(CLOUD_3NODES, CLOUD_RING, dt / 0.8, 110);
+        } else {
+          const cx = W / 2, cy = 560, r = 175;
+          drawDottedCircle(cx, cy, r, 76, 2.3, 'rgba(255,255,255,0.58)');
+
+          for (const deg of [45, 135, 225, 315]) {
+            const a = (deg * Math.PI) / 180;
+            ctx.save();
+            ctx.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            ctx.rotate(a + Math.PI / 2);
+            ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(-7, -7); ctx.lineTo(3, 0); ctx.lineTo(-7, 7);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          dot(cx - r, cy, 9, '#FFFFFF', 14);
+          drawTrackedText('STUDY', cx - r - 86, cy, 17, '#FFFFFF', { tracking: 3.2 });
+          dot(cx + r, cy, 9, '#FFFFFF', 14);
+          drawTrackedText('IMPROVE', cx + r + 104, cy, 17, '#FFFFFF', { tracking: 3.2 });
+
+          const headA = -Math.PI / 2 + (dt - 0.8) * 2.3;
+          for (let k = 5; k >= 0; k--) {
+            const a = headA - k * 0.13;
+            const alpha = k === 0 ? 1 : (1 - k / 6) * 0.7;
+            const rad = k === 0 ? 11 : 7 - k * 0.9;
+            dot(cx + Math.cos(a) * r, cy + Math.sin(a) * r, rad, `rgba(255,255,255,${alpha.toFixed(2)})`, k === 0 ? 22 : 6);
+          }
+        }
+        break;
+      }
+
+      // --- SCENE 16: 01:44.80 - 01:49.45 | Why isn't everyone in [flow]?
+      case 16: {
+        if (dt < 0.85) {
+          drawParticleMorph(CLOUD_RING, CLOUD_TEN, dt / 0.85, 130);
+        } else {
+          for (let k = 0; k < 10; k++) {
+            const col = k % 5, row = Math.floor(k / 5);
+            const cx = 480 + col * 240, cy = 450 + row * 230;
+            const isFlow = (k === 7);
+            if (isFlow) {
+              drawDottedCircle(cx, cy, 56, 36, 2.2, '#FFFFFF');
+              const oa = t * 3.2;
+              dot(cx + Math.cos(oa) * 56, cy + Math.sin(oa) * 56, 6.5, '#FFFFFF', 14);
+            } else {
+              drawDottedCircle(cx, cy, 56, 28, 1.9, 'rgba(255,255,255,0.22)', 0.05, Math.PI * 1.62);
+            }
+          }
+          drawTrackedText('LOOP BROKEN', W / 2, 815, 17, '#8A8A94', { tracking: 3.6 });
+        }
+        break;
+      }
+
+      // --- SCENE 17: 01:49.45 - 01:53.67 | Improvement is [quiet]
+      case 17: {
+        draw3DWavePlane(t, dt, dur, 'calm', easeOutCubic(invLerp(0, 0.7, dt)));
+        break;
+      }
+
+      // --- SCENE 18: 01:53.67 - 02:00.82 | The noise is [loud]
+      case 18: {
+        draw3DWavePlane(t, dt, dur, 'loud', 1);
+        break;
+      }
+
+      // --- SCENE 19: 02:00.82 - 02:05.81 | You [are improving]
+      case 19: {
+        draw3DWavePlane(t, dt, dur, 'zoom', 1);
+        break;
+      }
+
+      // --- SCENE 20: 02:05.81 - 02:09.53 | The loop never [starts]
+      case 20: {
+        if (dt < 0.85) {
+          drawParticleMorph(CLOUD_FLOWGRID, CLOUD_RING, dt / 0.85, 130);
+        } else {
+          const cx = W / 2, cy = 570, r = 170;
+          const gapHalf = 0.52;
+          drawDottedCircle(cx, cy, r, 64, 2.3, 'rgba(255,255,255,0.52)', -Math.PI / 2 + gapHalf, Math.PI * 2 - gapHalf * 2);
+
+          for (let i = 0; i < 20; i++) {
+            const baseA = -Math.PI / 2 + lerp(-gapHalf, gapHalf, i / 19);
+            const drift = 14 + 34 * hash(i * 13.7) + Math.sin(t * 2.1 + i) * 10;
+            const px = cx + Math.cos(baseA) * (r + drift) + Math.cos(t + i * 2) * 8;
+            const py = cy + Math.sin(baseA) * (r + drift) - 10 + Math.sin(t * 1.4 + i) * 6;
+            dot(px, py, 2.2, `rgba(255,255,255,${(0.25 + 0.45 * hash(i)).toFixed(2)})`);
+          }
+
+          dot(cx - r, cy, 8, '#FFFFFF', 10);
+          drawTrackedText('STUDY', cx - r - 84, cy, 16, '#FFFFFF', { tracking: 3.2 });
+          dot(cx + r, cy, 8, 'rgba(255,255,255,0.45)');
+          drawTrackedText('IMPROVE', cx + r + 102, cy, 16, '#8A8A94', { tracking: 3.2 });
+          drawTrackedText('NOT VISIBLE', cx, 325, 17, '#8A8A94', { tracking: 3.6 });
+        }
+        break;
+      }
+
+      // --- SCENE 21: 02:09.53 - 02:13.63 | How do you [start]?
+      case 21: {
+        const boxIn = easeOutCubic(invLerp(0, 0.9, dt));
+        const numIn = easeOutCubic(invLerp(1.4, 2.2, dt));
+        drawDottedRoundedRect(650, 445, 230, 230, 24, 10, 2.2, '#FFFFFF', boxIn * 0.55);
+        drawDottedRoundedRect(1040, 445, 230, 230, 24, 10, 2.2, '#FFFFFF', boxIn * 0.55);
+
+        ctx.save();
+        ctx.globalAlpha = numIn * 0.55;
+        ctx.font = `800 84px ${FONT_SANS}`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('1', 765, 562);
+        ctx.fillText('2', 1155, 562);
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 22: 02:13.63 - 02:19.05 | [Two] ways
+      case 22: {
+        const focus = easeOutCubic(invLerp(1.4, 2.5, dt));
+        drawDottedRoundedRect(650, 445, 230, 230, 24, 10, 2.4, '#FFFFFF', lerp(0.55, 1.0, focus));
+        drawDottedRoundedRect(1040, 445, 230, 230, 24, 10, 2.0, '#FFFFFF', lerp(0.55, 0.16, focus));
+
+        ctx.font = `800 84px ${FONT_SANS}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('1', 765, 562);
+        ctx.fillStyle = `rgba(255,255,255,${lerp(0.55, 0.16, focus).toFixed(2)})`;
+        ctx.fillText('2', 1155, 562);
+
+        drawTrackedText('FEELS BACKWARDS', 765, 725, 16, '#FFFFFF', { tracking: 3.2, alpha: focus });
+        break;
+      }
+
+      // --- SCENE 23: 02:19.05 - 02:22.47 | Only for the [answer]?
+      case 23: {
+        drawDottedRoundedRect(460, 460, 210, 210, 22, 10, 2.2, '#FFFFFF', 0.85);
+        ctx.font = `800 86px ${FONT_SANS}`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('?', 565, 568);
+        drawTrackedText('QUESTION', 565, 718, 16, '#8A8A94', { tracking: 3.4 });
+
+        drawDottedRoundedRect(1230, 505, 250, 120, 20, 10, 2.2, '#FFFFFF', 0.85);
+        drawTrackedText('ANSWER', 1355, 565, 20, '#FFFFFF', { tracking: 3.6 });
+
+        drawDottedLine(675, 472, 1222, 520, 11, 1.8, 'rgba(255,255,255,0.35)');
+        drawDottedLine(675, 658, 1222, 610, 11, 1.8, 'rgba(255,255,255,0.35)');
+
+        const p = (dt / 1.65) % 1;
+        dot(lerp(680, 1220, easeInOutCubic(p)), 565, 9, '#FFFFFF', 18);
+        break;
+      }
+
+      // --- SCENE 24: 02:22.47 - 02:33.34 | Unsolved = [failure]?
+      case 24: {
+        const stemX0 = 360, splitX = 780, branchX = 1130, midY = 560;
+        const upY = 420, downY = 700;
+
+        drawTrackedText('QUESTION', stemX0 - 20, midY - 36, 15, '#8A8A94', { tracking: 3, align: 'left' });
+        drawDottedLine(stemX0, midY, splitX, midY, 10, 2.1, 'rgba(255,255,255,0.55)');
+        drawDottedLine(splitX, midY, branchX, upY, 10, 1.9, 'rgba(255,255,255,0.28)');
+        drawDottedLine(splitX, midY, branchX, downY, 10, 2.1, 'rgba(255,255,255,0.65)');
+
+        dot(branchX, upY, 7, 'rgba(255,255,255,0.3)');
+        drawTrackedText('RIGHT', branchX + 26, upY, 16, '#6E6E7A', { tracking: 3, align: 'left' });
+
+        // Flip WRONG -> FAILURE right as Tamil audio says "ஃபெயிலியர் மாதிரி தோணும்" (~dt=6.1s)
+        const isFailure = dt >= 6.1;
+        dot(branchX, downY, isFailure ? 9.5 : 7, isFailure ? '#FFFFFF' : 'rgba(255,255,255,0.65)', isFailure ? 18 : 0);
+        drawTrackedText(isFailure ? 'FAILURE' : 'WRONG', branchX + 26, downY, 17, isFailure ? '#FFFFFF' : '#9A9AA6', { tracking: 3.2, align: 'left' });
+
+        if (dt < 6.2) {
+          let dx, dy;
+          if (dt < 3.0) {
+            const p = easeInOutCubic(dt / 3.0);
+            dx = lerp(stemX0, splitX, p); dy = midY;
+          } else {
+            const p = easeInOutCubic((dt - 3.0) / 3.1);
+            dx = lerp(splitX, branchX, p); dy = lerp(midY, downY, p);
+          }
+          dot(dx, dy, 9, '#FFFFFF', 18);
+        }
+
+        // Loop snaps open right as Tamil audio says "அந்த இடத்துலயே அந்த லூப் உடைஞ்சு போயிடும்" (~dt=8.1s)
+        const loopCx = 1480, loopCy = 665, loopR = 72;
+        const breakP = easeOutCubic(invLerp(8.0, 8.8, dt));
+        if (breakP < 0.05) {
+          drawDottedCircle(loopCx, loopCy, loopR, 36, 2.1, 'rgba(255,255,255,0.55)');
+        } else {
+          drawDottedCircle(loopCx, loopCy, loopR, 30, 2.1, 'rgba(255,255,255,0.35)', -Math.PI / 2 + 0.55 * breakP, Math.PI * 2 - 1.1 * breakP);
+          drawTrackedText('LOOP BROKEN', loopCx, loopCy + 114, 15, '#FFFFFF', { tracking: 3.2, alpha: breakP });
+        }
+        break;
+      }
+
+      // --- SCENE 25: 02:33.34 - 02:35.99 | Change your [intention]
+      case 25: {
+        if (dt < 0.45) {
+          drawParticleMorph(CLOUD_GRAPH, CLOUD_RING, dt / 0.45, 110);
+        } else {
+          const cx = W / 2, cy = 560, r = 155;
+          drawDottedCircle(cx, cy, r, 72, 2.2, 'rgba(255,255,255,0.65)');
+          for (let i = 0; i < 36; i++) {
+            const a = (i / 36) * Math.PI * 2;
+            const len = i % 9 === 0 ? 14 : 7;
+            ctx.strokeStyle = i % 9 === 0 ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(a) * (r - 12), cy + Math.sin(a) * (r - 12));
+            ctx.lineTo(cx + Math.cos(a) * (r - 12 - len), cy + Math.sin(a) * (r - 12 - len));
+            ctx.stroke();
+          }
+
+          // Snappy 180° flip fits cleanly inside the 2.65s Tamil delivery
+          const rotP = easeInOutCubic(invLerp(0.65, 1.85, dt));
+          const angle = lerp(Math.PI, Math.PI * 2, rotP);
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.moveTo(110, 0); ctx.lineTo(0, -13); ctx.lineTo(0, 13); ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.26)';
+          ctx.beginPath();
+          ctx.moveTo(-110, 0); ctx.lineTo(0, -13); ctx.lineTo(0, 13); ctx.closePath();
+          ctx.fill();
+          dot(0, 0, 8, '#FFFFFF');
+          ctx.restore();
+
+          const leftA = lerp(0.95, 0.22, rotP);
+          const rightA = lerp(0.25, 1.0, rotP);
+          drawTrackedText('ANSWER', cx - r - 140, cy - 16, 18, '#FFFFFF', { tracking: 3.4, alpha: leftA });
+          drawTrackedText('RIGHT / WRONG', cx - r - 140, cy + 16, 13, '#8A8A94', { tracking: 2.2, alpha: leftA });
+
+          drawTrackedText('WHAT YOU', cx + r + 175, cy - 15, 17, '#FFFFFF', { tracking: 3.2, alpha: rightA });
+          drawTrackedText("DON'T KNOW", cx + r + 175, cy + 16, 17, '#FFFFFF', { tracking: 3.2, alpha: rightA });
+          drawTrackedText('QUESTION', cx, cy + r + 62, 16, '#8A8A94', { tracking: 3.6 });
+        }
+        break;
+      }
+
+      // --- SCENE 26: 02:35.99 - 02:40.25 | Not [failure]
+      case 26: {
+        if (dt < 0.75) {
+          drawParticleMorph(CLOUD_RING, CLOUD_VALLEY, dt / 0.75, 120);
+        } else {
+          const growP = easeOutCubic(invLerp(0.7, 3.3, dt));
+          const lblA = easeOutCubic(invLerp(2.2, 3.0, dt));
+          drawConstellation(W / 2, 555, 1.18, growP, theme, lblA > 0.05 ? 'LEARNED' : '');
+        }
+        break;
+      }
+
+      // --- SCENE 27: 02:40.25 - 02:43.75 | A new [lesson] (HARD INVERT 160.50..163.10)
+      case 27: {
+        drawConstellation(W / 2, 555, 1.18, 1, theme, 'LEARNED');
+        break;
+      }
+
+      // --- SCENE 28: 02:43.75 - 02:49.72 | Even unsolved gives [dopamine]
+      case 28: {
+        const shift = easeInOutCubic(invLerp(0, 0.9, dt));
+        const cx = lerp(W / 2, 620, shift);
+        const sc = lerp(1.18, 0.92, shift);
+        drawConstellation(cx, 575, sc, 1, theme, 'LEARNED');
+
+        const tumA = easeOutCubic(invLerp(0.35, 1.0, dt));
+        const tumX = 1410, tumY = 575;
+        dot(tumX, tumY, 20 * (1 + 0.08 * Math.sin(t * 5)), `rgba(255,255,255,${tumA})`, 24);
+        drawTrackedText('YOU', tumX, tumY + 54, 17, '#FFFFFF', { tracking: 3.4, alpha: tumA });
+
+        const sx = cx + 190 * sc, sy = 575 - 18 * sc;
+        const arcSteps = 44;
+        for (let i = 0; i <= arcSteps; i++) {
+          const f = i / arcSteps;
+          const x = lerp(sx, tumX - 28, f);
+          const y = lerp(sy, tumY, f) - Math.sin(f * Math.PI) * 165;
+          dot(x, y, 2.0, `rgba(255,255,255,${(0.32 * tumA).toFixed(2)})`);
+        }
+        for (let i = 0; i < 10; i++) {
+          const f = ((i / 10) + t * 0.65) % 1;
+          const x = lerp(sx, tumX - 28, f);
+          const y = lerp(sy, tumY, f) - Math.sin(f * Math.PI) * 165;
+          dot(x, y, 4.5 * Math.sin(f * Math.PI), `rgba(255,255,255,${tumA})`, 10);
+        }
+        drawTrackedText('DOPAMINE', (sx + tumX) / 2, 375, 16, '#FFFFFF', { tracking: 3.6, alpha: tumA });
+        break;
+      }
+
+      // --- SCENE 29: 02:49.72 - 02:51.48 | Not [enough] yet
+      case 29: {
+        const edgeKeep = 1 - easeInOutCubic(invLerp(0.25, dur - 0.1, dt));
+        drawConstellation(620, 575, 0.92, 1, theme, '', edgeKeep);
+        break;
+      }
+
+      // --- SCENE 30: 02:51.48 - 02:54.90 | Breaks your [flow] daily
+      case 30: {
+        if (dt < 0.7) {
+          drawParticleMorph(CLOUD_VALLEY, CLOUD_SEVEN, dt / 0.7, 110);
+        } else {
+          const breakCursor = invLerp(0.8, 2.7, dt) * 7;
+          for (let k = 0; k < 7; k++) {
+            const cx = 360 + k * 200, cy = 560, r = 54;
+            const broken = clamp(breakCursor - k);
+            if (broken < 0.1) {
+              drawDottedCircle(cx, cy, r, 34, 2.2, '#FFFFFF');
+            } else {
+              drawDottedCircle(cx, cy, r, 26, 2.0, `rgba(255,255,255,${lerp(0.85, 0.25, broken).toFixed(2)})`, -Math.PI / 2 + 0.55 * broken, Math.PI * 2 - 1.1 * broken);
+            }
+            drawTrackedText(`DAY ${k + 1}`, cx, cy + 92, 14, '#8A8A94', { tracking: 2.2 });
+          }
+          const frameA = easeOutCubic(invLerp(2.4, 3.2, dt));
+          if (frameA > 0.02) {
+            drawDottedRoundedRect(W / 2 - 115, 345, 230, 430, 34, 10, 2.2, '#FFFFFF', frameA);
+          }
+        }
+        break;
+      }
+
+      // --- SCENE 31: 02:54.90 - 02:56.51 | It's [not] your phone
+      case 31: {
+        const p = easeOutCubic(invLerp(0, 0.55, dt));
+        const fadeOthers = 1 - p;
+        if (fadeOthers > 0.02) {
+          for (let k = 0; k < 7; k++) {
+            const cx = 360 + k * 200;
+            drawDottedCircle(cx, 560, 54, 26, 1.9, `rgba(255,255,255,${(0.22 * fadeOthers).toFixed(2)})`, -1, 5.2);
+          }
+        }
+        drawDottedRoundedRect(W / 2 - 115, 345, 230, 430, 34, 10, 2.4, '#FFFFFF', 1);
+        for (let i = -2; i <= 2; i++) {
+          dot(W / 2 + i * 12, 378, 2.6, '#FFFFFF');
+        }
+        drawTrackedText('PHONE', W / 2, 825, 17, '#8A8A94', { tracking: 3.6, alpha: p });
+        break;
+      }
+
+      // === ACT 4 SOLID CRISP VECTOR MODE (02:56.51+) ===
+
+      // --- SCENE 32: 02:56.51 - 02:58.06 | It's your [break]
+      case 32: {
+        const p = easeOutCubic(invLerp(0, 0.85, dt));
+        const y = 560;
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+
+        const lx1 = lerp(780, 340, p), lx2 = 780;
+        ctx.beginPath();
+        ctx.moveTo(lx1, y); ctx.lineTo(lx2, y);
+        ctx.moveTo(lx1, y - 16); ctx.lineTo(lx1, y + 16);
+        ctx.moveTo(lx2, y - 16); ctx.lineTo(lx2, y + 16);
+        ctx.stroke();
+
+        const rx1 = 1140, rx2 = lerp(1140, 1580, p);
+        ctx.beginPath();
+        ctx.moveTo(rx1, y); ctx.lineTo(rx2, y);
+        ctx.moveTo(rx1, y - 16); ctx.lineTo(rx1, y + 16);
+        ctx.moveTo(rx2, y - 16); ctx.lineTo(rx2, y + 16);
+        ctx.stroke();
+
+        drawTrackedText('STUDY', (lx1 + lx2) / 2, y + 48, 16, '#9A9AA6', { tracking: 3.4, alpha: p });
+        drawTrackedText('STUDY', (rx1 + rx2) / 2, y + 48, 16, '#9A9AA6', { tracking: 3.4, alpha: p });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 33: 02:58.06 - 03:07.18 | What do you do on [breaks]?
+      case 33: {
+        const cx = W / 2, cy = 565;
+        const innerP = easeOutCubic(invLerp(0, 1.8, dt));
+        const outerP = easeOutCubic(invLerp(2.0, 3.6, dt));
+
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 88, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * innerP);
+        ctx.stroke();
+        drawTrackedText('BREAK', cx, cy, 18, '#FFFFFF', { tracking: 3.6, alpha: innerP });
+
+        if (outerP > 0.01) {
+          ctx.strokeStyle = `rgba(255,255,255,${(0.22 * outerP).toFixed(2)})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 200 * (0.75 + 0.25 * outerP), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Synced to Tamil: Anime (~4.4s), Instagram (~5.7s), Shorts (~7.1s)
+        const a1 = easeOutCubic(invLerp(4.3, 5.0, dt));
+        const a2 = easeOutCubic(invLerp(5.6, 6.3, dt));
+        const a3 = easeOutCubic(invLerp(7.0, 7.7, dt));
+
+        const orbitLabel = (angDeg, text, alpha) => {
+          if (alpha <= 0.01) return;
+          const a = (angDeg * Math.PI) / 180;
+          const ox = cx + Math.cos(a) * 200, oy = cy + Math.sin(a) * 200;
+          dot(ox, oy, 5, `rgba(255,255,255,${alpha})`);
+          const tx = cx + Math.cos(a) * 265, ty = cy + Math.sin(a) * 245;
+          drawTrackedText(text, tx, ty, 17, '#FFFFFF', { tracking: 3.2, alpha });
+        };
+        orbitLabel(-135, 'ANIME', a1);
+        orbitLabel(0, 'INSTAGRAM', a2);
+        orbitLabel(135, 'SHORTS', a3);
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 34: 03:07.18 - 03:12.90 | Not rest, a [loop]
+      case 34: {
+        const cx = W / 2, cy = 560;
+        const drawP = easeOutCubic(invLerp(0.15, 3.0, dt));
+        const maxTheta = Math.PI * 2 * 3.5;
+        const curMax = maxTheta * drawP;
+        const b = 10.2;
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        const steps = 260;
+        for (let i = 0; i <= steps; i++) {
+          const th = (i / steps) * curMax;
+          const r = b * th;
+          const x = cx + Math.cos(th) * r;
+          const y = cy + Math.sin(th) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        const orbT = (dt * 0.42) % 1;
+        const orbTh = curMax * (0.15 + 0.85 * Math.abs(Math.sin(orbT * Math.PI)));
+        dot(cx + Math.cos(orbTh) * (b * orbTh), cy + Math.sin(orbTh) * (b * orbTh), 9, '#FFFFFF', 22);
+
+        drawTrackedText('NOT REST', cx, 845, 17, '#8A8A94', { tracking: 3.6, alpha: easeOutCubic(invLerp(0.8, 1.6, dt)) });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 35: 03:12.90 - 03:17.08 | 5 minutes → [40 minutes]
+      case 35: {
+        const cx = W / 2, cy = 560, r = 152;
+        const sweepP = easeInOutCubic(invLerp(0.8, 2.8, dt));
+        const mins = lerp(5, 40, sweepP);
+        const angleSpan = (mins / 60) * Math.PI * 2;
+        drawStopwatch(cx, cy, r, angleSpan, 'PLANNED: 5 MIN', sweepP > 0.15 ? `${Math.round(mins)} MIN` : '5 MIN', 1);
+        break;
+      }
+
+      // --- SCENE 36: 03:17.08 - 03:21.27 | Studying feels [boring]
+      case 36: {
+        const shift = easeInOutCubic(invLerp(0, 0.8, dt));
+        const swX = lerp(W / 2, 650, shift);
+        drawStopwatch(swX, 560, 145, (40 / 60) * Math.PI * 2, 'PLANNED: 5 MIN', '40 MIN', 0.9);
+
+        const deskA = easeOutCubic(invLerp(0.45, 1.35, dt));
+        const dx = 1270, dy = 560;
+        ctx.save();
+        ctx.globalAlpha *= deskA;
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(dx - 135, dy + 42); ctx.lineTo(dx + 135, dy + 42);
+        ctx.moveTo(dx - 110, dy + 42); ctx.lineTo(dx - 110, dy + 132);
+        ctx.moveTo(dx + 110, dy + 42); ctx.lineTo(dx + 110, dy + 132);
+        ctx.moveTo(dx - 64, dy + 42); ctx.lineTo(dx + 64, dy + 42);
+        ctx.strokeRect(dx - 54, dy - 38, 108, 74);
+        ctx.stroke();
+
+        drawTrackedText('STUDY', dx, dy - 84, 16, '#8A8A94', { tracking: 3.4 });
+        drawTrackedText('BORING', dx, dy + 178, 17, '#7A7A86', { tracking: 3.8 });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 37: 03:21.27 - 03:32.14 | Break = [peace]
+      case 37: {
+        const calmP = easeInOutCubic(invLerp(2.2, 4.3, dt));
+        const x0 = 300, x1 = 1620, cy = 530;
+
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        const steps = 320;
+        const curX1 = lerp(880, x1, calmP);
+        for (let i = 0; i <= steps; i++) {
+          const f = i / steps;
+          const x = lerp(x0, curX1, f);
+          const jag = (Math.sin(f * 58 + t * 14) * 0.55 + Math.sin(f * 107 - t * 21) * 0.45) * 68;
+          const serene = Math.sin(f * Math.PI * 3.5 - t * 2.1) * 44 * Math.sin(f * Math.PI);
+          const y = cy + lerp(jag, serene, calmP);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        drawTrackedText('RESTLESSNESS', 590, cy + 118, 16, '#8A8A94', { tracking: 3.4, alpha: 1 - calmP });
+        drawTrackedText('PEACE', 1510, cy - 82, 18, '#FFFFFF', { tracking: 3.8, alpha: calmP });
+
+        // Synced to Tamil: Walk (~5.6s), Water (~6.9s), Sit quietly (~8.2s)
+        const items = [
+          { x: 560,  lbl: 'WALK',        start: 5.5 },
+          { x: 960,  lbl: 'WATER',       start: 6.9 },
+          { x: 1360, lbl: 'SIT QUIETLY', start: 8.2 }
+        ];
+        for (const it of items) {
+          const ia = easeOutCubic(invLerp(it.start, it.start + 0.75, dt));
+          if (ia <= 0.01) continue;
+          ctx.strokeStyle = `rgba(255,255,255,${(0.55 * ia).toFixed(2)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(it.x, cy + 92); ctx.lineTo(it.x, cy + 126);
+          ctx.stroke();
+          drawTrackedText(it.lbl, it.x, cy + 162, 16, '#FFFFFF', { tracking: 3.2, alpha: ia });
+        }
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 38: 03:32.14 - 03:39.69 | Good vs [bad] break
+      case 38: {
+        const topP = easeOutCubic(invLerp(0.15, 2.5, dt));
+        const botP = easeOutCubic(invLerp(3.7, 6.2, dt));
+        const x0 = 340, x1 = 1580;
+
+        const y1 = 445;
+        ctx.save();
+        drawTrackedText('GOOD BREAK', x0, y1 - 54, 16, '#FFFFFF', { tracking: 3.4, align: 'left', alpha: topP });
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x0, y1); ctx.lineTo(lerp(x0, 560, clamp(topP * 2.5)), y1);
+        ctx.stroke();
+
+        if (topP > 0.35) {
+          const pa = clamp((topP - 0.35) / 0.25);
+          ctx.globalAlpha = pa;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.2;
+          roundRectPath(575, y1 - 24, 150, 48, 24);
+          ctx.stroke();
+          drawTrackedText('BREAK', 650, y1, 14, '#FFFFFF', { tracking: 2.8 });
+          ctx.globalAlpha = 1;
+        }
+        if (topP > 0.55) {
+          const lp = clamp((topP - 0.55) / 0.45);
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(740, y1); ctx.lineTo(lerp(740, x1, lp), y1);
+          ctx.stroke();
+          drawTrackedText('BACK TO STUDY', (740 + x1) / 2, y1 + 42, 15, '#FFFFFF', { tracking: 3.2, alpha: lp });
+        }
+
+        const y2 = 675;
+        if (botP > 0.01) {
+          drawTrackedText('BAD BREAK', x0, y2 - 54, 16, '#8A8A94', { tracking: 3.4, align: 'left', alpha: botP });
+          ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x0, y2); ctx.lineTo(520, y2);
+          ctx.stroke();
+
+          const opacities = [1.0, 0.8, 0.6, 0.4, 0.25];
+          for (let i = 0; i < 5; i++) {
+            const pp = clamp(botP * 5 - i);
+            if (pp <= 0.02) continue;
+            const px = 540 + i * 204;
+            const oa = opacities[i] * pp;
+            ctx.save();
+            ctx.globalAlpha = oa;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2;
+            roundRectPath(px, y2 - 24, 156, 48, 24);
+            ctx.stroke();
+            drawTrackedText('BREAK', px + 78, y2, 14, '#FFFFFF', { tracking: 2.8 });
+            if (i < 4) {
+              ctx.beginPath();
+              ctx.moveTo(px + 156, y2); ctx.lineTo(px + 204, y2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+        break;
+      }
+
+      // === ACT 5: ACTION PLAN, PAYOFF & OUTRO ===
+
+      // --- SCENE 39: 03:39.69 - 03:43.03 | Drop the [target]
+      case 39: {
+        const cx = W / 2, cy = 560;
+        const drawIn = easeOutCubic(invLerp(0, 0.9, dt));
+        const unwind = easeInCubic(invLerp(dur - 0.55, dur, dt));
+        const arcAmt = clamp(drawIn - unwind);
+        const slashP = easeOutCubic(invLerp(1.3, 1.9, dt)) * (1 - unwind);
+
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 136, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * arcAmt);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 98, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * arcAmt);
+        ctx.stroke();
+
+        ctx.globalAlpha = arcAmt;
+        ctx.font = `800 72px ${FONT_SANS}`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('16', cx, cy + 2);
+        drawTrackedText('TARGET', cx, cy + 186, 16, '#8A8A94', { tracking: 3.6 });
+        ctx.globalAlpha = 1;
+
+        if (slashP > 0.01) {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx - 125, cy + 125);
+          ctx.lineTo(lerp(cx - 125, cx + 125, slashP), lerp(cy + 125, cy - 125, slashP));
+          ctx.stroke();
+        }
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 40: 03:43.03 - 03:52.12 | Just [three] things
+      case 40: {
+        const collapse = easeInCubic(invLerp(dur - 0.55, dur, dt));
+        const items = [
+          { text: 'PLAN 8 HOURS',          t0: 0.4 },
+          { text: 'UNSOLVED = NEW LESSON', t0: 2.6 },
+          { text: 'BREAK = PEACE',         t0: 6.1 }
+        ];
+        const leftX = 640;
+        ctx.save();
+        if (collapse < 0.95) {
+          ctx.globalAlpha = 1 - collapse;
+          items.forEach((it, idx) => {
+            const appear = easeOutCubic(invLerp(it.t0, it.t0 + 0.55, dt));
+            const checkP = easeOutCubic(invLerp(it.t0 + 0.45, it.t0 + 0.95, dt));
+            if (appear <= 0.01) return;
+            const y = 445 + idx * 116 + (1 - appear) * 14;
+
+            ctx.save();
+            ctx.globalAlpha *= appear;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2.6;
+            roundRectPath(leftX, y - 19, 38, 38, 8);
+            ctx.stroke();
+
+            if (checkP > 0.01) {
+              ctx.lineWidth = 3.2;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.beginPath();
+              const p1 = clamp(checkP * 2);
+              const p2 = clamp((checkP - 0.5) * 2);
+              ctx.moveTo(leftX + 9, y);
+              ctx.lineTo(lerp(leftX + 9, leftX + 16, p1), lerp(y, y + 8, p1));
+              if (p2 > 0) {
+                ctx.lineTo(lerp(leftX + 16, leftX + 29, p2), lerp(y + 8, y - 9, p2));
+              }
+              ctx.stroke();
+            }
+
+            drawTrackedText(it.text, leftX + 66, y + 1, 24, '#FFFFFF', { weight: 700, align: 'left', tracking: 2.6 });
+            ctx.restore();
+          });
+        }
+        if (collapse > 0.1) {
+          dot(W / 2, 560, 7 * collapse, '#FFFFFF', 14 * collapse);
+        }
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 41: 03:52.12 - 03:54.85 | One day, check the [clock]
+      case 41: {
+        const cx = W / 2, cy = 560;
+        const expand = easeOutBack(invLerp(0, 0.65, dt));
+        const sweepP = Math.pow(invLerp(0.45, dur, dt), 1.35);
+        const hrs = Math.min(11, Math.max(1, Math.floor(1 + sweepP * 10.9)));
+        drawMinimalClock(cx, cy, 158 * clamp(expand, 0.05, 1), sweepP * 0.96, hrs === 1 ? '1 HOUR' : `${hrs} HOURS`, theme);
+        break;
+      }
+
+      // --- SCENE 42: 03:54.85 - 03:58.81 | [12 hours] passed (FULL INVERT)
+      case 42: {
+        drawMinimalClock(W / 2, 560, 158, 1.0, '12 HOURS', theme);
+        break;
+      }
+
+      // --- SCENE 43: 03:58.81 - 04:02.31 | Make sure to [follow]
+      case 43: {
+        const cx = W / 2, cy = 560, bw = 280, bh = 80, br = 40;
+        const drawP = easeOutCubic(invLerp(0.15, 1.35, dt));
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.8;
+        const perim = 2 * (bw - 2 * br) + 2 * Math.PI * br;
+        ctx.setLineDash([perim * drawP, perim]);
+        roundRectPath(cx - bw / 2, cy - bh / 2, bw, bh, br);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawTrackedText('FOLLOW', cx, cy + 1, 22, '#FFFFFF', { weight: 700, tracking: 4.5, alpha: easeOutCubic(invLerp(0.55, 1.35, dt)) });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 44: 04:02.31 - 04:03.49 | My name is [Pratham]
+      case 44: {
+        const scaleP = easeOutBack(invLerp(0.05, 0.65, dt));
+        const lblA = easeOutCubic(invLerp(0.3, 0.85, dt));
+        drawPrathamAvatar(W / 2, 530, 102 * clamp(scaleP, 0.03, 1.08), 1);
+        drawTrackedText('PRATHAM', W / 2, 682, 24, '#FFFFFF', { weight: 700, tracking: 4.2, alpha: lblA });
+        break;
+      }
+
+      // --- SCENE 45: 04:03.49 - 04:06.86 | [1000+] students
+      case 45: {
+        const slideP = easeInOutCubic(invLerp(0, 0.75, dt));
+        const ax = lerp(W / 2, 320, slideP);
+        const ay = 530;
+        const countP = easeOutQuart(invLerp(0.25, 2.5, dt));
+        const val = Math.round(countP * 1000);
+        const countStr = countP >= 0.98 ? '1000+' : String(val);
+
+        drawAvatarWithCards(ax, ay, countStr, 3, invLerp(0.65, 2.85, dt));
+        break;
+      }
+
+      // --- SCENE 46: 04:06.86 - 04:08.92 | Now at [IIT]
+      case 46: {
+        drawAvatarWithCards(320, 530, '1000+', 7, invLerp(0, 1.15, dt));
+        break;
+      }
+
+      // --- SCENE 47: 04:08.92 - 04:15.24 | Join the [community]
+      case 47: {
+        const fadeOut = 1 - invLerp(dur - 0.85, dur - 0.08, dt);
+        const cx = W / 2, cy = 485, r = 168;
+        ctx.save();
+        ctx.globalAlpha *= fadeOut;
+
+        const spokeCursor = easeOutCubic(invLerp(0.15, 1.5, dt)) * 10;
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const a = -Math.PI / 2 + (i / 10) * Math.PI * 2;
+          pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+
+        for (let i = 0; i < 10; i++) {
+          const sp = clamp(spokeCursor - i);
+          if (sp <= 0.01) continue;
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(lerp(cx, pts[i][0], sp), lerp(cy, pts[i][1], sp));
+          ctx.stroke();
+          if (sp > 0.7) {
+            dot(pts[i][0], pts[i][1], 6.5 * easeOutBack((sp - 0.7) / 0.3), '#FFFFFF', 10);
+          }
+        }
+
+        const perimCursor = easeInOutCubic(invLerp(1.4, 2.6, dt)) * 10;
+        ctx.strokeStyle = 'rgba(255,255,255,0.48)';
+        ctx.lineWidth = 1.8;
+        for (let i = 0; i < 10; i++) {
+          const pp = clamp(perimCursor - i);
+          if (pp <= 0.01) continue;
+          const a = pts[i], b = pts[(i + 1) % 10];
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(lerp(a[0], b[0], pp), lerp(a[1], b[1], pp));
+          ctx.stroke();
+        }
+
+        // Center [ YOU ] pill
+        ctx.fillStyle = '#000000';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.4;
+        roundRectPath(cx - 64, cy - 26, 128, 52, 26);
+        ctx.fill();
+        ctx.stroke();
+        drawTrackedText('YOU', cx, cy + 1, 18, '#FFFFFF', { weight: 700, tracking: 3.6 });
+
+        // [ TELEGRAM CHANNEL ] pill button strokes on
+        const tgP = easeOutCubic(invLerp(2.5, 3.6, dt));
+        if (tgP > 0.01) {
+          const bw = 340, bh = 62, bx = cx - bw / 2, by = 720;
+          const pLen = 2 * (bw - bh) + Math.PI * bh;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.4;
+          ctx.setLineDash([pLen * tgP, pLen]);
+          roundRectPath(bx, by, bw, bh, bh / 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          drawTrackedText('TELEGRAM CHANNEL', cx, by + bh / 2 + 1, 17, '#FFFFFF', { weight: 700, tracking: 3.4, alpha: tgP });
+        }
+
+        // Downward arrow + LINK IN BIO
+        const arrP = easeOutCubic(invLerp(3.7, 4.6, dt));
+        if (arrP > 0.01) {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, 804);
+          ctx.lineTo(cx, lerp(804, 868, arrP));
+          if (arrP > 0.75) {
+            ctx.moveTo(cx - 9, 858); ctx.lineTo(cx, 868); ctx.lineTo(cx + 9, 858);
+          }
+          ctx.stroke();
+          drawTrackedText('LINK IN BIO', cx + 28, 840, 15, '#9A9AA6', { align: 'left', tracking: 3.2, alpha: arrP });
+        }
+        ctx.restore();
+        break;
+      }
+    }
+  }
+
+  function drawStopwatch(cx, cy, r, angleSpan, topLabel, bottomLabel, alpha) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy - r - 22);
+    ctx.moveTo(cx - 22, cy - r - 22); ctx.lineTo(cx + 22, cy - r - 22);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.lineWidth = i % 3 === 0 ? 2.4 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * (r - 14), cy + Math.sin(a) * (r - 14));
+      ctx.lineTo(cx + Math.cos(a) * (r - 4), cy + Math.sin(a) * (r - 4));
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 22, -Math.PI / 2, -Math.PI / 2 + angleSpan);
+    ctx.stroke();
+
+    const handA = -Math.PI / 2 + angleSpan;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(handA) * (r - 36), cy + Math.sin(handA) * (r - 36));
+    ctx.stroke();
+    dot(cx, cy, 6, '#FFFFFF');
+
+    drawTrackedText(topLabel, cx, cy - r - 56, 15, '#8A8A94', { tracking: 3.2 });
+    ctx.font = `800 44px ${FONT_SANS}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(bottomLabel, cx, cy + r + 66);
+    ctx.restore();
+  }
+
+  function drawMinimalClock(cx, cy, r, progress, bottomText, theme) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(${theme.fgRGB},0.35)`;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      ctx.strokeStyle = `rgba(${theme.fgRGB},0.55)`;
+      ctx.lineWidth = i % 3 === 0 ? 2.8 : 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * (r - 16), cy + Math.sin(a) * (r - 16));
+      ctx.lineTo(cx + Math.cos(a) * (r - 4), cy + Math.sin(a) * (r - 4));
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = theme.fg;
+    ctx.lineWidth = 9;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 28, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(progress));
+    ctx.stroke();
+
+    const ha = -Math.PI / 2 + Math.PI * 2 * clamp(progress);
+    ctx.strokeStyle = theme.fg;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(ha) * (r - 44), cy + Math.sin(ha) * (r - 44));
+    ctx.stroke();
+    dot(cx, cy, 7.5, theme.fg);
+
+    ctx.font = `800 50px ${FONT_SANS}`;
+    ctx.fillStyle = theme.fg;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(bottomText, cx, cy + r + 76);
+    ctx.restore();
+  }
+
+  function drawAvatarWithCards(ax, ay, countStr, maxCards, cardRevealP) {
+    const cardW = 248, cardH = 216, gapX = 22, gapY = 26;
+    const gridLeft = 650;
+
+    for (let i = 0; i < maxCards; i++) {
+      const c = IIT_CARDS[i];
+      const isAlreadyShown = (maxCards === 7 && i < 3);
+      const localP = isAlreadyShown ? 1 : easeOutCubic(clamp(cardRevealP * (maxCards === 7 ? 4 : 3) - (maxCards === 7 ? i - 3 : i) * 0.65));
+      if (localP <= 0.01) continue;
+
+      const xOffset = c.row === 1 ? 120 : 0;
+      const cx = gridLeft + xOffset + c.col * (cardW + gapX);
+      const cy = 318 + c.row * (cardH + gapY);
+
+      ctx.save();
+      ctx.strokeStyle = `rgba(255,255,255,${(0.24 * localP).toFixed(2)})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(ax + 102, ay);
+      ctx.lineTo(lerp(ax + 102, cx, localP), lerp(ay, cy + cardH / 2, localP));
+      ctx.stroke();
+      ctx.restore();
+
+      drawReviewCard(cx, cy + (1 - localP) * 14, cardW, cardH, c, localP);
+    }
+
+    drawPrathamAvatar(ax, ay, 98, 1);
+    ctx.font = `800 54px ${FONT_SANS}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(countStr, ax, ay + 148);
+    drawTrackedText('STUDENTS', ax, ay + 194, 16, '#8A8A94', { tracking: 3.6 });
+  }
+
+  // =========================================================================
+  // 10. OPTIONAL SYNCED CAPTION BAR (OFF / ENGLISH / TAMIL)
+  // =========================================================================
+  let captionLang = 'off';
+
+  function drawCaptionBar(scene, theme) {
+    if (captionLang === 'off') return;
+    ctx.save();
+    const text = captionLang === 'ta' ? scene.ta : scene.en;
+    ctx.font = `500 22px ${FONT_SANS}`;
+    const maxW = 1480;
+    const tw = Math.min(maxW, ctx.measureText(text).width + 48);
+    const bh = 50, by = H - 76;
+
+    ctx.fillStyle = theme.bg === '#000000' ? 'rgba(20,20,26,0.84)' : 'rgba(0,0,0,0.86)';
+    roundRectPath(W / 2 - tw / 2, by, tw, bh, 10);
+    ctx.fill();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, W / 2, by + bh / 2 + 1, maxW - 28);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 11. MASTER FRAME RENDERER
+  // =========================================================================
+  let syncOffsetSec = 0;
+
+  function getSceneIndex(t) {
+    for (let i = 0; i < SCENES.length; i++) {
+      if (t >= SCENES[i].start && t < SCENES[i].end) return i;
+    }
+    return SCENES.length - 1;
+  }
+
+  function renderFrame(rawTime) {
+    const t = clamp(rawTime + syncOffsetSec, 0, TOTAL_DURATION);
+    const idx = getSceneIndex(t);
+    const scene = SCENES[idx];
+    const inverted = !!(scene.invertWindow && t >= scene.invertWindow[0] && t <= scene.invertWindow[1]);
+    const theme = getTheme(inverted);
+
+    ctx.save();
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawStarfield(t, inverted);
+    drawAnimatedHeadline(idx, t, theme);
+    renderSceneContent(idx, t, theme);
+    drawCaptionBar(scene, theme);
+
+    ctx.restore();
+    return idx;
+  }
+
+  // =========================================================================
+  // 12. PLAYBACK ENGINE, AUDIO SYNC & UI WIRING
+  // =========================================================================
+  let currentTime = 0;
+  let isPlaying = false;
+  let playbackRate = 1.0;
+  let lastPerf = 0;
+  let hasAudio = false;
+
+  const bgAudio = document.getElementById('bgAudio');
+  const playBtn = document.getElementById('playBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const speedSelect = document.getElementById('speedSelect');
+  const captionMode = document.getElementById('captionMode');
+  const syncOffsetInput = document.getElementById('syncOffsetMs');
+  const sceneSelect = document.getElementById('sceneSelect');
+  const scrubber = document.getElementById('scrubber');
+  const timeReadout = document.getElementById('timeReadout');
+  const sceneBadge = document.getElementById('sceneBadge');
+  const narrationPreview = document.getElementById('narrationPreview');
+  const statusMsg = document.getElementById('statusMsg');
+  const sceneTicks = document.getElementById('sceneTicks');
+
+  SCENES.forEach((sc, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `${String(sc.id).padStart(2, '0')} · ${formatTime(sc.start)} — ${sc.headline.replace(/\[|\]/g, '')}`;
+    sceneSelect.appendChild(opt);
+
+    const tick = document.createElement('div');
+    tick.className = 'scene-tick';
+    tick.style.left = `${(sc.start / TOTAL_DURATION) * 100}%`;
+    sceneTicks.appendChild(tick);
+  });
+
+  function updateUI(sceneIdx) {
+    const sc = SCENES[sceneIdx];
+    timeReadout.textContent = `${formatTime(currentTime)} / ${formatTime(TOTAL_DURATION)}`;
+    scrubber.value = currentTime.toFixed(2);
+    if (Number(sceneSelect.value) !== sceneIdx) sceneSelect.value = sceneIdx;
+    sceneBadge.textContent = `SCENE ${String(sc.id).padStart(2, '0')} / 47 · ACT ${sc.act}`;
+    narrationPreview.textContent = `${sc.en}  (${sc.ta})`;
+  }
+
+  function setTime(t, syncAudio = true) {
+    currentTime = clamp(t, 0, TOTAL_DURATION);
+    if (syncAudio && hasAudio) {
+      try { bgAudio.currentTime = currentTime; } catch (_) {}
+    }
+    const idx = renderFrame(currentTime);
+    updateUI(idx);
+  }
+
+  function setPlaying(play) {
+    if (isExporting) return;
+    isPlaying = play;
+    playBtn.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+    if (isPlaying) {
+      if (currentTime >= TOTAL_DURATION - 0.05) setTime(0);
+      lastPerf = performance.now();
+      if (hasAudio) {
+        bgAudio.playbackRate = playbackRate;
+        bgAudio.currentTime = currentTime;
+        bgAudio.play().catch(() => {});
+      }
+    } else if (hasAudio) {
+      bgAudio.pause();
+    }
+  }
+
+  function loop(now) {
+    if (isExporting) {
+      requestAnimationFrame(loop);
+      return;
+    }
+    if (isPlaying) {
+      if (hasAudio && !bgAudio.paused && !bgAudio.ended) {
+        currentTime = bgAudio.currentTime;
+      } else {
+        const dt = Math.min(0.1, (now - lastPerf) / 1000) * playbackRate;
+        currentTime += dt;
+      }
+      lastPerf = now;
+
+      if (currentTime >= TOTAL_DURATION) {
+        currentTime = TOTAL_DURATION;
+        setPlaying(false);
+      }
+      const idx = renderFrame(currentTime);
+      updateUI(idx);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  playBtn.addEventListener('click', () => setPlaying(!isPlaying));
+  restartBtn.addEventListener('click', () => { setTime(0); setPlaying(true); });
+  prevBtn.addEventListener('click', () => {
+    const idx = getSceneIndex(currentTime + syncOffsetSec);
+    const target = (currentTime - SCENES[idx].start > 0.6) ? idx : Math.max(0, idx - 1);
+    setTime(SCENES[target].start);
+  });
+  nextBtn.addEventListener('click', () => {
+    const idx = getSceneIndex(currentTime + syncOffsetSec);
+    setTime(SCENES[Math.min(SCENES.length - 1, idx + 1)].start);
+  });
+  speedSelect.addEventListener('change', () => {
+    playbackRate = parseFloat(speedSelect.value);
+    if (hasAudio) bgAudio.playbackRate = playbackRate;
+  });
+  captionMode.addEventListener('change', () => {
+    captionLang = captionMode.value;
+    renderFrame(currentTime);
+  });
+  syncOffsetInput.addEventListener('input', () => {
+    syncOffsetSec = (parseFloat(syncOffsetInput.value) || 0) / 1000;
+    const idx = renderFrame(currentTime);
+    updateUI(idx);
+  });
+  sceneSelect.addEventListener('change', () => {
+    const idx = Number(sceneSelect.value);
+    setTime(SCENES[idx].start);
+  });
+  scrubber.addEventListener('input', () => {
+    setTime(parseFloat(scrubber.value));
+  });
+  document.getElementById('fullscreenBtn').addEventListener('click', () => {
+    const wrap = document.querySelector('.stage-wrap');
+    if (!document.fullscreenElement) wrap.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space') { e.preventDefault(); setPlaying(!isPlaying); }
+    else if (e.code === 'ArrowRight') nextBtn.click();
+    else if (e.code === 'ArrowLeft') prevBtn.click();
+    else if (e.key === 'r' || e.key === 'R') restartBtn.click();
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('fullscreenBtn').click();
+  });
+
+  // Audio Loader (with Web Audio API muxing for video export)
+  let audioCtx = null, audioSource = null, audioDest = null;
+  document.getElementById('audioInput').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    bgAudio.src = url;
+    hasAudio = true;
+    statusMsg.textContent = `Tamil audio loaded: ${file.name} (locked to 04:15.2 timeline & muxed on export)`;
+  });
+
+  // Custom Avatar Loader
+  document.getElementById('avatarInput').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      customAvatarImg = img;
+      renderFrame(currentTime);
+      statusMsg.textContent = `Custom avatar loaded: ${file.name}`;
+    };
+    img.src = URL.createObjectURL(file);
+  });
+
+  // =========================================================================
+  // 13. BUILT-IN HIGH-BITRATE VIDEO EXPORTER (Audio-Clock Locked, Zero Drift)
+  // =========================================================================
+  let isExporting = false;
+  let cancelExportFlag = false;
+
+  const exportHud = document.getElementById('exportHud');
+  const exportHudTitle = document.getElementById('exportHudTitle');
+  const exportProgress = document.getElementById('exportProgress');
+  const exportMeta = document.getElementById('exportMeta');
+  const exportFullBtn = document.getElementById('exportFullBtn');
+  const exportSceneBtn = document.getElementById('exportSceneBtn');
+  const cancelExportBtn = document.getElementById('cancelExportBtn');
+
+  function pickMimeType() {
+    const candidates = [
+      { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4' },
+      { mime: 'video/mp4', ext: 'mp4' },
+      { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+      { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+      { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+      { mime: 'video/webm', ext: 'webm' }
+    ];
+    for (const c of candidates) {
+      if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(c.mime)) {
+        return c;
+      }
+    }
+    return { mime: 'video/webm', ext: 'webm' };
+  }
+
+  async function startVideoExport(startSec, endSec, labelName) {
+    if (isExporting) return;
+    if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+      alert('Your browser does not support MediaRecorder / canvas.captureStream. Please open this file in Chrome, Edge, or Firefox.');
+      return;
+    }
+
+    setPlaying(false);
+    isExporting = true;
+    cancelExportFlag = false;
+
+    const [outW, outH] = document.getElementById('exportRes').value.split('x').map(Number);
+    const fps = Number(document.getElementById('exportFps').value);
+    const { mime, ext } = pickMimeType();
+
+    let recCanvas = canvas;
+    let recCtx = null;
+    if (outW !== W || outH !== H) {
+      recCanvas = document.createElement('canvas');
+      recCanvas.width = outW;
+      recCanvas.height = outH;
+      recCtx = recCanvas.getContext('2d', { alpha: false });
+    }
+
+    const stream = recCanvas.captureStream(fps);
+
+    if (hasAudio) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          audioSource = audioCtx.createMediaElementSource(bgAudio);
+          audioDest = audioCtx.createMediaStreamDestination();
+          audioSource.connect(audioDest);
+          audioSource.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        audioDest.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+      } catch (err) {
+        console.warn('Audio mux warning:', err);
+      }
+    }
+
+    const chunks = [];
+    const recorder = new MediaRecorder(stream, {
+      mimeType: mime,
+      videoBitsPerSecond: outW >= 1920 ? 12_000_000 : 6_000_000
+    });
+
+    recorder.ondataavailable = e => {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+
+    const donePromise = new Promise(resolve => {
+      recorder.onstop = () => resolve();
+    });
+
+    exportHud.classList.add('active');
+    exportHudTitle.textContent = `Exporting ${labelName} (${outW}×${outH} @ ${fps}fps · .${ext.toUpperCase()})`;
+    exportProgress.style.width = '0%';
+
+    currentTime = startSec;
+    renderFrame(currentTime);
+    if (recCtx) recCtx.drawImage(canvas, 0, 0, outW, outH);
+
+    recorder.start(250);
+
+    if (hasAudio) {
+      bgAudio.playbackRate = 1.0;
+      bgAudio.currentTime = startSec;
+      await bgAudio.play().catch(() => {});
+    }
+
+    const startPerf = performance.now();
+    const clipDur = Math.max(0.2, endSec - startSec);
+
+    await new Promise(resolve => {
+      function tick(now) {
+        if (cancelExportFlag) { resolve(); return; }
+        let elapsed;
+        if (hasAudio && !bgAudio.paused && !bgAudio.ended) {
+          currentTime = Math.min(endSec, bgAudio.currentTime);
+          elapsed = currentTime - startSec;
+        } else {
+          elapsed = (now - startPerf) / 1000;
+          currentTime = Math.min(endSec, startSec + elapsed);
+        }
+
+        const idx = renderFrame(currentTime);
+        if (recCtx) recCtx.drawImage(canvas, 0, 0, outW, outH);
+        updateUI(idx);
+
+        const pct = clamp(elapsed / clipDur) * 100;
+        exportProgress.style.width = `${pct.toFixed(1)}%`;
+        exportMeta.textContent = `${formatTime(currentTime)} / ${formatTime(endSec)} · ${pct.toFixed(0)}% · Keep browser tab active`;
+
+        if (elapsed >= clipDur || (hasAudio && bgAudio.ended)) {
+          resolve();
+        } else {
+          requestAnimationFrame(tick);
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+
+    if (hasAudio) bgAudio.pause();
+    if (recorder.state !== 'inactive') recorder.stop();
+    await donePromise;
+
+    exportHud.classList.remove('active');
+    isExporting = false;
+
+    if (!cancelExportFlag && chunks.length > 0) {
+      const blob = new Blob(chunks, { type: mime });
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `topper-16-hours-tamil-en-${labelName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 10000);
+      statusMsg.textContent = `Exported ${(blob.size / (1024 * 1024)).toFixed(1)} MB video (.${ext})`;
+    } else {
+      statusMsg.textContent = 'Export cancelled';
+    }
+  }
+
+  exportFullBtn.addEventListener('click', () => startVideoExport(0, TOTAL_DURATION, 'full-video'));
+  exportSceneBtn.addEventListener('click', () => {
+    const sc = SCENES[getSceneIndex(currentTime + syncOffsetSec)];
+    startVideoExport(sc.start, sc.end, `scene-${String(sc.id).padStart(2, '0')}`);
+  });
+  cancelExportBtn.addEventListener('click', () => {
+    cancelExportFlag = true;
+  });
+
+  setTime(0, false);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

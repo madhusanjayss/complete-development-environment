@@ -1,0 +1,43 @@
+{
+  "geminiUrl": "https://gemini.google.com/",
+  "aiStudioUrl": "https://aistudio.google.com/prompts/new_chat",
+  "flowUrl": "https://labs.google/fx/tools/flow",
+  "notebookLmUrl": "https://notebooklm.google.com/",
+  "api": {
+    "host": "127.0.0.1",
+    "port": 47891,
+    "maxRequestBodyBytes": 10485760
+  },
+  "browser": {
+    "cdpPort": 9223,
+    "partition": "persist:gemini-autonomous-browser",
+    "defaultTimeoutMs": 30000,
+    "uploadTimeoutMs": 300000,
+    "processingTimeoutMs": 600000,
+    "generationTimeoutMs": 600000,
+    "maxParallelTabs": 4
+  },
+  "aiStudio": {
+    "enabled": true,
+    "defaultSystemInstructions": "You are a concise, evidence-grounded multimodal video analyst. Report only directly observed video/audio content with MM:SS timestamps. Distinguish observation from inference. Keep output compact and structured to minimize token consumption.",
+    "useStructuredOutputsByDefault": true,
+    "tokenLimitThreshold": 900000,
+    "fallbackToGeminiWebOnLimit": true
+  },
+  "security": {
+    "allowedFileExtensions": [
+      ".mp4", ".mov", ".webm", ".mkv", ".avi",
+      ".mp3", ".wav", ".m4a", ".ogg", ".flac",
+      ".png", ".jpg", ".jpeg", ".webp", ".gif",
+      ".pdf", ".txt", ".md", ".csv", ".doc", ".docx"
+    ],
+    "requireAuthToken": true,
+    "blockCookieExtraction": true
+  },
+  "multimodal": {
+    "video": {
+      "maxDirectUploadMb": 2048,
+      "segmentDurationSeconds": 600
+    }
+  }
+}

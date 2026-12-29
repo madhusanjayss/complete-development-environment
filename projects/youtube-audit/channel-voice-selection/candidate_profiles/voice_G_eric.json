@@ -1,0 +1,15 @@
+{
+  "slot": "G",
+  "name": "Eric",
+  "voice_id": "en-US-EricNeural",
+  "locale": "en-US",
+  "gender": "Male",
+  "archetype": "Crisp Rational Narrator",
+  "metadata": "News, Novel | Rational",
+  "engine": "edge-tts 7.4.3 (Microsoft Neural TTS \u2014 Free Fallback while AI Studio requires paid API key)",
+  "rate": "-2%",
+  "audio_format": "WAV PCM 24kHz mono 16-bit (raw, zero EQ/compression/music)",
+  "round1_file": "C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\YouTube_Audit\\channel-voice-selection\\audio_samples\\round_1\\voice_G_eric.wav",
+  "round1_duration_sec": 110.41,
+  "round1_size_mb": 5.05
+}

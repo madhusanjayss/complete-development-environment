@@ -1,0 +1,80 @@
+{
+    "skillName":  "self-improving-skill-architect",
+    "version":  "1.0.0",
+    "snapshotName":  "1.0.0_20261229_131610_076",
+    "createdAt":  "2026-12-29T13:16:10.2333896+05:30",
+    "sourcePath":  "C:\\Users\\Madhu Sanjay\\.gemini\\config\\skills\\self-improving-skill-architect",
+    "fileCount":  14,
+    "files":  [
+                  {
+                      "relativePath":  "references\\error-taxonomy.md",
+                      "bytes":  3689,
+                      "sha256":  "68760A28CC1C392F1E675858DCD165E89B822C03D8D15C26967A2877657D5425"
+                  },
+                  {
+                      "relativePath":  "references\\platform-integration.md",
+                      "bytes":  4676,
+                      "sha256":  "BCB68846EE5EC097E3146D6ABFC8BB73B7021C34D5E12E001E5EE760F2BA4D88"
+                  },
+                  {
+                      "relativePath":  "references\\templates.md",
+                      "bytes":  2882,
+                      "sha256":  "0E1C319A0DFA80F2A77A0FAE2487CA06A22BC31535D756E915B788B88B8DD643"
+                  },
+                  {
+                      "relativePath":  "scripts\\Backup-Skill.ps1",
+                      "bytes":  9944,
+                      "sha256":  "4050FE71CCBC92AAAFE94C35B4CB11320F00F8FE89AEAA92DFD4A2150E7AD583"
+                  },
+                  {
+                      "relativePath":  "scripts\\Invoke-HookCapture.ps1",
+                      "bytes":  4363,
+                      "sha256":  "3E02021A86801829E64C74518F6AC0A0532BA80EA8BEF7E99A883CCE64873F13"
+                  },
+                  {
+                      "relativePath":  "scripts\\New-ExecutionReport.ps1",
+                      "bytes":  3648,
+                      "sha256":  "78C15F82EC90857E640DED3FE2B726FCAEEB1DB43CCE22EA19D5BB3CC36F81A6"
+                  },
+                  {
+                      "relativePath":  "scripts\\New-SkillAudit.ps1",
+                      "bytes":  8864,
+                      "sha256":  "AAEF024AFAF5BB0ED66D791E3032964FA2D5526F5B640C52F42138D414F54A65"
+                  },
+                  {
+                      "relativePath":  "scripts\\Search-SkillMemory.ps1",
+                      "bytes":  3352,
+                      "sha256":  "6FFB46D339D4047C8D7FA3919D5E6720D25F0102A92B4E0B79FFF78D868FA36D"
+                  },
+                  {
+                      "relativePath":  "scripts\\Test-Skill.ps1",
+                      "bytes":  11067,
+                      "sha256":  "545B14E8453355D27925C5B87C3A53F95E6DB71A6748AC64A7EC9F3AAE9CB85B"
+                  },
+                  {
+                      "relativePath":  "SKILL.md",
+                      "bytes":  8552,
+                      "sha256":  "29398A2A892C71045ECB85E1160E45491CC298304B6E1E2BBD4D462E014F7DB9"
+                  },
+                  {
+                      "relativePath":  "templates\\error_report.md",
+                      "bytes":  730,
+                      "sha256":  "79DF0350F65843191CD7B8E5E1F461635C73D9E8BEF5ED1CAE57379D694B3BC8"
+                  },
+                  {
+                      "relativePath":  "templates\\execution_report.md",
+                      "bytes":  1210,
+                      "sha256":  "44DF120FD7B2EA0FB63326B630BC40FD010BFBCB8890B615C8887A812659EABC"
+                  },
+                  {
+                      "relativePath":  "templates\\improvement_report.md",
+                      "bytes":  904,
+                      "sha256":  "DDBDF52706CBDD4121468DED2941B36012A88F1EF1220AFAA4E8309B5A560DBA"
+                  },
+                  {
+                      "relativePath":  "templates\\test_report.md",
+                      "bytes":  909,
+                      "sha256":  "E3A2C6EC540C5283382D6F8009217D8A768FA15E6168E32ABF6087F71ACC90BA"
+                  }
+              ]
+}

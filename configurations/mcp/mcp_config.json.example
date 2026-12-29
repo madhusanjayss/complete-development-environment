@@ -1,0 +1,13 @@
+﻿{
+  "mcpServers": {
+    "chrome-aistudio": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Users\\<YOUR_USERNAME>\\.gemini\\antigravity\\scratch\\chrome-aistudio-mcp\\server.mjs"
+      ],
+      "env": {
+        "CHROME_AI_STUDIO_PORT": "9222"
+      }
+    }
+  }
+}

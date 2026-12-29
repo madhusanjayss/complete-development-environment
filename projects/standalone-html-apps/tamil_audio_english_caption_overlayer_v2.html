@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamil Audio + English Caption Overlayer (v2 Fixed)</title>
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --panel: #151519;
+      --border: #27272e;
+      --text: #f4f4f6;
+      --muted: #9a9aa6;
+      --accent: #ffffff;
+      --accent-text: #000000;
+      --danger: #ff4d4f;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      overflow: hidden;
+    }
+
+    /* Keep <video> physically rendered (16x9 @ 0.01 opacity) so Chrome NEVER suspends frame decoding */
+    #srcVideo {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 16px;
+      height: 9px;
+      opacity: 0.01;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      padding: 14px 18px;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+    .uploads, .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1f1f26;
+      border: 1px solid #343440;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .file-btn:hover { background: #2a2a33; }
+    .file-btn.loaded { border-color: var(--ok); color: #bbf7d0; }
+    .file-btn input { display: none; }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #22222a;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button:hover:not(:disabled) { background: #2e2e38; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    button.primary:hover:not(:disabled) { background: #e2e2e6; }
+    button.recording {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      min-height: 0;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .placeholder {
+      position: absolute;
+      text-align: center;
+      color: var(--muted);
+      pointer-events: none;
+      padding: 20px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .rec-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 77, 79, 0.94);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rec-badge.show { display: inline-flex; }
+
+    .transport {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      color: var(--muted);
+      min-width: 175px;
+      text-align: right;
+    }
+    input[type="range"] { accent-color: #ffffff; cursor: pointer; }
+    #seekBar { flex: 1; }
+
+    .controls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .ctrl select, .ctrl input[type="number"] {
+      background: #1f1f26;
+      color: var(--text);
+      border: 1px solid #343440;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 12px;
+    }
+    .ctrl input[type="checkbox"] {
+      accent-color: #ffffff;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .status-line {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .status-warn { color: var(--warn); font-weight: 600; }
+
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-header h2 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .sidebar-header p { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .cue-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cue-item {
+      background: #1b1b21;
+      border: 1px solid #292932;
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cue-item.active { border-color: #ffffff; background: #23232c; }
+    .cue-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cue-top input[type="number"] {
+      width: 60px;
+      background: #121216;
+      border: 1px solid #30303a;
+      color: var(--text);
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cue-jump {
+      margin-left: auto;
+      padding: 2px 7px;
+      font-size: 11px;
+      border-radius: 4px;
+    }
+    .cue-text-input {
+      width: 100%;
+      background: #121216;
+      border: 1px solid #30303a;
+      color: var(--text);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .cue-text-input:focus { outline: none; border-color: #ffffff; }
+
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; height: auto; overflow: auto; }
+      .sidebar { height: 420px; border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <video id="srcVideo" playsinline muted preload="auto" crossorigin="anonymous"></video>
+  <audio id="srcAudio" preload="auto" crossorigin="anonymous" style="display:none"></audio>
+
+  <main class="stage">
+    <div class="topbar">
+      <div class="uploads">
+        <label class="file-btn" id="videoLabel">
+          <span>1. Upload Original Video (.mp4)</span>
+          <input type="file" id="videoInput" accept="video/*" />
+        </label>
+        <label class="file-btn" id="audioLabel">
+          <span>2. Upload Tamil Audio (.mp3/.wav)</span>
+          <input type="file" id="audioInput" accept="audio/*" />
+        </label>
+      </div>
+      <div class="actions">
+        <button id="playBtn" disabled>Play</button>
+        <button id="restartBtn" disabled>Restart</button>
+        <button id="exportBtn" class="primary" disabled>Export Video</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="canvas" width="1280" height="720"></canvas>
+      <div class="placeholder" id="placeholder">
+        Upload the original 2:57 video and your ElevenLabs Tamil MP3.<br />
+        Keep Offset at <strong>0.0s</strong> — all 47 top titles & 46 inner patches are frame-calibrated.<br />
+        Keep this tab visible during Export so Chrome never drops video frames.
+      </div>
+      <div class="rec-badge" id="recBadge">● EXPORTING 0%</div>
+    </div>
+
+    <div class="transport">
+      <div class="timeline-row">
+        <input type="range" id="seekBar" min="0" max="177.73" step="0.02" value="0" disabled />
+        <div class="time-readout" id="timeReadout">Vid 00:00 / Aud 00:00</div>
+      </div>
+
+      <div class="controls-grid">
+        <label class="ctrl">
+          Sync Mode:
+          <select id="syncMode">
+            <option value="fitVideoToAudio">Fit video speed to Tamil audio (natural voice)</option>
+            <option value="fitAudioToVideo">Fit Tamil audio speed to video (2:57)</option>
+            <option value="none">No speed change (1.0x both)</option>
+          </select>
+        </label>
+
+        <label class="ctrl">
+          <input type="checkbox" id="showTopOverlay" checked />
+          Top Titles
+        </label>
+
+        <label class="ctrl">
+          <input type="checkbox" id="showInnerPatches" checked />
+          Inner Labels
+        </label>
+
+        <label class="ctrl">
+          <input type="checkbox" id="showBottomSubs" />
+          Bottom Subs
+        </label>
+
+        <label class="ctrl">
+          <input type="checkbox" id="showDebugBoxes" />
+          Debug Boxes
+        </label>
+
+        <label class="ctrl">
+          Mask Y:
+          <input type="range" id="maskYSlider" min="4" max="16" step="0.5" value="6.5" style="width:65px" />
+        </label>
+
+        <label class="ctrl">
+          Font:
+          <input type="range" id="fontSlider" min="3.2" max="5.8" step="0.1" value="4.5" style="width:65px" />
+        </label>
+
+        <label class="ctrl">
+          Offset (s):
+          <input type="number" id="offsetInput" value="0" step="0.1" style="width:56px" />
+        </label>
+      </div>
+
+      <div class="status-line">
+        <span id="statusText">Waiting for original video & Tamil audio...</span>
+        <span id="syncInfo"></span>
+      </div>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Top English Cues (47 — Frame-Calibrated)</h2>
+      <p>Use <code>[word]</code> for the inverted highlight pill. Timings are locked to original video seconds.</p>
+    </div>
+    <div class="cue-list" id="cueList"></div>
+  </aside>
+
+<script>
+(() => {
+  // =========================================================================
+  // 1. ALL 47 TOP-HEADER CUES — CALIBRATED TO EXACT ORIGINAL VIDEO FRAMES
+  //    Gaps between cues intentionally match particle/blank transition frames.
+  // =========================================================================
+  const TOP_CUES = [
+    { start: 0.00,   end: 2.85,   text: "Topper's [16 hours]" },
+    { start: 3.45,   end: 7.75,   text: "[Never] planned it" },
+    { start: 7.95,   end: 9.60,   text: "Then [how]?" },
+    { start: 9.75,   end: 12.75,  text: "Not forced, it just [happens]" },
+    { start: 12.90,  end: 17.50,  text: "[8 hours] can be planned" },
+    { start: 17.65,  end: 23.60,  text: "[Force] it, and then?" },
+    { start: 23.80,  end: 29.75,  text: "What do they [have]?" },
+    { start: 30.75,  end: 33.40,  text: "One state: [flow]" },
+    { start: 33.55,  end: 39.40,  text: "Everything else feels like [effort]" },
+    { start: 39.60,  end: 42.60,  text: "[Normally]?" },
+    { start: 42.80,  end: 44.95,  text: "In flow, it all [flips]" },
+    { start: 45.20,  end: 51.40,  text: "The [source] of dopamine" },
+    { start: 51.60,  end: 54.80,  text: "Source: [improvement]" },
+    { start: 55.00,  end: 59.75,  text: "See it, then [study more]" },
+    { start: 60.00,  end: 63.75,  text: "This [loop] is flow" },
+    { start: 64.00,  end: 67.35,  text: "Why isn't everyone in [flow]?" },
+    { start: 67.55,  end: 73.20,  text: "Improvement is [silent]" },
+    { start: 73.40,  end: 79.15,  text: "The noise is too [loud]" },
+    { start: 79.35,  end: 81.80,  text: "You [are improving]" },
+    { start: 82.00,  end: 85.20,  text: "The loop never [starts]" },
+    { start: 85.40,  end: 89.20,  text: "[How] to start it?" },
+    { start: 89.40,  end: 91.35,  text: "[Two] ways" },
+    { start: 91.50,  end: 93.60,  text: "Only for the [answer]?" },
+    { start: 93.80,  end: 100.75, text: "Unsolved = [failure]?" },
+    { start: 101.40, end: 106.70, text: "Change your [intention]" },
+    { start: 106.90, end: 110.40, text: "[Not] a failure" },
+    { start: 110.55, end: 112.40, text: "Found something [new]" },
+    { start: 112.60, end: 115.60, text: "Unsolved gives [dopamine]" },
+    { start: 115.80, end: 117.60, text: "That's not [enough]" },
+    { start: 117.80, end: 120.20, text: "[Breaks] your flow daily" },
+    { start: 120.40, end: 122.55, text: "It's [not] your phone" },
+    { start: 122.70, end: 123.85, text: "It's your [break]" },
+    { start: 124.20, end: 129.60, text: "[What] do you do on break?" },
+    { start: 129.80, end: 133.40, text: "Not rest, a [loop]" },
+    { start: 133.60, end: 137.35, text: "5 minutes → [40 minutes]" },
+    { start: 137.50, end: 139.75, text: "Studying feels [boring]" },
+    { start: 140.40, end: 146.70, text: "Break = [peace]" },
+    { start: 146.90, end: 151.40, text: "Good vs [bad] break" },
+    { start: 151.60, end: 153.15, text: "[Drop] the target" },
+    { start: 153.60, end: 158.40, text: "Just [three] things" },
+    { start: 158.60, end: 160.35, text: "One day you'll check the [clock]" },
+    { start: 160.50, end: 163.65, text: "[12 hours] gone by" },
+    { start: 163.80, end: 165.80, text: "[Follow] for more" },
+    { start: 166.55, end: 167.80, text: "My name is [Pratham]" },
+    { start: 167.90, end: 169.75, text: "[1000+] students" },
+    { start: 169.90, end: 171.60, text: "In [IIT] today" },
+    { start: 171.80, end: 185.00, text: "[Join] the community" }
+  ];
+
+  // =========================================================================
+  // 2. ALL 46 PIXEL-CALIBRATED INNER HINGLISH -> ENGLISH PATCHES
+  // =========================================================================
+  const INNER_PATCHES = [
+    // 00:00 - 00:02.75 (16 clock)
+    { start: 0.00, end: 2.75, x: 0.500, y: 0.642, w: 0.155, h: 0.040, text: "HOURS / DAY", size: 0.017, alpha: 0.78 },
+    { start: 0.00, end: 2.75, x: 0.500, y: 0.855, w: 0.220, h: 0.040, text: "24-HOUR DAY", size: 0.017, alpha: 0.68 },
+
+    // 00:04.5 - 00:09.6 (HO GAYE under 16 circle)
+    { start: 4.50, end: 9.60, x: 0.658, y: 0.778, w: 0.145, h: 0.044, text: "HAPPENED", size: 0.017, alpha: 0.78 },
+
+    // 00:10.6 - 00:12.75 (APNE AAP)
+    { start: 10.60, end: 12.75, x: 0.500, y: 0.855, w: 0.160, h: 0.040, text: "AUTOMATICALLY", size: 0.016, alpha: 0.68 },
+
+    // 00:14.6 - 00:17.50 (DISCIPLINE SE)
+    { start: 14.60, end: 17.50, x: 0.658, y: 0.775, w: 0.180, h: 0.044, text: "WITH DISCIPLINE", size: 0.016, alpha: 0.78 },
+
+    // 00:18.2 - 00:23.60 (Force graph: GHANTE / DIN + exact column-aligned DAY 1..7)
+    { start: 18.20, end: 23.60, x: 0.325, y: 0.248, w: 0.150, h: 0.038, text: "HOURS / DAY", size: 0.016, alpha: 0.74 },
+    { start: 18.20, end: 23.60, x: 0.322, y: 0.806, w: 0.056, h: 0.042, text: "DAY 1", size: 0.0155, alpha: 0.74 },
+    { start: 18.20, end: 23.60, x: 0.385, y: 0.806, w: 0.056, h: 0.042, text: "DAY 2", size: 0.0155, alpha: 0.74 },
+    { start: 18.20, end: 23.60, x: 0.448, y: 0.806, w: 0.056, h: 0.042, text: "DAY 3", size: 0.0155, alpha: 0.74 },
+    { start: 18.20, end: 23.60, x: 0.511, y: 0.806, w: 0.056, h: 0.042, text: "DAY 4", size: 0.0155, alpha: 0.74 },
+    { start: 18.20, end: 23.60, x: 0.574, y: 0.806, w: 0.056, h: 0.042, text: "DAY 5", size: 0.0155, alpha: 0.74 },
+    { start: 18.20, end: 23.60, x: 0.637, y: 0.806, w: 0.056, h: 0.042, text: "DAY 6", size: 0.0155, alpha: 0.74 },
+    { start: 18.20, end: 23.60, x: 0.700, y: 0.806, w: 0.056, h: 0.042, text: "DAY 7", size: 0.0155, alpha: 0.74 },
+
+    // 00:25.2 - 00:29.75 (WO / TUM)
+    { start: 25.20, end: 29.75, x: 0.375, y: 0.762, w: 0.090, h: 0.042, text: "THEM", size: 0.019, alpha: 0.90 },
+    { start: 25.20, end: 29.75, x: 0.625, y: 0.762, w: 0.090, h: 0.042, text: "YOU", size: 0.019, alpha: 0.58 },
+
+    // 00:34.0 - 00:39.40 (Effort valley: PADHAI)
+    { start: 34.00, end: 39.40, x: 0.500, y: 0.665, w: 0.110, h: 0.042, text: "STUDY", size: 0.019, alpha: 0.92 },
+
+    // 00:40.8 - 00:44.85 (Normally? left PADHAI fixed to y:0.415 + Flow right PADHAI at y:0.668)
+    { start: 40.80, end: 44.85, x: 0.398, y: 0.415, w: 0.095, h: 0.036, text: "STUDY", size: 0.0155, alpha: 0.58 },
+    { start: 43.50, end: 44.85, x: 0.742, y: 0.668, w: 0.098, h: 0.040, text: "STUDY", size: 0.0165, alpha: 0.92 },
+
+    // 00:45.8 - 00:51.40 (Dopamine: TUM + PADHAI)
+    { start: 45.80, end: 51.40, x: 0.500, y: 0.616, w: 0.088, h: 0.040, text: "YOU", size: 0.018, alpha: 0.90 },
+    { start: 45.80, end: 51.40, x: 0.728, y: 0.552, w: 0.095, h: 0.044, text: "STUDY", size: 0.018, alpha: 0.85 },
+
+    // 00:52.6 - 00:54.80 (Score chart: HAFTE + DIKHA)
+    { start: 52.60, end: 54.80, x: 0.728, y: 0.790, w: 0.088, h: 0.040, text: "WEEKS", size: 0.0155, alpha: 0.68 },
+    { start: 53.50, end: 54.80, x: 0.728, y: 0.470, w: 0.088, h: 0.040, text: "SEEN", size: 0.016, alpha: 0.90 },
+
+    // 00:55.6 - 00:59.65 (3-node loop)
+    { start: 55.60, end: 59.65, x: 0.285, y: 0.635, w: 0.095, h: 0.040, text: "STUDY", size: 0.017, alpha: 0.82 },
+    { start: 55.80, end: 59.65, x: 0.500, y: 0.635, w: 0.095, h: 0.040, text: "SEE IT", size: 0.017, alpha: 0.82 },
+    { start: 56.20, end: 59.65, x: 0.715, y: 0.635, w: 0.145, h: 0.040, text: "FEELS GOOD", size: 0.017, alpha: 0.88 },
+
+    // 01:01.0 - 01:03.65 (Circle loop: PADHO)
+    { start: 61.00, end: 63.65, x: 0.338, y: 0.562, w: 0.088, h: 0.042, text: "STUDY", size: 0.018, alpha: 0.90 },
+
+    // 01:05.5 - 01:07.35 (Grid of broken circles: LOOP TOOTA)
+    { start: 65.50, end: 67.35, x: 0.500, y: 0.838, w: 0.145, h: 0.040, text: "LOOP BROKEN", size: 0.016, alpha: 0.72 },
+
+    // 01:23.0 - 01:25.20 (Broken circle: PADHO + DIKHA NAHI)
+    { start: 83.00, end: 85.20, x: 0.340, y: 0.562, w: 0.088, h: 0.040, text: "STUDY", size: 0.018, alpha: 0.90 },
+    { start: 83.00, end: 85.20, x: 0.500, y: 0.340, w: 0.145, h: 0.040, text: "NOT SEEN", size: 0.016, alpha: 0.78 },
+
+    // 01:29.5 - 01:31.35 (Two ways: ULTA LAGEGA)
+    { start: 89.50, end: 91.35, x: 0.390, y: 0.732, w: 0.165, h: 0.040, text: "FEELS BACKWARDS", size: 0.0155, alpha: 0.78 },
+
+    // 01:39.2 - 01:40.75 (Branch failure: LOOP TOOTA)
+    { start: 99.20, end: 100.75, x: 0.755, y: 0.822, w: 0.135, h: 0.038, text: "LOOP BROKEN", size: 0.015, alpha: 0.75 },
+
+    // 01:41.8 - 01:46.70 (Compass: SAHI / GALAT + KYA NAHI AATA?)
+    { start: 101.80, end: 103.70, x: 0.320, y: 0.610, w: 0.135, h: 0.036, text: "RIGHT / WRONG", size: 0.0145, alpha: 0.65 },
+    { start: 103.60, end: 106.70, x: 0.712, y: 0.576, w: 0.195, h: 0.042, text: "WHAT DON'T I KNOW?", size: 0.0165, alpha: 0.92 },
+
+    // 01:48.8 - 01:52.40 (Constellation center + white flash: SEEKHA)
+    { start: 108.80, end: 112.40, x: 0.500, y: 0.778, w: 0.115, h: 0.042, text: "LEARNED", size: 0.017, alpha: 0.88 },
+
+    // 01:52.8 - 01:55.60 (Constellation left: SEEKHA + right: TUM)
+    { start: 112.80, end: 115.60, x: 0.345, y: 0.778, w: 0.115, h: 0.042, text: "LEARNED", size: 0.017, alpha: 0.85 },
+    { start: 113.60, end: 115.60, x: 0.772, y: 0.456, w: 0.085, h: 0.038, text: "YOU", size: 0.017, alpha: 0.90 },
+
+    // 01:58.6 - 02:00.25 (7 daily circles: progressive DAY 1..7)
+    { start: 118.60, end: 120.25, x: 0.251, y: 0.592, w: 0.062, h: 0.038, text: "DAY 1", size: 0.015, alpha: 0.70 },
+    { start: 118.80, end: 120.25, x: 0.334, y: 0.592, w: 0.062, h: 0.038, text: "DAY 2", size: 0.015, alpha: 0.70 },
+    { start: 119.00, end: 120.25, x: 0.417, y: 0.592, w: 0.062, h: 0.038, text: "DAY 3", size: 0.015, alpha: 0.70 },
+    { start: 119.20, end: 120.25, x: 0.500, y: 0.592, w: 0.062, h: 0.038, text: "DAY 4", size: 0.015, alpha: 0.70 },
+    { start: 119.40, end: 120.25, x: 0.583, y: 0.592, w: 0.062, h: 0.038, text: "DAY 5", size: 0.015, alpha: 0.70 },
+    { start: 119.60, end: 120.25, x: 0.666, y: 0.592, w: 0.062, h: 0.038, text: "DAY 6", size: 0.015, alpha: 0.70 },
+    { start: 119.80, end: 120.25, x: 0.749, y: 0.592, w: 0.062, h: 0.038, text: "DAY 7", size: 0.015, alpha: 0.70 },
+
+    // 02:02.7 - 02:03.75 (Split bar: left & right PADHAI)
+    { start: 122.70, end: 123.75, x: 0.305, y: 0.602, w: 0.095, h: 0.036, text: "STUDY", size: 0.0155, alpha: 0.70 },
+    { start: 122.70, end: 123.75, x: 0.695, y: 0.602, w: 0.095, h: 0.036, text: "STUDY", size: 0.0155, alpha: 0.70 },
+
+    // 02:11.0 - 02:13.40 (Spiral: REST NAHI)
+    { start: 131.00, end: 133.40, x: 0.500, y: 0.842, w: 0.135, h: 0.040, text: "NOT REST", size: 0.016, alpha: 0.75 },
+
+    // 02:15.4 - 02:19.70 (Timer + Desk: SOCHA THA: 5 MIN + PADHAI)
+    { start: 135.40, end: 139.70, x: 0.392, y: 0.292, w: 0.175, h: 0.038, text: "PLANNED: 5 MIN", size: 0.015, alpha: 0.72 },
+    { start: 137.40, end: 139.70, x: 0.700, y: 0.520, w: 0.098, h: 0.038, text: "STUDY", size: 0.016, alpha: 0.78 },
+
+    // 02:20.6 - 02:26.70 (Wave: BECHAINI -> SUKOON -> PAANI -> CHUP BAITHO)
+    { start: 140.60, end: 142.50, x: 0.115, y: 0.558, w: 0.105, h: 0.038, text: "RESTLESS", size: 0.015, alpha: 0.72 },
+    { start: 142.60, end: 146.70, x: 0.865, y: 0.558, w: 0.105, h: 0.038, text: "PEACE", size: 0.016, alpha: 0.86 },
+    { start: 143.60, end: 146.70, x: 0.500, y: 0.742, w: 0.095, h: 0.038, text: "WATER", size: 0.016, alpha: 0.78 },
+    { start: 144.60, end: 146.70, x: 0.685, y: 0.742, w: 0.145, h: 0.038, text: "SIT QUIETLY", size: 0.016, alpha: 0.78 },
+
+    // 02:27.0 - 02:31.50 (Good vs Bad break — exact staggered reveals)
+    { start: 147.00, end: 151.50, x: 0.268, y: 0.395, w: 0.145, h: 0.038, text: "GOOD BREAK", size: 0.017, alpha: 0.88 },
+    { start: 148.60, end: 151.50, x: 0.642, y: 0.505, w: 0.155, h: 0.038, text: "BACK TO STUDY", size: 0.016, alpha: 0.78 },
+    { start: 148.80, end: 151.50, x: 0.264, y: 0.635, w: 0.145, h: 0.038, text: "BAD BREAK", size: 0.017, alpha: 0.88 },
+
+    // 02:33.8 - 02:38.40 (3 Checklist items — exact staggered reveals)
+    { start: 153.80, end: 158.40, x: 0.460, y: 0.435, w: 0.220, h: 0.046, text: "PLAN 8 HOURS", size: 0.019, alpha: 0.90, align: "left", tx: 0.356 },
+    { start: 155.60, end: 158.40, x: 0.505, y: 0.573, w: 0.310, h: 0.046, text: "UNSOLVED = NEW LESSON", size: 0.019, alpha: 0.90, align: "left", tx: 0.356 },
+    { start: 157.60, end: 158.40, x: 0.460, y: 0.710, w: 0.220, h: 0.046, text: "BREAK = PEACE", size: 0.019, alpha: 0.90, align: "left", tx: 0.356 },
+
+    // 02:39.2 - 02:43.65 (Live 0 -> 12 HOURS animated counter covering 0 GHANTE .. 12 GHANTE)
+    { start: 159.20, end: 163.65, x: 0.500, y: 0.858, w: 0.240, h: 0.072, dynamicCounter: { from: 159.20, to: 160.45 }, size: 0.034, alpha: 1.0, bold: true },
+
+    // 02:51.8 - 02:58.00 (Community node: TUM + LINK BIO MEIN)
+    { start: 171.80, end: 185.00, x: 0.500, y: 0.502, w: 0.056, h: 0.036, text: "YOU", size: 0.017, alpha: 0.92 },
+    { start: 175.30, end: 185.00, x: 0.578, y: 0.888, w: 0.145, h: 0.040, text: "LINK IN BIO", size: 0.016, alpha: 0.78 }
+  ];
+
+  // =========================================================================
+  // 3. OPTIONAL BOTTOM ENGLISH SPOKEN SUBTITLES
+  // =========================================================================
+  const BOTTOM_SUBS = [
+    { start: 0.0,   end: 3.1,   text: "Every topper says in interviews that they studied 16 hours a day," },
+    { start: 3.1,   end: 7.5,   text: "but one thing they never tell you is that they never planned those 16 hours." },
+    { start: 7.5,   end: 9.6,   text: "Then how did it happen?" },
+    { start: 9.6,   end: 12.8,  text: "Actually, nobody forces 16 hours — it just happens naturally." },
+    { start: 12.8,  end: 17.5,  text: "You can plan 8 hours: make a timetable, stay disciplined, and you'll do it." },
+    { start: 17.5,  end: 23.6,  text: "Try forcing 16 hours, and you'll last 2–3 days before guilt drops you back to 4." },
+    { start: 23.6,  end: 29.8,  text: "So what do people who reach 16 hours have that you don't?" },
+    { start: 29.8,  end: 33.4,  text: "They have a mental state called Flow." },
+    { start: 33.4,  end: 39.4,  text: "In flow, everything besides studying feels like effort — even picking up your phone." },
+    { start: 39.4,  end: 45.0,  text: "Normally reels feel easy and studying feels hard. In flow, it completely flips." },
+    { start: 45.0,  end: 51.4,  text: "Because the dopamine you get from reels starts coming from studying instead." },
+    { start: 51.4,  end: 54.8,  text: "And it has just one source: seeing your own improvement." },
+    { start: 54.8,  end: 59.8,  text: "You study, you see yourself getting better, it feels good, so you study more." },
+    { start: 59.8,  end: 63.8,  text: "Study, improve, study again — that loop is flow." },
+    { start: 63.8,  end: 67.4,  text: "If it's that simple, why isn't everyone in flow?" },
+    { start: 67.4,  end: 73.2,  text: "Because study improvement happens quietly — small and slow." },
+    { start: 73.2,  end: 79.2,  text: "And the noise around you is too loud. Every notification and reel drowns it out." },
+    { start: 79.2,  end: 85.2,  text: "You are improving, you just can't see it — so the loop never starts." },
+    { start: 85.2,  end: 91.4,  text: "So how do you start it? There are two ways, and the first feels backwards." },
+    { start: 91.4,  end: 93.6,  text: "Don't solve questions just to get the answer." },
+    { start: 93.6,  end: 100.8, text: "When you only chase answers, every unsolved question feels like failure — breaking the loop." },
+    { start: 100.8, end: 106.7, text: "Change your intention: solve questions to discover what you don't know." },
+    { start: 106.7, end: 112.4, text: "Now an unsolved question isn't failure — it's something new to learn." },
+    { start: 112.4, end: 115.6, text: "With this perspective, even an unsolved question gives you dopamine." },
+    { start: 115.6, end: 120.2, text: "But that's not enough. One more thing breaks your flow every single day." },
+    { start: 120.2, end: 123.9, text: "It's not your phone — it's your break." },
+    { start: 123.9, end: 129.6, text: "Be honest: what do you do on break? Anime, Instagram, or scrolling Shorts?" },
+    { start: 129.6, end: 137.4, text: "That doesn't rest you — it traps you in a loop. 5 minutes turns into 40." },
+    { start: 137.4, end: 139.8, text: "And when you return to your desk, studying feels even more boring." },
+    { start: 139.8, end: 146.7, text: "So do what truly brings peace on break: walk, drink water, or sit quietly." },
+    { start: 146.7, end: 151.4, text: "A good break sends you back to your desk; a bad break asks for more break." },
+    { start: 151.4, end: 158.4, text: "Drop the 16-hour target. Plan 8 hours, treat unsolved questions as lessons, and rest peacefully." },
+    { start: 158.4, end: 163.7, text: "One day you'll check the clock and 12 hours will have passed without you noticing." },
+    { start: 163.7, end: 166.0, text: "If you liked this video, make sure to follow." },
+    { start: 166.0, end: 171.6, text: "I'm Pratham, and I've taught Math to over 1,000 students who are in IIT today." },
+    { start: 171.6, end: 185.0, text: "Want to join our community? Check the Telegram channel link in the bio." }
+  ];
+
+  // =========================================================================
+  // DOM & STATE
+  // =========================================================================
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const video = document.getElementById('srcVideo');
+  const audio = document.getElementById('srcAudio');
+
+  const videoInput = document.getElementById('videoInput');
+  const audioInput = document.getElementById('audioInput');
+  const videoLabel = document.getElementById('videoLabel');
+  const audioLabel = document.getElementById('audioLabel');
+  const playBtn = document.getElementById('playBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const exportBtn = document.getElementById('exportBtn');
+  const seekBar = document.getElementById('seekBar');
+  const timeReadout = document.getElementById('timeReadout');
+  const placeholder = document.getElementById('placeholder');
+  const recBadge = document.getElementById('recBadge');
+  const statusText = document.getElementById('statusText');
+  const syncInfo = document.getElementById('syncInfo');
+
+  const syncModeSel = document.getElementById('syncMode');
+  const showTopOverlay = document.getElementById('showTopOverlay');
+  const showInnerPatches = document.getElementById('showInnerPatches');
+  const showBottomSubs = document.getElementById('showBottomSubs');
+  const showDebugBoxes = document.getElementById('showDebugBoxes');
+  const maskYSlider = document.getElementById('maskYSlider');
+  const fontSlider = document.getElementById('fontSlider');
+  const offsetInput = document.getElementById('offsetInput');
+  const cueListEl = document.getElementById('cueList');
+
+  let videoLoaded = false;
+  let audioLoaded = false;
+  let isPlaying = false;
+  let isExporting = false;
+  let activeCueIdx = -1;
+  let lastDriftCheck = 0;
+
+  let audioCtx = null;
+  let audioSource = null;
+  let audioDest = null;
+  let mediaRecorder = null;
+  let recordedChunks = [];
+  let wakeLock = null;
+
+  // Background-resilient 30fps Web Worker heartbeat (prevents rAF stalls during export)
+  const workerBlob = new Blob([`
+    let id = null;
+    self.onmessage = (e) => {
+      if (e.data === 'start') {
+        clearInterval(id);
+        id = setInterval(() => self.postMessage('tick'), 33);
+      } else if (e.data === 'stop') {
+        clearInterval(id);
+        id = null;
+      }
+    };
+  `], { type: 'application/javascript' });
+  const tickWorker = new Worker(URL.createObjectURL(workerBlob));
+  tickWorker.onmessage = () => {
+    if (isPlaying || isExporting) {
+      maintainSync();
+      renderFrame();
+    }
+  };
+
+  // =========================================================================
+  // HELPERS
+  // =========================================================================
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function drawRoundedRect(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function parsePillTokens(str) {
+    const tokens = [];
+    const regex = /\[([^\]]+)\]/g;
+    let last = 0, m;
+    while ((m = regex.exec(str)) !== null) {
+      if (m.index > last) tokens.push({ text: str.slice(last, m.index), pill: false });
+      tokens.push({ text: m[1], pill: true });
+      last = regex.lastIndex;
+    }
+    if (last < str.length) tokens.push({ text: str.slice(last), pill: false });
+    return tokens;
+  }
+
+  function sampleFrameBackground(W, H) {
+    const pts = [
+      [Math.round(W * 0.03), Math.round(H * 0.04)],
+      [Math.round(W * 0.97), Math.round(H * 0.04)],
+      [Math.round(W * 0.03), Math.round(H * 0.16)],
+      [Math.round(W * 0.97), Math.round(H * 0.16)]
+    ];
+    const samples = pts.map(([px, py]) => {
+      const d = ctx.getImageData(px, py, 1, 1).data;
+      const luma = 0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2];
+      return { r: d[0], g: d[1], b: d[2], luma };
+    });
+    samples.sort((a, b) => a.luma - b.luma);
+    return samples[1];
+  }
+
+  function ensureAudioGraph() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      audioSource = audioCtx.createMediaElementSource(audio);
+      audioDest = audioCtx.createMediaStreamDestination();
+      audioSource.connect(audioCtx.destination);
+      audioSource.connect(audioDest);
+    }
+    return audioCtx.state === 'suspended' ? audioCtx.resume() : Promise.resolve();
+  }
+
+  function getBaseRates() {
+    if (!videoLoaded || !audioLoaded) return { vr: 1, ar: 1 };
+    const vd = video.duration;
+    const ad = audio.duration;
+    const mode = syncModeSel.value;
+    if (mode === 'fitVideoToAudio' && ad > 0 && vd > 0) return { vr: vd / ad, ar: 1.0 };
+    if (mode === 'fitAudioToVideo' && ad > 0 && vd > 0) return { vr: 1.0, ar: ad / vd };
+    return { vr: 1.0, ar: 1.0 };
+  }
+
+  function applySyncRates() {
+    if (!videoLoaded || !audioLoaded) return;
+    const { vr, ar } = getBaseRates();
+    video.playbackRate = vr;
+    audio.playbackRate = ar;
+    syncInfo.textContent = `Vid ${vr.toFixed(3)}x (${fmtTime(video.duration)}) | Aud ${ar.toFixed(3)}x (${fmtTime(audio.duration)})`;
+  }
+
+  function syncAudioToVideoTime() {
+    if (!videoLoaded || !audioLoaded) return;
+    const mode = syncModeSel.value;
+    const ratio = (mode === 'none' || !video.duration) ? 1 : audio.duration / video.duration;
+    const targetAudio = Math.min(Math.max(0, video.currentTime * ratio), Math.max(0, audio.duration - 0.05));
+    if (Math.abs(audio.currentTime - targetAudio) > 0.1) {
+      audio.currentTime = targetAudio;
+    }
+  }
+
+  // Smooth drift correction: locks video to audio clock without stuttering H.264 decoder
+  function maintainSync() {
+    if (!videoLoaded || !audioLoaded || syncModeSel.value === 'none') return;
+    const now = performance.now();
+    if (now - lastDriftCheck < 300) return;
+    lastDriftCheck = now;
+
+    const { vr } = getBaseRates();
+    if (syncModeSel.value === 'fitVideoToAudio' && audio.duration > 0) {
+      const expectedVideoT = (audio.currentTime / audio.duration) * video.duration;
+      const drift = expectedVideoT - video.currentTime; // >0 means video is lagging behind audio
+      if (Math.abs(drift) > 0.75) {
+        video.currentTime = Math.min(Math.max(0, expectedVideoT), video.duration - 0.05);
+        video.playbackRate = vr;
+      } else if (Math.abs(drift) > 0.06) {
+        // Gentle ±6% speed nudge keeps video frame-locked with zero decode stall
+        const nudge = Math.max(-0.06, Math.min(0.06, drift * 0.25));
+        video.playbackRate = Math.max(0.4, vr + nudge);
+      } else {
+        video.playbackRate = vr;
+      }
+    }
+  }
+
+  // =========================================================================
+  // CORE CANVAS RENDERER
+  // =========================================================================
+  function renderFrame() {
+    if (!videoLoaded) return;
+    const W = canvas.width;
+    const H = canvas.height;
+    const t = video.currentTime + (parseFloat(offsetInput.value) || 0);
+
+    // 1. Draw decoded video frame
+    ctx.drawImage(video, 0, 0, W, H);
+
+    // 2. Live background color detection (matches black, grey fade, and white flashes seamlessly)
+    const bg = sampleFrameBackground(W, H);
+    const isLight = bg.luma > 125;
+    const bgCSS = `rgb(${bg.r}, ${bg.g}, ${bg.b})`;
+    const fgCSS = isLight ? '#0a0a0a' : '#ffffff';
+    const invTextCSS = isLight ? '#ffffff' : bgCSS;
+
+    // 3. Pixel-Calibrated Inner Graphic Patches
+    if (showInnerPatches.checked) {
+      for (const p of INNER_PATCHES) {
+        if (t >= p.start && t <= p.end) {
+          const rw = p.w * W;
+          const rh = p.h * H;
+          const rx = p.x * W - rw / 2;
+          const ry = p.y * H - rh / 2;
+
+          ctx.save();
+          ctx.fillStyle = bgCSS;
+          ctx.fillRect(rx, ry, rw, rh);
+
+          if (showDebugBoxes.checked) {
+            ctx.strokeStyle = '#22c55e';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(rx, ry, rw, rh);
+          }
+
+          let labelText = p.text;
+          if (p.dynamicCounter) {
+            const prog = (t - p.dynamicCounter.from) / (p.dynamicCounter.to - p.dynamicCounter.from);
+            const hrs = Math.min(12, Math.max(0, Math.round(prog * 12)));
+            labelText = `${hrs} HOURS`;
+          }
+
+          const fSize = Math.round(H * (p.size || 0.017));
+          ctx.font = `${p.bold ? 800 : 600} ${fSize}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+          ctx.fillStyle = fgCSS;
+          ctx.globalAlpha = p.alpha ?? 0.85;
+          ctx.textBaseline = 'middle';
+          if (p.align === 'left') {
+            ctx.textAlign = 'left';
+            ctx.fillText(labelText, p.tx * W, p.y * H);
+          } else {
+            ctx.textAlign = 'center';
+            ctx.fillText(labelText, p.x * W, p.y * H);
+          }
+          ctx.restore();
+        }
+      }
+    }
+
+    // 4. Top Header Cover Mask + English Pill Overlay
+    if (showTopOverlay.checked) {
+      const maskY = (parseFloat(maskYSlider.value) / 100) * H;
+      const maskH = 0.145 * H;
+      const maskX = 0.05 * W;
+      const maskW = 0.90 * W;
+
+      ctx.fillStyle = bgCSS;
+      ctx.fillRect(maskX, maskY, maskW, maskH);
+
+      if (showDebugBoxes.checked) {
+        ctx.save();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(maskX, maskY, maskW, maskH);
+        ctx.restore();
+      }
+
+      let idx = -1;
+      for (let i = 0; i < TOP_CUES.length; i++) {
+        if (t >= TOP_CUES[i].start && t < TOP_CUES[i].end) {
+          idx = i;
+          break;
+        }
+      }
+      if (idx !== activeCueIdx) {
+        highlightCueRow(idx);
+        activeCueIdx = idx;
+      }
+
+      if (idx !== -1) {
+        const cue = TOP_CUES[idx];
+        const fadeDur = 0.10;
+        let alpha = 1;
+        if (t - cue.start < fadeDur) alpha = Math.max(0, (t - cue.start) / fadeDur);
+        else if (cue.end - t < fadeDur) alpha = Math.max(0, (cue.end - t) / fadeDur);
+
+        const fontSize = Math.round((parseFloat(fontSlider.value) / 100) * H);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = `800 ${fontSize}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+
+        const tokens = parsePillTokens(cue.text);
+        const padX = fontSize * 0.28;
+        const padY = fontSize * 0.17;
+        const pillRadius = fontSize * 0.16;
+        const pillGap = fontSize * 0.08;
+
+        let totalW = 0;
+        const measured = tokens.map((tk, i) => {
+          const w = ctx.measureText(tk.text).width;
+          const extraRight = (tk.pill && i < tokens.length - 1 && !tokens[i + 1].text.startsWith(' ')) ? pillGap : 0;
+          const boxW = (tk.pill ? w + padX * 2 : w) + extraRight;
+          totalW += boxW;
+          return { ...tk, textW: w, boxW, pillW: w + padX * 2 };
+        });
+
+        const maxAllowedW = W * 0.86;
+        const scale = totalW > maxAllowedW ? maxAllowedW / totalW : 1;
+        const centerY = maskY + maskH * 0.48;
+        if (scale < 1) {
+          ctx.translate(W / 2, centerY);
+          ctx.scale(scale, scale);
+          ctx.translate(-W / 2, -centerY);
+        }
+
+        let curX = (W - totalW) / 2;
+        for (const tk of measured) {
+          if (tk.pill) {
+            const pillH = fontSize + padY * 2;
+            ctx.fillStyle = fgCSS;
+            drawRoundedRect(ctx, curX, centerY - pillH / 2, tk.pillW, pillH, pillRadius);
+            ctx.fill();
+            ctx.fillStyle = invTextCSS;
+            ctx.fillText(tk.text, curX + padX, centerY + fontSize * 0.03);
+          } else {
+            ctx.fillStyle = fgCSS;
+            ctx.fillText(tk.text, curX, centerY + fontSize * 0.03);
+          }
+          curX += tk.boxW;
+        }
+        ctx.restore();
+      }
+    }
+
+    // 5. Optional Bottom Spoken English Subtitles (positioned at y:0.945 to avoid colliding with 12 HOURS)
+    if (showBottomSubs.checked) {
+      const sub = BOTTOM_SUBS.find(s => t >= s.start && t < s.end);
+      if (sub) {
+        const sFont = Math.round(H * 0.026);
+        ctx.save();
+        ctx.font = `600 ${sFont}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const padX = sFont * 0.65;
+        const padY = sFont * 0.34;
+        const tw = ctx.measureText(sub.text).width;
+        const bw = Math.min(tw + padX * 2, W * 0.92);
+        const bh = sFont + padY * 2;
+        const by = H * 0.945;
+
+        ctx.fillStyle = isLight ? 'rgba(0,0,0,0.85)' : 'rgba(15,15,18,0.85)';
+        drawRoundedRect(ctx, (W - bw) / 2, by - bh / 2, bw, bh, 7);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(sub.text, W / 2, by + 1, W * 0.88);
+        ctx.restore();
+      }
+    }
+
+    // UI timeline readout
+    if (!seekBar.matches(':active')) {
+      seekBar.value = video.currentTime;
+    }
+    const audStr = audioLoaded ? fmtTime(audio.currentTime) : '--:--';
+    timeReadout.textContent = `Vid ${fmtTime(video.currentTime)} / Aud ${audStr}`;
+
+    if (isExporting && audioLoaded && audio.duration > 0) {
+      const pct = Math.min(100, Math.round((audio.currentTime / audio.duration) * 100));
+      recBadge.textContent = `● EXPORTING ${pct}% — Keep tab visible`;
+    }
+  }
+
+  // Warn immediately if user switches tabs while exporting
+  document.addEventListener('visibilitychange', () => {
+    if (isExporting && document.hidden) {
+      statusText.innerHTML = '<span class="status-warn">⚠ Tab went inactive! Return to this tab immediately so Chrome does not pause video frames.</span>';
+    }
+  });
+
+  // =========================================================================
+  // PLAYBACK CONTROLS
+  // =========================================================================
+  async function startPlay() {
+    if (!videoLoaded) return;
+    if (audioLoaded) {
+      await ensureAudioGraph();
+      applySyncRates();
+      syncAudioToVideoTime();
+    }
+    isPlaying = true;
+    playBtn.textContent = 'Pause';
+    await video.play();
+    if (audioLoaded) await audio.play();
+    tickWorker.postMessage('start');
+  }
+
+  function pausePlay() {
+    isPlaying = false;
+    playBtn.textContent = 'Play';
+    video.pause();
+    audio.pause();
+    tickWorker.postMessage('stop');
+    renderFrame();
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (isExporting) return;
+    isPlaying ? pausePlay() : startPlay();
+  });
+
+  restartBtn.addEventListener('click', () => {
+    if (isExporting) return;
+    video.currentTime = 0;
+    audio.currentTime = 0;
+    renderFrame();
+  });
+
+  seekBar.addEventListener('input', () => {
+    if (!videoLoaded || isExporting) return;
+    video.currentTime = parseFloat(seekBar.value);
+    syncAudioToVideoTime();
+    renderFrame();
+  });
+
+  video.addEventListener('seeked', renderFrame);
+
+  function handleMediaEnd() {
+    if (!isExporting) {
+      if (video.ended || (audioLoaded && audio.ended)) pausePlay();
+      return;
+    }
+    // In fitVideoToAudio mode, finish cleanly when Tamil audio completes
+    if (syncModeSel.value === 'fitVideoToAudio') {
+      if (audio.ended || (video.ended && audio.currentTime >= audio.duration - 0.35)) {
+        finishExport();
+      }
+    } else if (video.ended) {
+      finishExport();
+    }
+  }
+
+  video.addEventListener('ended', handleMediaEnd);
+  audio.addEventListener('ended', handleMediaEnd);
+
+  [showTopOverlay, showInnerPatches, showBottomSubs, showDebugBoxes, maskYSlider, fontSlider, offsetInput].forEach(el => {
+    el.addEventListener('input', renderFrame);
+  });
+  syncModeSel.addEventListener('change', () => {
+    applySyncRates();
+    syncAudioToVideoTime();
+  });
+
+  // =========================================================================
+  // FILE UPLOADS
+  // =========================================================================
+  function updateReadyState() {
+    playBtn.disabled = !videoLoaded;
+    restartBtn.disabled = !videoLoaded;
+    seekBar.disabled = !videoLoaded;
+    exportBtn.disabled = !(videoLoaded && audioLoaded);
+
+    if (videoLoaded && audioLoaded) {
+      applySyncRates();
+      statusText.textContent = 'Ready! Preview or click "Export Video" (keep tab visible during export).';
+    } else if (videoLoaded) {
+      statusText.textContent = 'Original video loaded. Now upload your Tamil audio (.mp3/.wav).';
+    } else if (audioLoaded) {
+      statusText.textContent = 'Tamil audio loaded. Now upload the original 2:57 video (.mp4).';
+    }
+  }
+
+  videoInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    video.src = URL.createObjectURL(file);
+    video.muted = true;
+    video.load();
+    video.onloadedmetadata = () => {
+      videoLoaded = true;
+      canvas.width = video.videoWidth || 1280;
+      canvas.height = video.videoHeight || 720;
+      seekBar.max = video.duration;
+      placeholder.style.display = 'none';
+      videoLabel.classList.add('loaded');
+      videoLabel.querySelector('span').textContent = `✓ Video: ${file.name.slice(0, 22)}`;
+      video.currentTime = 0.05;
+      updateReadyState();
+    };
+  });
+
+  audioInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    audio.src = URL.createObjectURL(file);
+    audio.load();
+    audio.onloadedmetadata = () => {
+      audioLoaded = true;
+      audioLabel.classList.add('loaded');
+      audioLabel.querySelector('span').textContent = `✓ Audio: ${file.name.slice(0, 22)}`;
+      updateReadyState();
+    };
+  });
+
+  // =========================================================================
+  // REAL-TIME EXPORT (Canvas 30fps + Tamil Audio + Drift Lock + Wake Lock)
+  // =========================================================================
+  function pickMimeType() {
+    const candidates = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    for (const m of candidates) {
+      if (MediaRecorder.isTypeSupported(m)) return m;
+    }
+    return '';
+  }
+
+  async function startExport() {
+    if (!videoLoaded || !audioLoaded) return;
+    pausePlay();
+    await ensureAudioGraph();
+    applySyncRates();
+
+    try {
+      if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+    } catch (_) {}
+
+    isExporting = true;
+    recordedChunks = [];
+    exportBtn.textContent = 'Stop & Save';
+    exportBtn.classList.remove('primary');
+    exportBtn.classList.add('recording');
+    playBtn.disabled = true;
+    restartBtn.disabled = true;
+    seekBar.disabled = true;
+    recBadge.classList.add('show');
+    statusText.textContent = 'Exporting with drift-locked sync... Keep this window visible on screen until 100%.';
+
+    video.currentTime = 0;
+    audio.currentTime = 0;
+    await new Promise(res => setTimeout(res, 200));
+    renderFrame();
+
+    const canvasStream = canvas.captureStream(30);
+    const combinedStream = new MediaStream([
+      ...canvasStream.getVideoTracks(),
+      ...audioDest.stream.getAudioTracks()
+    ]);
+
+    const mimeType = pickMimeType();
+    const options = { videoBitsPerSecond: 8_000_000, audioBitsPerSecond: 192_000 };
+    if (mimeType) options.mimeType = mimeType;
+
+    mediaRecorder = new MediaRecorder(combinedStream, options);
+    mediaRecorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+    };
+    mediaRecorder.onstop = () => {
+      const ext = (mimeType && mimeType.includes('mp4')) ? 'mp4' : 'webm';
+      const blob = new Blob(recordedChunks, { type: mimeType || 'video/webm' });
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `tamil_english_fixed.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 10000);
+      statusText.textContent = `Export complete! Downloaded tamil_english_fixed.${ext}`;
+    };
+
+    mediaRecorder.start(250);
+    await video.play();
+    await audio.play();
+    tickWorker.postMessage('start');
+  }
+
+  function finishExport() {
+    if (!isExporting) return;
+    isExporting = false;
+    video.pause();
+    audio.pause();
+    tickWorker.postMessage('stop');
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+    }
+    exportBtn.textContent = 'Export Video';
+    exportBtn.classList.remove('recording');
+    exportBtn.classList.add('primary');
+    playBtn.disabled = false;
+    restartBtn.disabled = false;
+    seekBar.disabled = false;
+    recBadge.classList.remove('show');
+    renderFrame();
+  }
+
+  exportBtn.addEventListener('click', () => {
+    isExporting ? finishExport() : startExport();
+  });
+
+  // =========================================================================
+  // SIDEBAR CUE EDITOR
+  // =========================================================================
+  function buildCueSidebar() {
+    cueListEl.innerHTML = '';
+    TOP_CUES.forEach((cue, i) => {
+      const row = document.createElement('div');
+      row.className = 'cue-item';
+      row.dataset.index = i;
+      row.innerHTML = `
+        <div class="cue-top">
+          <span>#${i + 1}</span>
+          <input type="number" step="0.1" value="${cue.start}" class="cue-start" />
+          <span>→</span>
+          <input type="number" step="0.1" value="${cue.end}" class="cue-end" />
+          <button class="cue-jump" type="button">Go</button>
+        </div>
+        <input type="text" class="cue-text-input" value="${cue.text.replace(/"/g, '&quot;')}" />
+      `;
+      row.querySelector('.cue-start').addEventListener('input', (e) => {
+        TOP_CUES[i].start = parseFloat(e.target.value) || 0;
+        renderFrame();
+      });
+      row.querySelector('.cue-end').addEventListener('input', (e) => {
+        TOP_CUES[i].end = parseFloat(e.target.value) || 0;
+        renderFrame();
+      });
+      row.querySelector('.cue-text-input').addEventListener('input', (e) => {
+        TOP_CUES[i].text = e.target.value;
+        renderFrame();
+      });
+      row.querySelector('.cue-jump').addEventListener('click', () => {
+        if (!videoLoaded || isExporting) return;
+        video.currentTime = Math.max(0, TOP_CUES[i].start + 0.3);
+        syncAudioToVideoTime();
+        renderFrame();
+      });
+      cueListEl.appendChild(row);
+    });
+  }
+
+  function highlightCueRow(idx) {
+    const prev = cueListEl.querySelector('.cue-item.active');
+    if (prev) prev.classList.remove('active');
+    if (idx >= 0) {
+      const cur = cueListEl.querySelector(`.cue-item[data-index="${idx}"]`);
+      if (cur) {
+        cur.classList.add('active');
+        cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+  }
+
+  buildCueSidebar();
+})();
+</script>
+</body>
+</html>

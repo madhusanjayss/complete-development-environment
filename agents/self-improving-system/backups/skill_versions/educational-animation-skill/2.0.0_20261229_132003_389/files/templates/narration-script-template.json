@@ -1,0 +1,18 @@
+{
+  "project": "virtual-memory-paging",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "postHoldMs": 1800,
+      "text": "Every running program thinks it owns one clean, private, contiguous block of RAM. Even when P2 launches beside it, P2 sees the exact same address range starting at zero. Yet both live inside the same finite physical RAM chip. How does the operating system pull off this illusion?"
+    },
+    {
+      "id": "s02-fragmentation",
+      "postHoldMs": 2000,
+      "text": "If the OS places every process in one unbroken chunk of physical RAM, holes form over time. Two separate two-megabyte holes exist, four megabytes of free RAM in total. Now P3 arrives asking for four megabytes of contiguous memory. Even though four megabytes is free, neither hole fits P3. External fragmentation blocks the load."
+    }
+  ]
+}

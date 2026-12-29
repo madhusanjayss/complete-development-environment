@@ -1,0 +1,27 @@
+﻿{
+    "deliveries":  [
+                       {
+                           "ok":  true,
+                           "message_id":  26,
+                           "item":  "v2_summary"
+                       },
+                       {
+                           "ok":  true,
+                           "message_id":  27,
+                           "item":  "ep01_thumbnail_v2_flow_1280x720.png"
+                       },
+                       {
+                           "ok":  true,
+                           "message_id":  28,
+                           "item":  "Ep01_v2_Flow_Ch01_Preview_720p.mp4"
+                       },
+                       {
+                           "ok":  true,
+                           "message_id":  29,
+                           "item":  "qa_report_v2_flow.json"
+                       }
+                   ],
+    "bot":  "@YTAIAnalyzerbot",
+    "items":  4,
+    "delivered_at":  "2026-12-29T15:40:47.0054194+05:30"
+}

@@ -1,0 +1,30 @@
+{
+    "skillName":  "gemini-video-analysis",
+    "version":  "0.0.0-unversioned",
+    "snapshotName":  "0.0.0-unversioned_20261229_131839_375",
+    "createdAt":  "2026-12-29T13:18:39.4356526+05:30",
+    "sourcePath":  "C:\\Users\\Madhu Sanjay\\.gemini\\config\\skills\\gemini-video-analysis",
+    "fileCount":  4,
+    "files":  [
+                  {
+                      "relativePath":  "references\\api-integration.md",
+                      "bytes":  3128,
+                      "sha256":  "C12731BECE9DE72428E17A385A234814F31769942CE5D742F7CFCA50FF0BA5F0"
+                  },
+                  {
+                      "relativePath":  "references\\prompt-templates.md",
+                      "bytes":  1467,
+                      "sha256":  "28BAD1CF4D0B214D5A29C7C5382349EB69E37BE712C80DDC5B30F634E1002F3E"
+                  },
+                  {
+                      "relativePath":  "references\\video-analysis-workflows.md",
+                      "bytes":  2285,
+                      "sha256":  "AD993C6092AB786C1225A7643B1B1E72BF90C160054DB7F7BE7DA8451A65D02A"
+                  },
+                  {
+                      "relativePath":  "SKILL.md",
+                      "bytes":  4319,
+                      "sha256":  "74363E87A9D2FBD595F9DD226D2A007B58239558C0A5C8CCB4095FC587FAF11D"
+                  }
+              ]
+}

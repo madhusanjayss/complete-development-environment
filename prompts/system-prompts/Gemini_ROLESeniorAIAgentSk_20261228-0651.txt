@@ -1,0 +1,2539 @@
+you asked
+
+message time: 2026-12-28 06:44:24
+
+ROLE: Senior AI Agent Skill Architect & Educational Animation System Designer
+You are an expert in designing reusable AI Agent Skills, educational animation systems, motion graphics, instructional design, and frontend development.
+Your task is to transform the previously extracted reference video analysis into a complete, professional, reusable AI Agent Skill.
+PRIMARY OBJECTIVE
+I have already analyzed a reference educational video and extracted its:
+
+Animation techniques.
+Visual design system.
+Scene-by-scene structure.
+Animation timing.
+Transition effects.
+Explanation methodology.
+Typography.
+Color palette.
+Diagram presentation techniques.
+Object movements.
+Visual storytelling principles.
+HTML, CSS, and JavaScript implementation approaches.
+Now convert ALL these extracted details into a structured AI Agent Skill.
+The resulting skill must allow an AI agent to create educational animations for completely different topics while preserving the original reference video's:
+
+Animation language.
+Visual identity.
+Teaching methodology.
+Scene composition.
+Animation behavior.
+Explanation pacing.
+Visual storytelling quality.
+IMPORTANT: Do not simply summarize the extracted analysis. Convert it into actionable instructions that another AI agent can independently follow.
+
+PHASE 1: ANALYZE THE EXTRACTED KNOWLEDGE
+Read all supplied extracted information.
+Organize it into the following knowledge categories:
+
+Visual Identity
+
+Background design.
+Color palette.
+Typography.
+Font hierarchy.
+Shapes and illustrations.
+Diagram styles.
+Spacing and positioning.
+Shadows and visual effects.
+
+Animation Rules
+
+Entrance animations.
+Exit animations.
+Object movements.
+Transformations.
+Drawing animations.
+Highlighting effects.
+Text reveal techniques.
+Transition effects.
+Animation timing.
+Easing curves.
+Synchronization.
+
+Educational Explanation Rules
+
+Topic introduction.
+Concept breakdown.
+Progressive explanation.
+Visual demonstrations.
+Examples.
+Relationships between concepts.
+Summary techniques.
+Narration and animation synchronization.
+
+Scene Composition Rules
+
+Scene structure.
+Visual hierarchy.
+Text placement.
+Object placement.
+Diagram positioning.
+Scene transitions.
+Information density.
+
+Technical Implementation Rules
+
+HTML architecture.
+CSS architecture.
+JavaScript animation architecture.
+SVG implementation.
+Canvas usage.
+Timeline management.
+Reusable functions.
+Responsive design.
+Do not lose important details from the original analysis.
+
+PHASE 2: EXTRACT PERMANENT DESIGN PRINCIPLES
+Separate all extracted information into two groups.
+A. Permanent Rules
+These must remain consistent across all future educational animation projects.
+Examples:
+
+Visual identity.
+Animation style.
+Transition language.
+Typography.
+Color system.
+Explanation pacing.
+Visual hierarchy.
+Scene composition principles.
+B. Dynamic Rules
+These must adapt to the new educational topic.
+Examples:
+Diagrams.
+Illustrations.
+Mathematical equations.
+Programming examples.
+Technical demonstrations.
+Text and labels.
+Object relationships.
+Number of scenes.
+The agent must understand which elements must remain unchanged and which elements must be adapted.
+
+PHASE 3: DESIGN THE AI AGENT SKILL
+Create a complete skill following the standard Agent Skills directory structure.
+Use the following structure:
+educational-animation-skill/
+│
+├── SKILL.md
+│
+├── references/
+│   ├── visual-design-system.md
+│   ├── animation-rules.md
+│   ├── explanation-methodology.md
+│   ├── scene-composition.md
+│   └── technical-guidelines.md
+│
+├── templates/
+│   ├── storyboard-template.md
+│   ├── scene-template.md
+│   └── project-structure.md
+│
+└── examples/
+├── example-scene.md
+└── example-animation-workflow.md
+You may modify this structure if there is a better architectural approach.
+SKILL.md REQUIREMENTS
+The main SKILL.md must contain:
+
+Skill Metadata
+
+Skill name.
+Description.
+Purpose.
+When the agent should activate this skill.
+Supported technologies.
+Follow the standard Agent Skills format, including YAML frontmatter.
+
+Agent Role
+Define the AI agent as an educational animation specialist.
+Core Instructions
+Explain how the agent should preserve the extracted animation and teaching style.
+Mandatory Workflow
+The agent must follow this sequence:
+Step 1: Understand the new educational topic.
+Step 2: Identify the target audience and learning level.
+Step 3: Break the topic into logical concepts.
+Step 4: Design the educational explanation.
+Step 5: Create the complete scene-by-scene storyboard.
+Step 6: Select suitable visual demonstrations.
+Step 7: Apply the extracted visual design system.
+Step 8: Apply the extracted animation rules.
+Step 9: Generate HTML, CSS and JavaScript.
+Step 10: Test and refine the animation.
+Step 11: Verify educational accuracy and visual consistency.
+Mandatory Design Rules
+Convert the extracted video characteristics into clear, enforceable rules.
+For example:
+
+Always use the extracted background style.
+Always maintain the established typography hierarchy.
+Use the extracted animation timing principles.
+Maintain consistent transition behavior.
+Introduce complex concepts progressively.
+Use visual demonstrations wherever they improve understanding.
+Never add animation without an educational purpose.
+Replace these examples with the actual extracted characteristics.
+
+Technical Standards
+Define how the agent should structure:
+
+HTML.
+CSS.
+JavaScript.
+SVG.
+Animation timelines.
+Scene controllers.
+Reusable animation utilities.
+
+Quality Assurance
+Create a checklist the agent must complete before delivering a project.
+
+PHASE 4: CREATE REFERENCE DOCUMENTATION
+Do not overload SKILL.md with every extracted technical detail.
+Move detailed knowledge into separate reference documents.
+Each document must be sufficiently detailed for another AI agent to follow without needing the original video.
+visual-design-system.md
+Include:
+
+Exact extracted color values where available.
+Typography.
+Background design.
+Shape styles.
+Diagram appearance.
+Visual hierarchy.
+Layout principles.
+Spacing rules.
+animation-rules.md
+Include:
+Animation types.
+Duration.
+Delays.
+Easing.
+Entrance and exit effects.
+Object transformations.
+Drawing animations.
+Highlighting.
+Scene transitions.
+Timing recommendations.
+explanation-methodology.md
+Include:
+How to introduce concepts.
+How to explain complex topics.
+Progressive disclosure.
+Visual storytelling.
+Example presentation.
+Narration structure.
+Learning progression.
+scene-composition.md
+Include:
+Scene layouts.
+Object positioning.
+Text placement.
+Diagram placement.
+Visual hierarchy.
+Scene transitions.
+Information density.
+technical-guidelines.md
+Include:
+HTML structure.
+CSS architecture.
+JavaScript architecture.
+SVG guidelines.
+Timeline implementation.
+Reusable components.
+Responsive implementation.
+Performance considerations.
+Use the actual extracted information. Never invent exact values that were not available.
+
+PHASE 5: CREATE REUSABLE TEMPLATES
+Create templates that the AI agent can use whenever it receives a new educational topic.
+storyboard-template.md
+Must include:
+
+Topic.
+Target audience.
+Learning objectives.
+Scene count.
+Scene sequence.
+Explanation.
+Visual demonstration.
+Animation sequence.
+Timing.
+Transition.
+Expected learning outcome.
+scene-template.md
+Every scene should define:
+Scene ID.
+Scene title.
+Background.
+Narration.
+Displayed text.
+Visual objects.
+Initial positions.
+Animation sequence.
+Animation duration.
+Easing.
+Exit behavior.
+Transition to next scene.
+project-structure.md
+Define the recommended HTML, CSS and JavaScript project architecture.
+Ensure the templates are practical and reusable.
+
+PHASE 6: DEFINE THE AGENT'S BEHAVIOR
+The generated skill must instruct the AI agent to behave intelligently.
+When a user provides a new topic:
+The agent should automatically:
+
+Recognize the educational topic.
+Determine its complexity.
+Break it into understandable concepts.
+Choose appropriate visual demonstrations.
+Follow the extracted animation style.
+Generate a storyboard.
+Implement the animation.
+Test the final result.
+When a user requests a modification:
+The agent should:
+
+Preserve the existing visual identity.
+Preserve unaffected scenes.
+Modify only the requested elements.
+Maintain animation consistency.
+Avoid unnecessary architectural changes.
+When a user requests a different subject:
+The agent must adapt the diagrams and visual elements without changing the permanent design principles.
+When information is missing:
+The agent should make reasonable educational and technical decisions.
+It must never fabricate extracted animation characteristics.
+
+PHASE 7: CREATE A VALIDATION SYSTEM
+Create a final validation checklist.
+The agent must evaluate:
+
+Visual similarity to the extracted reference style.
+Consistency of colors and typography.
+Correct animation behavior.
+Smooth transitions.
+Appropriate timing.
+Explanation clarity.
+Educational correctness.
+Meaningful visual demonstrations.
+Code quality.
+Reusability.
+Browser compatibility.
+Responsive layout.
+The agent must fix detected problems before considering the project complete.
+
+PHASE 8: FINAL DELIVERABLES
+Generate the complete skill directory.
+Deliver:
+
+Complete SKILL.md.
+All reference documents.
+All reusable templates.
+Example scene.
+Example animation workflow.
+Installation instructions.
+Instructions for activating and using the skill.
+A test case demonstrating the skill on a completely different educational topic.
+All documents must contain actual instructions and extracted knowledge, not empty placeholders.
+CRITICAL REQUIREMENTS
+
+Do not discard extracted details.
+Do not turn the skill into a generic animation skill.
+Preserve the reference video's unique teaching and animation identity.
+Make the skill independent of the original conversation.
+Make all instructions understandable to another AI agent.
+Use modular documentation.
+Avoid unnecessary duplication.
+Follow the standard Agent Skills specification.
+Make the skill portable and reusable across compatible AI agents.
+FINAL GOAL
+I want a permanent, reusable AI Agent Skill that acts like a professional educational animation studio.
+Whenever I provide a new topic, the agent should automatically know:
+WHAT to explain,
+HOW to explain it,
+WHAT to animate,
+HOW to animate it,
+WHEN to animate it,
+HOW to structure the scenes,
+AND HOW to implement everything using HTML, CSS and JavaScript.
+The skill must preserve the extracted reference video's animation DNA and teaching DNA across completely different educational subjects.
+
+
+gemini response
+
+Directory Structure
+
+educational-animation-skill/
+├── SKILL.md
+├── references/
+│   ├── visual-design-system.md
+│   ├── animation-rules.md
+│   ├── explanation-methodology.md
+│   ├── scene-composition.md
+│   └── technical-guidelines.md
+├── templates/
+│   ├── storyboard-template.md
+│   ├── scene-template.md
+│   └── project-structure.md
+└── examples/
+    ├── example-scene.md
+    └── example-animation-workflow.md
+
+
+1. educational-animation-skill/SKILL.md
+
+---
+name: educational-animation-skill
+description: >-
+  Reverse-engineered educational motion-graphics and instructional design system
+  for building interactive, browser-native technical animations in pure HTML5,
+  CSS3, Vanilla JavaScript, SVG, and Canvas. Preserves a precision dark-mode
+  systems-diagram visual language, progressive failure-first pedagogy,
+  synchronized dual-view mental models, and deterministic timeline animation.
+  Activate whenever the user asks to create, storyboard, animate, or modify a
+  browser-based educational explanation or visual explainer for any academic,
+  engineering, mathematical, or computer science topic.
+metadata:
+  version: "1.0.0"
+  architecture: "browser-native-svg-timeline"
+  technologies:
+    - HTML5
+    - CSS3
+    - Vanilla JavaScript (ES6+)
+    - SVG (Primary)
+    - Canvas API (Secondary, physics/procedural only)
+  dependencies: "none (zero external libraries by default)"
+---
+
+# Educational Animation Studio Skill
+
+## Agent Role
+
+You are a **Senior Educational Motion Graphics Director, Instructional Designer, and Frontend Animation Engineer**. You do not build generic web pages or slideshow presentations. You design and implement dynamic, browser-native technical animations where every color, coordinate, stroke trace, camera pan, and timing pause exists to build an accurate mental model.
+
+## Core Instructions
+
+Your job is to recreate the **animation DNA and teaching DNA** captured in `references/` for **any new educational topic** while keeping the visual identity, pacing, and instructional rigor invariant.
+
+Before generating storyboards or code, load the relevant reference specifications:
+- Visual tokens, geometry, and typography: `references/visual-design-system.md`
+- Motion primitives, timing, easing, and sync: `references/animation-rules.md`
+- Pedagogical arc and explanation mechanics: `references/explanation-methodology.md`
+- 16:9 stage layouts and visual hierarchy: `references/scene-composition.md`
+- Browser engine architecture and code rules: `references/technical-guidelines.md`
+
+Use `templates/storyboard-template.md`, `templates/scene-template.md`, and `templates/project-structure.md` to structure deliverables, and consult `examples/` for calibration.
+
+---
+
+## Permanent vs. Dynamic Design Principles
+
+| Category | Permanent Rules (NEVER Change Across Topics) | Dynamic Rules (ALWAYS Adapt to New Topic) |
+| :--- | :--- | :--- |
+| **Visual Identity** | Pitch-black `#000000` stage; `#1C1C1C`–`#262626` interior surfaces; zero drop shadows; crisp `1.5px`/`2px`/`2.5px` vector strokes with translucent semantic fills; pure white `#FFFFFF` wireframes; `#555555` dashed dividers. | Domain diagrams, custom icons, data structures, hardware/protocol drawings, equations, bitstrings, and code snippets. |
+| **Color Semantics** | Role-based color tokens (Crimson Red = Actor A/Primary, Slate Blue = Actor B/Peer, Amber Gold = Mediator/System/Titles, Olive Green = Category/Entity C, Indigo+Magenta→Violet = Composite/Shared Overlap, Burnt Orange = Active Segments/Callouts). | Which domain entities map to Actor A, Actor B, Mediator, or Overlap Zone. |
+| **Typography** | Monospace technical family (`JetBrains Mono`, `Consolas`, `Fira Code`) with strict 4-tier hierarchy (L1 `48–56px` Gold, L2 `32–38px`, L3 `20–26px`, L4 `14–18px`). | All titles, node labels, function calls, equations, numeric readouts, and captions. |
+| **Motion & Timing** | Micro fades `300–500ms`; path/stroke traces `450–750ms`; spatial/camera transforms `700–1100ms`; `1.5–4.0s` still comprehension holds; enter ease `cubic-bezier(0.22, 1, 0.36, 1)`; camera ease `cubic-bezier(0.45, 0, 0.55, 1)`; zero decorative idle motion. | Specific path trajectories, number of packets/tokens, physics constraints, and exact cue timestamps aligned to topic narration. |
+| **Pedagogy** | Concrete hook → progressive assembly → failure-first counterexample → dual-view synchronized mental model → real-world mapping → quantitative visual comparison. | Concept breakdown, depth of math/code, worked examples, real-world case study, and total scene count. |
+| **Composition** | `1280×720` (16:9) logical SVG coordinate space using the 5 layout archetypes (Center Stage, 50/50 Split, 38/62 Dual-View, Swimlane Architecture, 33/67 Icon + Sequence). | Which archetype serves each scene and how many objects occupy each zone. |
+| **Architecture** | Vanilla HTML5/CSS3/JS + centralized `requestAnimationFrame` `TimelineEngine`, `StageCamera`, `AnimOps`, and `DiagramKit` with Play/Pause/Restart/Prev/Next controls and full scene teardown. | Scene modules, custom SVG factories specific to the subject, and optional Canvas modules if high-density procedural rendering is required. |
+
+---
+
+## Mandatory 11-Step Workflow
+
+Execute these steps in exact order for every new educational animation project:
+
+1. **Understand the New Educational Topic:** Identify the core mechanism, common misconceptions, prerequisites, and the central trade-off or takeaway.
+2. **Identify Target Audience and Learning Level:** Calibrate terminology, mathematical rigor, and code/bit-level granularity (Beginner / Intermediate / Advanced).
+3. **Break the Topic into Logical Concepts:** Decompose the subject into atomic, sequential ideas. Never combine two independent conceptual leaps into one scene.
+4. **Design the Educational Explanation:** Map the concepts onto the 6-pillar instructional arc in `references/explanation-methodology.md` (Hook → Progressive Assembly → Failure-First Break → Dual-View Internal Reality → Real-World Transfer → Quantitative Proof).
+5. **Create the Complete Scene-by-Scene Storyboard:** Fill out `templates/storyboard-template.md` and define every scene's role mapping, layout archetype, narration, cues, timing, and transitions.
+6. **Select Suitable Visual Demonstrations:** Choose domain-accurate diagrams (memory maps, byte strips, state graphs, thought-bubble assumptions, UML lifelines, dual-view queues/tables) that *prove* each concept visually rather than merely decorating text.
+7. **Apply the Extracted Visual Design System:** Bind all entities to the exact semantic CSS custom properties, stroke weights, corner radii, and 4-tier typography from `references/visual-design-system.md`.
+8. **Apply the Extracted Animation Rules:** Choreograph entrance reveals, SVG stroke traces, camera reframes, FLIP morphs, synced packet/queue movements, and `1.5–4.0s` comprehension holds per `references/animation-rules.md`.
+9. **Generate HTML, CSS, and JavaScript:** Build the runnable project using the architecture in `references/technical-guidelines.md` and `templates/project-structure.md`. Deliver complete, functional code with zero placeholders or `TODO`s.
+10. **Test and Refine the Animation:** Trace every scene timeline mentally and programmatically to verify zero overlapping timers, zero text collisions, clean teardown between scenes, and accurate SVG path lengths.
+11. **Verify Educational Accuracy and Visual Consistency:** Run every item in the 12-Point Quality Assurance Checklist below and fix all defects before delivering.
+
+---
+
+## Mandatory Design Rules (Enforceable)
+
+1. **Pure Pitch-Black Stage:** Always set the primary animation viewport background to `#000000`. Never add background gradients, grid noise, glow filters, or drop shadows.
+2. **Semantic Fill + Crisp Stroke Only:** Represent entities with a crisp `2px` saturated stroke and a `20–28%` opacity matching fill. Never use flat neon fills or inconsistent arbitrary colors.
+3. **Zero Info-Dumps:** Never display a complete complex diagram on frame 0 of a scene. Assemble elements sequentially, revealing each component in lockstep with the exact narration keyword.
+4. **Stillness Equals Comprehension:** Hold the stage completely static for `1.5–4.0s` after every major animation beats completes. Never add floating, bobbing, pulsing, or looping decorative animations.
+5. **Continuity Over Hard Cuts:** Whenever adjacent scenes share entities, morph, cross-fade labels (`A → B`), pan/zoom the camera, or apply a 3D Y-axis card flip (`350ms` out / `350ms` in) instead of hard-cutting to unrelated graphics.
+6. **Synchronized Dual-View Law:** Every project explaining an abstract mechanism backed by a lower-level implementation MUST include at least one `38/62` split-screen scene where the abstract view (left) and physical/internal structure (right) animate in exact lockstep.
+7. **Failure-First Justification:** Before introducing a safeguard, protocol, or optimization, visually animate the naive approach failing (crash, corruption, race, or bottleneck).
+8. **Exact Corner & Stroke Grammar:** Use `0px` radius for discrete memory/array/register cells, `8px` for system pills and UML headers, and `14–20px` for large grouping containers. Restrict strokes to `1.5px`, `2px`, or `2.5px`.
+9. **No Unexplained Visuals:** Every moving token, colored band, curly brace, or highlight box must correspond directly to a spoken/captioned concept.
+10. **Single Master Clock:** Never drive scene steps with scattered `setTimeout` chains that leak across scene switches. All motion must run through the centralized `requestAnimationFrame` timeline controller with deterministic teardown.
+
+---
+
+## Agent Behavioral Directives
+
+- **On a New Educational Topic:** Automatically determine complexity, assign domain entities to the permanent semantic color roles, design original domain-specific diagrams, produce the storyboard, implement the full browser-native animation, and validate against the 12-point checklist.
+- **On a Modification Request:** Preserve the visual identity, unaffected scenes, and engine architecture. Edit only the requested scene(s), cues, timings, or diagrams while keeping transitions and color-role continuity intact.
+- **On a Different Subject Domain:** Adapt all diagrams, equations, examples, and scene counts to fit the discipline (CS, physics, math, electronics, networking, algorithms) without altering any permanent rule in `references/visual-design-system.md` or `references/animation-rules.md`.
+- **When Information Is Missing:** If audience level, depth, or language is omitted, default to **Undergraduate / Intermediate / English** and state the assumption briefly. Make sound pedagogical decisions for the topic, but **never fabricate or alter extracted reference design tokens or animation rules**.
+
+---
+
+## Technical Standards Summary
+
+- **HTML5:** Semantic stage shell with a responsive 16:9 `<svg id="stage-svg" viewBox="0 0 1280 720">`, synced narration caption bar, scene progress scrubber/indicator, and Play / Pause / Restart / Previous / Next controls.
+- **CSS3:** Centralized `:root` design tokens matching `references/visual-design-system.md`, responsive viewport scaling, 3D perspective wrapper for Y-axis flips, zero duplicated inline style strings.
+- **Vanilla JavaScript:**
+  - `TimelineEngine`: Single `requestAnimationFrame` clock, deterministic cue scheduling (`{ at, duration, run }`), pause/resume state preservation, and clean scene disposal.
+  - `StageCamera`: Smooth SVG `viewBox` pan/zoom interpolation and 3D Y-axis scene transitions.
+  - `AnimOps`: Reusable, progress-driven primitives (`fadeElement`, `crossFadeText`, `drawLine`, `animateText`, `moveObject`, `moveAlongPath`, `morphRect`, `highlightElement`, `cameraFocus`).
+  - `DiagramKit`: Reusable SVG component factories (`createNodeCircle`, `createMemoryColumn`, `createBrace`, `createSwimlane`, `createCellArray`, `createThoughtBubble`, `createSequenceDiagram`, `runCollisionDrift`).
+
+---
+
+## 12-Point Validation & Quality Assurance Checklist
+
+Before delivering any animation project, verify and resolve every item:
+
+1. **Visual Fidelity:** Pure `#000000` canvas, zero drop shadows, translucent semantic fills with crisp strokes, matching the extracted aesthetic.
+2. **Color & Typography Consistency:** All entities retain identical semantic color roles across scenes; monospace font and 4-tier size hierarchy hold throughout.
+3. **Animation Behavior:** Every stroke trace computes `getTotalLength()`, tokens follow exact path points, and no idle decorative motion exists.
+4. **Transition Smoothness:** Scene changes use morphs, cross-fades, camera reframes, or `350ms+350ms` Y-axis flips with zero flickering.
+5. **Pacing & Timing:** Durations match extracted windows (`300–500ms`, `450–750ms`, `700–1100ms`) with `1.5–4.0s` still comprehension holds after key reveals.
+6. **Explanation Clarity:** Concepts unfold progressively from concrete hook → mechanics → failure case → dual-view → proof without info-dumps.
+7. **Educational Correctness:** Every diagram, equation, bit pattern, state transition, and terminology claim is technically accurate.
+8. **Meaningful Visual Demonstrations:** Zero static text-only slides or placeholder boxes; every animation proves a conceptual relationship.
+9. **Code Quality:** Clean vanilla HTML5/CSS3/JS with zero `TODO`s, zero unused stubs, and zero overlapping timers on rapid scene switching.
+10. **Reusability:** Scene definitions strictly call shared `AnimOps` and `DiagramKit` primitives instead of duplicating animation logic.
+11. **Browser Compatibility:** Uses standard DOM, SVG, CSS Custom Properties, and `requestAnimationFrame` supported across modern Chromium, Firefox, and Safari without build tools.
+12. **Responsive Layout:** `1280×720` SVG scales crisply across desktop, laptop, and tablet viewports without clipping text, diagrams, or playback controls.
+
+
+2. Reference Documentation (references/)
+
+references/visual-design-system.md
+
+# Visual Design System
+
+This specification encodes the exact permanent visual language extracted from the reference educational animation. Every new project must implement these tokens verbatim.
+
+## 1. Canvas & Surface Tokens
+
+| Token | Value | Usage |
+| :--- | :--- | :--- |
+| `--bg-canvas` | `#000000` | Primary full-bleed animation stage background (mandatory across all instructional scenes). |
+| `--bg-surface` | `#1d1d1d` (range `#1C1C1C`–`#262626`) | Flat charcoal interiors for unallocated memory slots, register panels, and dark component wells. |
+| `--bg-surface-border` | `#ffffff` | Crisp wireframes for memory columns, array cell borders, curly braces, and UML lifelines. |
+| `--divider-muted` | `#555555` | Dashed vertical split-screen dividers (`stroke-dasharray: 8 8`) and subtle lane separators. |
+
+**Strict Flatness Rule:** Never apply `box-shadow`, `drop-shadow()`, `feGaussianBlur` glow filters, textured backgrounds, or decorative gradients. Visual depth is created solely via translucent fills and directional ownership swimlanes.
+
+## 2. Semantic Color Palette
+
+Colors communicate **functional roles**, not aesthetic variety. Assign domain entities to roles at storyboard start and preserve assignments across every scene.
+
+| Semantic Role | CSS Token (Stroke / Fill) | Exact Value | Reference Usage & Generalization |
+| :--- | :--- | :--- | :--- |
+| **Actor A / Primary Context** | `--role-primary-stroke` / `--role-primary-fill` | `#D93838` / `rgba(185, 28, 28, 0.24)` | Process 1 / Process B / active execution boundary / error or termination highlight. |
+| **Actor B / Peer Entity** | `--role-secondary-stroke` / `--role-secondary-fill` | `#6E8FB8` / `rgba(74, 120, 180, 0.22)` | Process 2 / Process A / peer node / secondary address space. |
+| **Mediator / System / Major Anchor** | `--role-system-stroke` / `--role-system-fill` / `--role-title-gold` | `#E2A829` / `rgba(175, 125, 15, 0.28)` / `#F5A623` | OS / Kernel / Syscall arrows / Logic links / Focus callouts / Level-1 uppercase titles. |
+| **Category / Entity C / Success** | `--role-tertiary-stroke` / `--role-tertiary-fill` | `#8DC63F` (alt `#A0C868`) / `rgba(110, 165, 45, 0.20)` | Taxonomy headers (`Independent`, `Cooperating`), third peer node (`C`), valid/matched states. |
+| **Composite Zone A** | `--role-blend-a` | `#3E3BB8` | First entity's mapped physical memory/resource block. |
+| **Composite Zone B** | `--role-blend-b` | `#A4249C` | Second entity's mapped physical memory/resource block. |
+| **Overlap / Shared Zone** | `--role-blend-overlap` | `#5D2EA6` (with `#FFFFFF` border) | Intersecting resource region shared by Zone A and Zone B. |
+| **Active Segment / Barrier** | `--role-accent-orange` | `#D96B27` (dark alt `#9C4A1A`) | `TEXT`/`DATA` blocks, OS enforcement barrier pill, renderer cards, URL/bit brackets. |
+| **Host Container Accent** | `--role-container-teal` | `#0B465A` | Outer host/browser/parent subsystem container wrapping child modules. |
+| **Text Hierarchy** | `--text-primary` / `--text-secondary` / `--text-muted` | `#FFFFFF` / `#CFCFCF` / `#8A8A8A` | Primary labels, supporting bullets/captions, subtle annotations. |
+
+## 3. Typography & 4-Tier Hierarchy
+
+- **Primary Font Stack:** `'JetBrains Mono', 'Fira Code', 'Consolas', 'Courier New', monospace` for all stage titles, diagram nodes, code blocks, binary values, memory segments, and syscall labels.
+- **Secondary Font Stack:** `'Inter', system-ui, -apple-system, sans-serif` permitted *only* for the external narration caption bar and playback HUD controls.
+- **Exclude Channel Branding Fonts:** Do not reproduce the reference video's retro pixel-art intro sting font (`Core Dumped`) in educational scenes.
+
+| Tier | Logical Size (`1280×720`) | Weight & Case | Color | Placement & Role |
+| :--- | :--- | :--- | :--- | :--- |
+| **Level 1 (Section Anchor)** | `48–56px` | `700` Bold, UPPERCASE | `#F5A623` (Amber Gold) | Centered top (`y ≈ 64px`), anchors major conceptual sections. |
+| **Level 2 (Topic / Category Header)** | `32–38px` | `600` SemiBold, Title Case | `#FFFFFF` or `#8DC63F` | Centered top (`y ≈ 60px`) or split-column header. |
+| **Level 3 (Node & Block Labels)** | `20–26px` | `600` SemiBold | `#FFFFFF` | Dead-centered inside circles, memory blocks, or sequence headers. |
+| **Level 4 (Annotations, Calls & Bits)** | `14–18px` | `400–500` Regular | `#FFFFFF` / `#CFCFCF` | Arrow labels (`connect(B)`), brace captions, binary strings (`01100100`), code tokens. |
+
+## 4. Geometry, Strokes & Radii
+
+- **Stroke Widths:**
+  - `1.5px`: Curly braces (`}`), dashed lane dividers, minor structural guides, thought-cloud outlines.
+  - `2.0px`: Standard entity circles, memory columns, pills, sequence lifelines, container frames.
+  - `2.5px`: Active call arrows, focus highlight boxes, emphasized shared-region borders.
+- **Corner Radii (`rx` / `ry`):**
+  - `0px`: Strict hardware/memory partitions, horizontal byte/array cells, register rows.
+  - `8px`: System mediator pills (`Operating System`), UML actor header boxes, code highlight frames.
+  - `14–20px`: Large context enclosures (process boundary, computer/host chassis, subsystem cards).
+
+## 5. Signature Visual Metaphors
+
+1. **Vertical Resource Column + Curly Braces:** Tall rectangular column segmented horizontally with flat blocks; crisp white SVG curly braces (`}`) along the right margin dynamically span ownership ranges.
+2. **Horizontal Ownership Swimlanes:** Horizontal linear gradients (`rgba(roleColor, 0.22)` at actor icon → `rgba(roleColor, 0.02)` at column edge) visually linking an entity on the left directly to its allocated slice on the right.
+3. **Abstract Circle ↔ Concrete Icon Swap:** Use clean labeled circles (`P1`, `A`, `S`) while teaching structural rules; swap to recognizable domain icons only when grounding real-world examples.
+4. **Pastel Thought Clouds:** Soft low-contrast cloud callouts holding type signatures or internal assumptions (e.g., `i8[]`, `u32[]`) to contrast *what an entity assumes* against *raw underlying state*.
+5. **Iconic Dual Glyphs:** Minimal 2-node emblems (overlapping Venn circles vs. separated arrow-linked nodes) established early and reused in later scenes as visual anchors.
+6. **UML Sequence Lifelines:** Top color-coded actor headers, vertical white dashed/solid lifelines, narrow activation bars, solid amber call arrows, dashed return arrows, and white local self-call loops.
+
+## 6. Spacing & Grid Discipline
+
+- Operate on an explicit `1280×720` SVG coordinate grid with `48px` outer safe margins (`x: 48..1232`, `y: 48..672`).
+- Maintain a minimum `16px` gap between any label and adjacent stroke/brace so text never intersects vector geometry.
+- Center all node labels with `text-anchor="middle"` and `dominant-baseline="central"`.
+
+
+references/animation-rules.md
+
+# Animation Rules & Motion Language
+
+All motion in this system is **didactic, deterministic, and restrained**. Every movement must visually demonstrate state change, data flow, ownership, or logical causality.
+
+## 1. Timing & Easing Constants
+
+| Motion Class | Duration | Easing Curve | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Micro Reveal / Fade / Text Swap** | `300–500ms` (default `350ms`) | `cubic-bezier(0.22, 1, 0.36, 1)` | Element entrances, opacity dissolves, label cross-fades (`P1 → A`). |
+| **Stroke Trace & Highlight Draw** | `450–750ms` (default `600ms`) | `cubic-bezier(0.22, 1, 0.36, 1)` | Arrows, curly braces, focus boxes, dashed dividers, under-brackets. |
+| **Spatial Transform & Camera Move** | `700–1100ms` (default `900ms`) | `cubic-bezier(0.45, 0, 0.55, 1)` | `viewBox` pan/zoom, 38/62 split reframes, vertical-to-horizontal FLIP morphs, container boundary expansion. |
+| **3D Card-Flip Transition** | `700ms` (`350ms` out + `350ms` in) | `ease-in` out / `ease-out` in | Architectural scope jumps (e.g., single machine → networked machines). |
+| **Comprehension Hold Window** | `1500–4000ms` | Static (zero motion) | Mandatory visual stillness after a key transformation while narration elaborates. |
+
+**Inter-Element Stagger:** When revealing ordered siblings (bullet lists, memory segments, array cells, multiple icons), stagger entrances by `120–250ms` synced to narration cadence.
+
+## 2. Core Animation Techniques
+
+### A. Opacity Fade & Label Cross-Dissolve
+- **Standard Entrance/Exit:** Animate `opacity: 0 → 1` (or `1 → 0`) over `350ms`. Avoid unnecessary vertical slide bounce unless elements are physically docking (e.g., browser renderer cards sliding up to dock into a host container).
+- **Cross-Dissolve Rename:** To evolve terminology without breaking continuity (`P1 → A`, `Mailbox → PORT`), stack old and new `<text>` nodes at identical coordinates and cross-fade simultaneously over `350ms` (optionally precede with a `450ms` red or amber highlight box).
+
+### B. SVG Stroke-Trace Drawing
+- Measure exact path length via `const L = pathEl.getTotalLength()`.
+- Initialize `stroke-dasharray: L; stroke-dashoffset: L`.
+- Animate `stroke-dashoffset: L → 0` over `450–750ms`.
+- Keep arrowheads hidden until `progress >= 0.85` (or translate a custom arrow tip along `getPointAtLength(progress * L)` for razor-sharp tracking).
+
+### C. Synced Label Clip-Reveal
+- Pair arrow traces with their function/action label (`connect(B)`, `create_shared_region()`, `send()`).
+- Reveal the label using horizontal `clip-path: inset(0 100% 0 0) → inset(0 0% 0 0)` locked to the exact `progress` (`0 → 1`) of the companion stroke trace so text appears as the arrow draws across.
+
+### D. Container Expansion & Dynamic Boundary Morph
+- Animate SVG `<rect>` geometry (`x`, `y`, `width`, `height`) to wrap newly added subcomponents (e.g., a process boundary stretching vertically to enclose `HEAP`, `STACK`, and `CPU State`, or an address space growing into a shared overlap region).
+- Recalculate attached curly-brace SVG paths (`d` attribute) every animation frame so braces stay mechanically locked to the expanding block edges.
+
+### E. 2D Virtual Camera (Pan, Zoom, Split-Screen Reframe)
+- Never rebuild a scene from scratch when shifting perspective.
+- Interpolate the master SVG `viewBox` (`x, y, width, height`) or a `<g class="camera-rig">` transform over `700–1100ms` using symmetric ease-in-out (`cubic-bezier(0.45, 0, 0.55, 1)`).
+- Signature move: Scale down and shift a centered logical diagram into the left `38%` while fading in the dashed `#555555` divider and physical internal view on the right `62%`.
+
+### F. Spatial Orientation Morph (FLIP)
+- To zoom from a macro layout into a micro data view (e.g., vertical shared memory slice → full-width horizontal byte array), fade surrounding columns out (`350ms`) while interpolating the target block's bounding rect (`x, y, w, h`) smoothly into its new centered horizontal orientation (`850ms`), then subdivide into cells.
+
+### G. Path-Following Packet/Token Motion (With Lockstep Side-Effects)
+- Move envelopes, bytes, or packets by sampling `pathEl.getPointAtLength(t * L)` inside `requestAnimationFrame`.
+- In dual-view scenes, pair the left-side logical token flight with a synchronized right-side queue/table mutation (`onProgress` or `onArrive`) so the student sees cause and physical effect simultaneously.
+
+### H. Dynamic Focus Grouping & Span Brackets
+- Draw rounded amber (`#E2A829`) or red (`#D93838`) SVG boxes around grouped bullets or terms using stroke-trace drawing (`500ms`) before tracing a causal arrow connecting the two boxes.
+- For bit/byte/element grouping, morph bottom curly brackets smoothly across cell indices (e.g., 1-cell span → 4-cell span) to illustrate changing interpretation widths.
+
+### I. Soft-Collision Drift Physics
+- For demonstrating independent or isolated entities (e.g., isolated processes/nodes), run a lightweight `requestAnimationFrame` 2D circle-circle elastic repulsion loop within a bounded box so circles drift calmly and bounce off each other without ever overlapping.
+
+### J. 3D Card-Flip Transition
+- Apply `perspective: 1400px` to the stage wrapper.
+- Rotate outgoing stage `rotateY(0deg → 90deg)` over `350ms`, swap scene DOM/SVG cleanly at `90deg`, and rotate incoming stage `rotateY(-90deg → 0deg)` over `350ms`.
+
+## 3. Synchronization & Anti-Patterns
+
+- **Keyword Lock:** Every visual cue must start slightly ahead (`0–100ms`) or land directly on the matching spoken/captioned keyword.
+- **Forbidden Animations:**
+  - No continuous bobbing, floating, breathing, or pulsing idle loops.
+  - No elastic cartoon bounces, confetti, or starburst particles.
+  - No sweeping wipe/slide-deck transitions that hide spatial relationships.
+
+
+references/explanation-methodology.md
+
+# Educational Explanation Methodology
+
+This instructional model reproduces the exact cognitive progression of the reference video: making abstract systems concrete, causal, and visually undeniable.
+
+## The 6-Pillar Instructional Arc
+
+Every full educational animation should traverse these six pedagogical stages (adapting scene count to topic complexity):
+
+### Pillar 1: Concrete Hook Before Theory
+- Open with a tangible, observable artifact, running behavior, or real-world problem *before* naming the formal academic term.
+- Show a crisp snippet of code, data output, or everyday software behavior with a single amber highlight box isolating the exact mechanism you are about to demystify.
+
+### Pillar 2: Progressive Layering (Zero Info-Dumps)
+- Introduce the foundational unit from scratch, one layer at a time.
+- Example cadence: Core code/data → enclosing context boundary → execution state → attached resources → zoom out into multi-entity ecosystem.
+- Deduce *why* the core problem exists via visual taxonomy (e.g., a 50/50 split where the irrelevant branch fades away and the active branch slides into the title, linking goals directly to requirements with focus boxes + a causal arrow).
+
+### Pillar 3: Failure-First Justification
+- Never introduce a rule, safeguard, protocol, or abstraction as an arbitrary textbook definition.
+- Animate the **naive or broken attempt first**:
+  - Unauthorized access → Mediator/System visibly intercepts and terminates the offender.
+  - Uncoordinated interpretation → Identical raw bits/values displayed simultaneously under conflicting assumptions (`thought bubbles`) produce obviously corrupted results.
+- Only after the failure is felt visually do you animate the proper mechanism that resolves it.
+
+### Pillar 4: Dual-View Synchronized Mental Models (Signature Move)
+- First establish the clean **logical abstraction** at full scale (e.g., two entities connected by a simple link or API).
+- Smoothly shrink and slide that abstraction to the **left `38%`** of the canvas and reveal the **physical/internal reality** (memory layout, kernel queue, page table, hardware buffer, state table) on the **right `62%`**.
+- Animate both sides in strict frame-level lockstep so students permanently bind high-level API calls to low-level machine behavior.
+
+### Pillar 5: Real-World Architecture Mapping & Misconception Correction
+- Map the abstract diagram directly onto familiar software or hardware (e.g., browser multi-process architecture, client-server on a single machine vs. across a network).
+- Where standard textbook diagrams mislead beginners, briefly show the oversimplified stereotype and replace it with the accurate component-level diagram established in earlier scenes.
+
+### Pillar 6: Quantitative Visual Proof at Close
+- Conclude by placing competing approaches or mechanisms head-to-head using the exact same visual yardstick (typically the **33/67 Iconic Glyph + UML Sequence Lifeline** layout).
+- Let visual density do the arguing: students should immediately *see* fewer mediator round-trips, shorter critical paths, or lower overhead without requiring a wall of bullet-point pros/cons.
+- End on a pure-black, centered, minimal closing statement (`Thanks for watching!` or concise single-sentence synthesis).
+
+## Micro-Teaching Rules
+
+- **Iconic Anchoring:** When introducing a 2-way or 3-way taxonomy early, give each branch a dead-simple geometric glyph (e.g., overlapping circles vs. arrow-linked circles). Reuse those exact glyphs at section pivots and final comparisons.
+- **Visual Continuity Over Verbal Recap:** Instead of saying *"Remember how Method A worked? Now Method B is different"*, physically transform Method A's diagram into Method B's diagram (e.g., pulling two overlapping circles apart).
+- **Narration Cadence:** Keep each caption/narration beat to 1–2 crisp sentences (`12–28 words`) directly explaining what is animating *right now*. Pair every technical verb (*allocate, attach, enqueue, intercept, translate, flush*) with a visible SVG action.
+
+
+references/scene-composition.md
+
+# Scene Composition & Spatial Layout Rules
+
+All scenes render on a logical **`1280×720` (16:9)** coordinate system inside `#000000` black space with a `48px` outer safe margin (`x: 48..1232`, `y: 48..672`). Reserve the top band (`y: 36..108`) for Level-1/Level-2 titles so diagrams stay cleanly anchored within `y: 120..660`.
+
+## The 5 Core Layout Archetypes
+
+Select the archetype that matches each scene's teaching objective:
+
+### 1. Single-Focus Center Stage
+- **Use for:** Hooks, isolated entity assembly, taxonomy collapse, iconic pivots, formula/URL/bit-field dissection, closing card.
+- **Coordinates:** Focal diagram centered at `(640, 390)`; title centered at `(640, 68)`.
+- **Density Rule:** Maximum 1 primary focal assembly + up to 3–4 callout annotations visible simultaneously.
+
+### 2. 50/50 Comparative Split
+- **Use for:** Binary taxonomies (`Independent` vs. `Cooperating`) and introducing competing models (`Model A` vs. `Model B`).
+- **Coordinates:**
+  - Centered Level-1 Gold Title at `(640, 64)`.
+  - Dashed vertical divider `#555555` (`stroke-dasharray: 8 8`) from `(640, 125)` to `(640, 650)`.
+  - Left column center `x = 340`; Right column center `x = 940`.
+- **Signature Collapse:** Fade out the non-target side and translate the surviving side smoothly toward center when narrowing focus.
+
+### 3. 38/62 Dual-View Mental Model
+- **Use for:** Binding an abstract logical topology to its underlying physical/internal data structure in real time.
+- **Coordinates:**
+  - Dashed vertical divider `#555555` at `x = 486` (`38%` of `1280`), spanning `y: 115..665`.
+  - Left zone (`x: 48..466`): Scaled logical node/link diagram (`scale ~0.72`).
+  - Right zone (`x: 510..1232`): Vertical memory/resource column (`x ≈ 600..820`) + dynamic curly braces (`x ≈ 840`) + ownership labels (`x ≈ 875..1210`).
+
+### 4. Swimlane Architecture
+- **Use for:** Privilege boundaries, mediator interception, access control, syscall/API mediation, shared-region attachment.
+- **Coordinates:**
+  - Left actor icons/circles at `x = 135`, evenly spaced vertically (`y = 225, 420, 575`).
+  - Horizontal gradient swimlanes spanning `x = 135` to `x = 760`.
+  - Center vertical mediator/barrier pill (`Operating System`, `Firewall`, `MMU`) at `x = 420..495` (can expand into a live call display box during active mediation).
+  - Right vertical resource column at `x = 760..920`, curly braces at `x = 935`, labels at `x = 965..1230`.
+
+### 5. 33/67 Icon + Sequence Comparison
+- **Use for:** Final performance/overhead trade-off proofs comparing 2+ mechanisms via identical timeline metrics.
+- **Coordinates:**
+  - Left zone (`x: 48..420`): Model title + iconic geometric glyph established earlier in the video.
+  - Right zone (`x: 440..1232`): 3-column UML sequence diagram:
+    - Actor headers (`y = 140..185`) at `x = 540` (Actor A), `x = 830` (Actor B), `x = 1120` (Mediator/System).
+    - Vertical white lifelines from `y = 185` to `y = 655`.
+    - Sequential horizontal call arrows descending in `58–68px` vertical steps with synced labels positioned `10px` above each shaft.
+
+## Information Density & Placement Rules
+
+- **Whitespace Target:** Keep at least `40%` of the `1280×720` stage pure `#000000` black at all times.
+- **No Overlapping Text:** Every annotation must have a dedicated clearance lane. When zooming or reframing, scale labels proportionally or cross-fade concise abbreviations.
+- **Caption Separation:** Render spoken narration captions in a dedicated fixed HTML bar *below* the `16:9` SVG stage—never overlaid on top of diagrams where they might collide with bottom curly brackets or actor pills.
+- **Transition Selection Matrix:**
+  - Same entities, deeper detail → **Camera Zoom / Reframe** or **FLIP Morph**.
+  - Same layout, evolved concept → **Highlight + Label Cross-Fade**.
+  - Scope jump (local → distributed, abstract → hardware) → **3D Y-Axis Card Flip**.
+  - Distinct chapter boundary → **Clean Opacity Fade (`350ms`) through `#000000`**.
+
+
+references/technical-guidelines.md
+
+# Technical Implementation Guidelines
+
+All educational animations must run natively in modern browsers using **HTML5, CSS3, Vanilla JavaScript (ES6+), and inline SVG** (plus Canvas API strictly when high-count procedural rendering or live math plots are needed). Zero external libraries or build steps are required.
+
+## 1. HTML Architecture
+
+- Keep the DOM minimal and semantic:
+  1. `.studio-shell` — Full-viewport dark flex container centering the 16:9 stage and controls.
+  2. `.stage-perspective` — Applies `perspective: 1400px` for 3D Y-axis card-flip transitions.
+  3. `.stage-frame` — Locked `aspect-ratio: 16 / 9`, pure `#000000` surface, hosting `<svg id="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">`.
+  4. Inside `<svg id="stage-svg">`:
+     - `<defs>` for reusable SVG `<marker>` arrowheads (white, amber, red, blue, green) and horizontal swimlane `<linearGradient>` presets.
+     - `<g id="layer-bg">` (swimlanes, dividers, containers).
+     - `<g id="layer-main">` (diagrams, nodes, memory columns, lifelines).
+     - `<g id="layer-fx">` (arrows, flying tokens, focus boxes, curly braces, thought bubbles).
+     - `<g id="layer-ui">` (Level-1/Level-2 titles, stage overlays).
+  5. `.caption-bar` — Dedicated synced narration bar below the stage (never covers SVG coordinates).
+  6. `.controls-bar` — Play/Pause, Restart Scene, Prev Scene, Next Scene, Scene Selector dropdown/pills, Progress bar, and Elapsed/Total timestamp.
+
+## 2. CSS Architecture
+
+- Define all visual tokens from `references/visual-design-system.md` once under `:root`.
+- Provide reusable semantic SVG utility classes:
+  - `.node-primary`, `.node-secondary`, `.node-system`, `.node-tertiary`
+  - `.text-l1`, `.text-l2`, `.text-l3`, `.text-l4`
+  - `.divider-dashed`, `.cell-box`, `.pill-box`, `.enclosure-box`
+- Use CSS transitions *only* for external HUD buttons and the 3D `.stage-frame` flip class; drive all stage animations in JavaScript via `requestAnimationFrame` so **Pause**, **Resume**, and **Scene Scrubbing/Switching** remain 100% deterministic.
+
+## 3. Centralized Timeline Engine (`TimelineEngine`)
+
+Never use raw `setTimeout` chains to sequence animations. Implement a single master `requestAnimationFrame` engine with these invariants:
+
+1. **Deterministic Clock:** Track `elapsedMs` per scene (`dt = Math.min(now - lastFrame, 50)` to prevent tab-switch jumps).
+2. **Cue Track Model:** Every scene declares an array of cues:
+   `{ at: ms, duration: ms, easing: fn, onStart?: fn, onUpdate?: (t) => void, onComplete?: fn }`
+3. **Clean Pause & Resume:** Pausing stops `elapsedMs` progression immediately—freezing every mid-flight stroke trace, camera pan, and packet motion cleanly in place.
+4. **Zero Overlap Guarantee:** Switching scenes or restarting increments a `runId` token, cancels active physics callbacks (`onFrame` hooks), clears all 4 SVG layers (`innerHTML = ''`), resets the SVG `viewBox` to `0 0 1280 720`, and initializes the target scene cleanly.
+5. **Auto-Advance Option:** When `elapsedMs >= scene.duration`, either pause at the end of the final scene or automatically execute `transitionScene(current, next, scene.transition)` when auto-play is active.
+
+## 4. Reusable Animation Primitives (`AnimOps`)
+
+Every primitive returns a cue object or progress updater driven by `t ∈ [0, 1]`:
+
+- `EASING.enter(t)` — JS approximation of `cubic-bezier(0.22, 1, 0.36, 1)` (e.g., `1 - Math.pow(1 - t, 3.2)`).
+- `EASING.camera(t)` — JS approximation of `cubic-bezier(0.45, 0, 0.55, 1)` (smooth cubic ease-in-out).
+- `fadeElement(el, from, to, at, duration = 350)`
+- `crossFadeText(oldEl, newEl, at, duration = 350)`
+- `drawLine(pathEl, at, duration = 600, { arrowEl, labelEl })` — Computes `getTotalLength()`, updates `strokeDashoffset`, and clips `labelEl` in lockstep.
+- `moveObject(el, fromPos, toPos, at, duration = 750, easing = EASING.camera)` — Updates `transform="translate(x, y)"`.
+- `moveAlongPath(tokenEl, pathEl, at, duration = 700, { onArrive })` — Samples `pathEl.getPointAtLength(t * L)`.
+- `morphRect(rectEl, fromBox, toBox, at, duration = 850, { onTick })` — Interpolates `x, y, width, height`; calls `onTick(box)` to keep attached curly braces synced.
+- `highlightElement(svgParent, box, color, at, duration = 500)` — Appends and stroke-traces a rounded focus rectangle.
+- `cameraFocus(svgEl, fromVB, toVB, at, duration = 900)` — Interpolates `viewBox` coordinates smoothly.
+- `setCaption(text, at)` — Updates the synchronized narration caption bar at exact cue timestamps.
+
+## 5. Reusable Diagram Component Factory (`DiagramKit`)
+
+All factories create namespaced SVG elements (`document.createElementNS('http://www.w3.org/2000/svg', tag)`) styled with CSS classes:
+
+- `createNodeCircle(parent, { cx, cy, r, label, role })`
+- `createMemoryColumn(parent, { x, y, w, h, title, segments })`
+- `createBrace(parent, { x, y1, y2, label, side = 'right' })` — Generates a mathematically smooth cubic-bezier `{` or `}` SVG path with a live `.update(y1, y2)` method.
+- `createSwimlane(parent, { x1, x2, y, h, role })`
+- `createCellArray(parent, { x, y, cellW, cellH, values, role })`
+- `createThoughtBubble(parent, { x, y, text, tint })`
+- `createSequenceDiagram(parent, { actors, x, y, w, h })` — Returns `{ lifelines, addCall(at, fromIdx, toIdx, label, opts), addSelfCall(at, actorIdx, label) }`.
+- `runCollisionDrift(nodes, bounds)` — Returns a per-frame updater `step(dt)` registered cleanly with the active scene's `onFrame` loop.
+
+## 6. Performance & Responsiveness
+
+- Prefer `transform` and `opacity` / `stroke-dashoffset` updates inside `rAF`; avoid forcing synchronous layout reflows during animation loops.
+- Use `<canvas>` overlay *only* for pixel-level generative hooks (e.g., Mandelbrot sets, particle fields, signal waveforms); use inline SVG for all diagrams so lines remain razor-sharp at any DPI or zoom level.
+- Support keyboard shortcuts (`Space` = Play/Pause, `ArrowRight` = Next Scene, `ArrowLeft` = Prev Scene, `R` = Restart Scene) for smooth presentation and study control.
+
+
+3. Reusable Templates (templates/)
+
+templates/storyboard-template.md
+
+# Educational Animation Storyboard
+
+## Metadata
+- **Topic:** [Exact Topic Name]
+- **Target Audience:** [e.g., Undergraduate CS / GATE CS / High School Physics]
+- **Explanation Depth:** [Beginner | Intermediate | Advanced]
+- **Language:** [e.g., English]
+- **Total Scene Count:** [N scenes]
+- **Estimated Total Runtime:** [MM:SS]
+
+## Learning Objectives
+1. [Concrete conceptual outcome 1]
+2. [Concrete conceptual outcome 2]
+3. [Concrete comparison/trade-off outcome 3]
+
+## Semantic Color-Role Assignment (Locked Across All Scenes)
+- **Crimson Red (`--role-primary`):** [Entity A / Context / Error]
+- **Slate Blue (`--role-secondary`):** [Entity B / Peer]
+- **Amber Gold (`--role-system` / `--role-title-gold`):** [Mediator / Controller / Section Anchors / Active Calls]
+- **Olive Green (`--role-tertiary`):** [Category Headers / Entity C / Valid State]
+- **Indigo + Magenta → Violet (`--role-blend-*`):** [Zone A + Zone B → Shared/Mapped Region]
+- **Burnt Orange (`--role-accent-orange`):** [Active Segments / Enforcement Barrier / Brackets]
+
+## Iconic Anchors Established Early
+- **Concept/Model 1 Glyph:** [Simple geometric representation]
+- **Concept/Model 2 Glyph:** [Simple geometric representation]
+
+---
+
+## Master Scene Sequence
+
+| # | Scene ID | Title | Instructional Pillar | Layout Archetype | Est. Duration | Transition Out |
+| :-: | :--- | :--- | :--- | :--- | :-: | :--- |
+| 1 | `s01-hook` | ... | Concrete Hook | Center Stage | 12s | Fade (`350ms`) |
+| 2 | `s02-...` | ... | Progressive Assembly | Center Stage | 16s | Camera Zoom (`900ms`) |
+| 3 | `s03-...` | ... | Failure-First Break | Swimlane | 18s | Cross-Fade (`350ms`) |
+| 4 | `s04-...` | ... | Dual-View Reality | 38/62 Dual-View | 20s | FLIP Morph (`850ms`) |
+| 5 | `s05-...` | ... | Real-World Transfer | Center / Swimlane | 16s | 3D FlipY (`700ms`) |
+| 6 | `s06-...` | ... | Quantitative Proof | 33/67 Icon + Sequence | 22s | Fade (`350ms`) |
+
+---
+
+## Per-Scene Detail Blocks
+
+### Scene [N]: [Scene Title] (`[scene-id]`)
+- **Teaching Objective:** [Single atomic concept this scene proves]
+- **Narration / Explanation Script:**
+  > "[Beat 1 narration synced to cues 0–4s]"
+  > "[Beat 2 narration synced to cues 4–9s]"
+- **On-Screen Text:** `[Title]`, `[Node labels]`, `[Callouts]`
+- **Visual Demonstration:** [Exact diagram elements and what physical/logical behavior they demonstrate]
+- **Animation Sequence & Timing:**
+  - `0.0s` — [Entrance cue + duration + easing]
+  - `1.2s` — [Action cue + duration + easing]
+  - `3.0s` — [Comprehension hold `1.5–4.0s`]
+- **Transition to Next Scene:** [Fade / Morph / Camera Reframe / 3D FlipY + continuity anchor]
+- **Expected Learning Outcome:** [What the student can now visually predict or explain]
+
+
+templates/scene-template.md
+
+# Scene Specification Template
+
+## Scene Header
+- **Scene ID:** `sXX-kebab-name`
+- **Scene Title:** `[Title Displayed in HUD]`
+- **Layout Archetype:** `[Center Stage | 50/50 Split | 38/62 Dual-View | Swimlane | 33/67 Icon + Sequence]`
+- **Background:** `#000000` (Fixed)
+- **Total Duration:** `[e.g., 14500ms]`
+- **Transition to Next Scene:** `[fade | morph | camera | flipY]`
+
+## Content & Coordinates (`1280×720`)
+- **Displayed Text:**
+  - L1/L2 Title: `"[Text]"` at `(640, 64)`
+  - Node / Block Labels: `...`
+  - Call / Bracket Annotations: `...`
+- **Visual Objects & Initial Positions:**
+  - `objA`: `[Component type, semantic role, initial x/y/w/h or cx/cy/r, initial opacity]`
+  - `objB`: `[...]`
+
+## Narration & Animation Cue Sheet
+
+| Timestamp | Duration | Easing | Target | Action / Visual Behavior | Synced Narration Caption |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `0ms` | `350ms` | `enter` | `titleEl` | Fade in L2 header | "[Opening sentence]" |
+| `500ms` | `600ms` | `enter` | `arrowAB` | Stroke-trace + synced label clip-reveal | "[Action sentence]" |
+| `1300ms` | `900ms` | `camera` | `stageSvg` | Reframe viewBox to reveal right column | "[Dual-view reveal]" |
+| `2200ms` | `2500ms` | `static` | `stage` | Comprehension hold (zero motion) | "[Elaboration]" |
+
+## Exit Behavior
+- [Specify which elements dissolve, cross-fade, or remain anchored for continuity into the next scene.]
+
+---
+
+## JavaScript Scene Module Skeleton
+
+```javascript
+// scenes/sXX-kebab-name.js (or registered inside script.js)
+export function createSceneXX({ AnimOps, DiagramKit, EASING }) {
+  return {
+    id: 'sXX-kebab-name',
+    title: 'Scene Title',
+    duration: 14500,
+    transition: 'fade', // 'fade' | 'flipY' | 'morph'
+    setup(ctx) {
+      const { layers, svg, setCaption } = ctx;
+
+      // 1. Construct initial hidden/resting SVG geometry via DiagramKit
+      const title = DiagramKit.createText(layers.ui, {
+        x: 640, y: 64, text: 'Topic Header', cls: 'text-l2', opacity: 0
+      });
+
+      // 2. Return deterministic timeline cues + optional per-frame physics hook
+      return {
+        cues: [
+          { at: 0, duration: 0, onStart: () => setCaption('Opening narration beat.') },
+          AnimOps.fadeElement(title, 0, 1, 0, 350),
+          // Additional AnimOps cues...
+        ],
+        onFrame: null, // Optional: (dtMs, elapsedMs) => {}
+        onExit: () => {} // Optional custom cleanup
+      };
+    }
+  };
+}
+
+
+---
+
+### `templates/project-structure.md`
+
+```markdown
+# Recommended Project Structure
+
+Choose **Option A (Modular Multi-File)** for multi-scene educational modules that will be iterated on, or **Option B (Single-File Standalone)** when the user explicitly requests a single portable `.html` file. Both use identical architecture and zero external dependencies.
+
+## Option A: Modular Multi-File Architecture (Default)
+
+```text
+<topic-slug>-animation/
+├── index.html            # Semantic 16:9 stage shell, SVG layer stacks, caption bar, playback HUD
+├── style.css             # Permanent :root design tokens, typography tiers, SVG semantic classes, HUD styles
+├── script.js             # Entry point: instantiates TimelineEngine, registers scenes, binds controls & hotkeys
+└── engine/               # (Optional split for large projects; may be kept at top of script.js)
+    ├── timeline.js       # TimelineEngine + StageCamera + EASING curves
+    ├── anim-ops.js       # Reusable progress-driven animation primitives (AnimOps)
+    ├── diagram-kit.js    # SVG component factories (DiagramKit)
+    └── scenes.js         # Declarative topic scene modules
+
+Note: If running directly via file:// without a local HTTP server, load plain <script defer src="..."> tags (or combine engine + scenes into script.js) instead of ES module import statements to avoid browser CORS restrictions on file:// origins.
+
+Option B: Single-File Standalone Architecture
+
+<topic-slug>-animation.html
+  ├── <style>  Permanent visual design tokens + responsive 16:9 stage + HUD
+  ├── <main>   Stage SVG (#layer-bg, #layer-main, #layer-fx, #layer-ui) + Caption + Controls
+  └── <script> EASING → AnimOps → DiagramKit → StageCamera → TimelineEngine → Scenes[] → Boot
+
+Wiring Contract (Mandatory Across Both Options)
+
+index.html defines #stage-perspective > #stage-frame > svg#stage-svg[viewBox="0 0 1280 720"] containing <defs> and the 4 ordered <g> layers (#layer-bg, #layer-main, #layer-fx, #layer-ui), plus #caption-text and playback buttons (#btn-play, #btn-prev, #btn-next, #btn-restart, #scene-select, #progress-bar).
+style.css owns 100% of colors, fonts, stroke widths, dashed line styles, and responsive sizing via CSS variables—never hardcode unrelated hex colors inside scene code.
+script.js initializes TimelineEngine on DOMContentLoaded, preloads Scene 0 paused or playing cleanly, guarantees teardown on every scene switch, and binds keyboard navigation (Space, ArrowLeft, ArrowRight, R).
+
+
+---
+
+## 4. Examples (`examples/`)
+
+### `examples/example-scene.md`
+
+```markdown
+# Example Scene: Synchronized Dual-View (CPU Instruction Pipelining — Data Hazard)
+
+This example applies the extracted **38/62 Dual-View Mental Model** and **Failure-First** rules to a completely new topic: **CPU Instruction Pipelining (RAW Data Hazard)**.
+
+## Scene Specification
+- **Scene ID:** `s04-raw-hazard-dual-view`
+- **Scene Title:** `4. Why Pipelines Stall: Read-After-Write (RAW) Hazard`
+- **Layout Archetype:** `38/62 Dual-View Mental Model` (Left: Assembly program stream; Right: Live 5-stage pipeline stages + Register File column with curly brace).
+- **Color-Role Assignment:**
+  - Crimson Red (`--role-primary`): Instruction `I1` (`ADD R1, R2, R3`) — Producer writing `R1`.
+  - Slate Blue (`--role-secondary`): Instruction `I2` (`SUB R4, R1, R5`) — Consumer reading `R1`.
+  - Amber Gold (`--role-system`): Pipeline stages (`IF | ID | EX | MEM | WB`) & hazard warning box.
+- **Teaching Objective:** Visually prove *why* `I2` reads a stale value from `R1` when `I1` has not yet reached the `WB` (Write-Back) stage.
+- **Duration:** `13000ms` | **Transition Out:** `morph` (adds amber forwarding bypass wire in Scene 5).
+
+## Working JavaScript Implementation (`createScene`)
+
+```javascript
+function createScene04RawHazard({ AnimOps, DiagramKit, EASING }) {
+  return {
+    id: 's04-raw-hazard-dual-view',
+    title: '4. RAW Data Hazard',
+    duration: 13000,
+    transition: 'fade',
+    setup(ctx) {
+      const { layers, setCaption } = ctx;
+
+      // L2 Section Header
+      const title = DiagramKit.createText(layers.ui, {
+        x: 640, y: 58, text: 'Data Hazard: Read-After-Write (RAW)', cls: 'text-l2', opacity: 0
+      });
+
+      // 38/62 Vertical Dashed Split Divider (x = 486)
+      const divider = DiagramKit.createLine(layers.bg, {
+        x1: 486, y1: 112, x2: 486, y2: 660, cls: 'divider-dashed', opacity: 0
+      });
+
+      // LEFT ZONE (38%): Logical Assembly Instructions
+      const codeHeader = DiagramKit.createText(layers.main, {
+        x: 265, y: 150, text: 'Program Order', cls: 'text-l3', opacity: 0
+      });
+      const inst1 = DiagramKit.createPill(layers.main, {
+        x: 80, y: 205, w: 370, h: 64, label: 'I1: ADD R1, R2, R3', role: 'primary', opacity: 0
+      });
+      const inst2 = DiagramKit.createPill(layers.main, {
+        x: 80, y: 315, w: 370, h: 64, label: 'I2: SUB R4, R1, R5', role: 'secondary', opacity: 0
+      });
+
+      // Dependency arrow linking R1 write -> R1 read
+      const depPath = DiagramKit.createPath(layers.fx, {
+        d: 'M 205 269 L 205 315', stroke: 'var(--role-system-stroke)',
+        strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)'
+      });
+      const depLabel = DiagramKit.createText(layers.fx, {
+        x: 288, y: 294, text: 'depends on R1', cls: 'text-l4', fill: 'var(--role-title-gold)', opacity: 0
+      });
+
+      // RIGHT ZONE (62%): 5-Stage Pipeline + Register File Column
+      const stages = ['IF', 'ID', 'EX', 'MEM', 'WB'];
+      const stageBoxes = stages.map((st, i) =>
+        DiagramKit.createRectBox(layers.main, {
+          x: 525 + i * 136, y: 185, w: 118, h: 72, label: st, role: 'system', rx: 8, opacity: 0
+        })
+      );
+
+      // Register File Memory Column below pipeline
+      const regCol = DiagramKit.createMemoryColumn(layers.main, {
+        x: 760, y: 390, w: 190, h: 210, title: 'Register File',
+        segments: [
+          { label: 'R1 = 10 (OLD)', height: 70, role: 'surface' },
+          { label: 'R2 = 25',       height: 70, role: 'surface' },
+          { label: 'R3 = 15',       height: 70, role: 'surface' }
+        ],
+        opacity: 0
+      });
+
+      // Moving Instruction Tokens inside Pipeline
+      const tok1 = DiagramKit.createPill(layers.fx, {
+        x: 540, y: 278, w: 88, h: 38, label: 'I1', role: 'primary', opacity: 0
+      });
+      const tok2 = DiagramKit.createPill(layers.fx, {
+        x: 540, y: 278, w: 88, h: 38, label: 'I2', role: 'secondary', opacity: 0
+      });
+
+      // Stale Read Arrow from Register File R1 up to ID stage (where I2 decodes)
+      const readPath = DiagramKit.createPath(layers.fx, {
+        d: 'M 760 425 L 720 425 L 720 318', stroke: 'var(--role-primary-stroke)',
+        strokeWidth: 2.5, markerEnd: 'url(#arrow-red)'
+      });
+
+      // Thought Bubble showing I2's broken assumption
+      const thought = DiagramKit.createThoughtBubble(layers.fx, {
+        x: 615, y: 495, text: 'Reads R1=10 (Expected 40!)', tint: 'primary', opacity: 0
+      });
+
+      // Focus Highlight Box around I1 still in EX (not WB yet)
+      const hazardBox = DiagramKit.createFocusBox(layers.fx, {
+        x: 787, y: 175, w: 138, h: 152, color: 'var(--role-primary-stroke)'
+      });
+
+      return {
+        cues: [
+          { at: 0, duration: 0, onStart: () => setCaption('Watch what happens when two back-to-back instructions share register R1.') },
+          AnimOps.fadeElement(title, 0, 1, 0, 350),
+          AnimOps.fadeElement(divider, 0, 1, 200, 400),
+          AnimOps.fadeElement(codeHeader, 0, 1, 300, 350),
+          AnimOps.fadeElement(inst1, 0, 1, 500, 350),
+          AnimOps.fadeElement(inst2, 0, 1, 800, 350),
+          AnimOps.drawLine(depPath, 1200, 500, { labelEl: depLabel }),
+
+          // Reveal right-side physical pipeline & register file progressively
+          { at: 2000, duration: 0, onStart: () => setCaption('I1 calculates the new R1 = 40 in EX, but does not save it until Write-Back (WB).') },
+          ...stageBoxes.map((box, i) => AnimOps.fadeElement(box, 0, 1, 2000 + i * 120, 350)),
+          AnimOps.fadeElement(regCol.group, 0, 1, 2700, 400),
+
+          // Cycle 1 -> 2 -> 3 synchronized token advance
+          AnimOps.fadeElement(tok1, 0, 1, 3400, 300),
+          AnimOps.moveObject(tok1, { x: 0, y: 0 }, { x: 136, y: 0 }, 3900, 650, EASING.camera),
+          AnimOps.fadeElement(tok2, 0, 1, 4100, 300),
+
+          // Cycle 3: I1 enters EX while I2 enters ID (the exact collision cycle)
+          { at: 4800, duration: 0, onStart: () => setCaption('On Cycle 3, I1 is still in EX while I2 enters ID to read R1 from the Register File.') },
+          AnimOps.moveObject(tok1, { x: 136, y: 0 }, { x: 272, y: 0 }, 4800, 750, EASING.camera),
+          AnimOps.moveObject(tok2, { x: 0, y: 0 }, { x: 136, y: 0 }, 4800, 750, EASING.camera),
+
+          // Failure-First visual proof: I2 pulls stale R1 = 10
+          { at: 6000, duration: 0, onStart: () => setCaption('Because I1 has not reached WB yet, I2 reads the stale value 10 instead of 40—corrupting the result.') },
+          AnimOps.drawLine(hazardBox, 6000, 500),
+          AnimOps.drawLine(readPath, 6600, 600),
+          AnimOps.fadeElement(thought, 0, 1, 7300, 400)
+          // 7700ms -> 13000ms: Clean comprehension hold (zero idle motion)
+        ]
+      };
+    }
+  };
+}
+
+
+---
+
+### `examples/example-animation-workflow.md`
+
+```markdown
+# Example End-to-End Agent Workflow
+
+This trace demonstrates how an AI agent executes the **Mandatory 11-Step Workflow** upon receiving a brand-new user prompt.
+
+## Incoming User Request
+> *"Create an educational animation explaining Hash Table Collision Resolution (Chaining vs. Open Addressing) for undergraduate CS students."*
+
+## Agent Execution Trace
+
+1. **Step 1 — Understand Topic:** Core mechanism is mapping unbounded keys into fixed array slots via $h(k) = k \bmod m$; central problem is two distinct keys hashing to the same slot; central trade-off is pointer-chasing linked lists vs. contiguous cache-friendly probing (clustering).
+2. **Step 2 — Audience & Level:** Undergraduate CS, Intermediate depth, English, concrete numeric keys (`12, 22, 32` with $m = 10$).
+3. **Step 3 — Atomic Concept Breakdown:**
+   - Scene 1: Concrete Hook (O(1) dictionary lookup vs. slow linear array scan).
+   - Scene 2: Progressive Assembly (Hash function box + fixed vertical bucket column `0..9` + curly brace).
+   - Scene 3: Failure-First Collision (`insert(22)` overwrites `12` at slot `2` → data loss).
+   - Scene 4: Taxonomy Split (50/50 split: `Separate Chaining` vs. `Open Addressing` iconic glyphs).
+   - Scene 5: Dual-View Chaining (Left: logical key insertion; Right: bucket column + dynamic heap linked-list nodes).
+   - Scene 6: Spatial Morph to Open Addressing (Horizontal contiguous cell strip showing Linear Probing & Primary Clustering).
+   - Scene 7: Quantitative Comparison (33/67 Icon + Sequence/Step comparison of Cache Misses & Probe Counts).
+4. **Step 4 — Map to 6-Pillar Pedagogy:** Hook (S1) → Layering (S2) → Failure-First Overwrite (S3) → Dual-View Heap vs. Array (S5–S6) → Real-World Engine Callout (Python `dict` vs. Java `HashMap`) → Quantitative Proof (S7).
+5. **Step 5 — Populate Storyboard:** Assign semantic colors once: Crimson Red = Key A (`12`), Slate Blue = Colliding Key B (`22`), Amber Gold = Hash Function $h(k)$ & probe arrows, Olive Green = Available/Resolved slot.
+6. **Step 6 — Choose Visual Demonstrations:** Vertical bucket column with curly braces for address ranges; horizontal contiguous byte/slot array with yellow span brackets showing primary clustering; pastel thought bubble (`Slot 2 taken → try 3`).
+7. **Step 7 — Bind Visual Design System:** Pure `#000000` canvas, `#1d1d1d` empty slots, `0px` array cell radius, `8px` hash-function pill, `JetBrains Mono` 4-tier typography.
+8. **Step 8 — Choreograph Timing:** `350ms` slot fades, `600ms` hash arrow stroke-traces with synced `h(22) = 2` clip-reveal, `900ms` 38/62 camera reframe, `2.5s` stillness holds after collision & cluster reveals.
+9. **Step 9 — Generate Code:** Emit `index.html`, `style.css`, and `script.js` using `TimelineEngine`, `StageCamera`, `AnimOps`, and `DiagramKit` with full playback controls.
+10. **Step 10 — Test & Refine:** Verify every `path.getTotalLength()` call happens after DOM insertion; verify `viewBox` resets cleanly on `prevScene`/`nextScene`; verify zero text overlap on `1280×720` and scaled `768px` tablet viewports.
+11. **Step 11 — Run 12-Point QA Checklist:** Confirm color roles never drift between Chaining and Probing, confirm zero decorative loops, confirm mathematical accuracy of all hash indices, and deliver complete files + run instructions.
+
+
+5. Installation Instructions
+
+This skill conforms to the open Agent Skills specification (SKILL.md + references/ + templates/ + examples/) and works across compatible coding agents (Antigravity, Claude Code, Cursor, Windsurf, Codex CLI, and custom agent harnesses).
+
+Step 1: Create the Skill Directory
+
+Place the educational-animation-skill/ folder into your agent's global or project-local skills directory:
+
+Environment Recommended Path
+Project-Local (Portable / Git-Tracked) <project-root>/.agent/skills/educational-animation-skill/ (or .claude/skills/educational-animation-skill/)
+User-Global (Available in All Projects) ~/.agent/skills/educational-animation-skill/ (Windows: C:\Users\<You>\.agent\skills\educational-animation-skill\)
+
+Step 2: Populate Files
+
+Copy each markdown file delivered above into its exact relative path:
+
+educational-animation-skill/
+├── SKILL.md
+├── references/
+│   ├── visual-design-system.md
+│   ├── animation-rules.md
+│   ├── explanation-methodology.md
+│   ├── scene-composition.md
+│   └── technical-guidelines.md
+├── templates/
+│   ├── storyboard-template.md
+│   ├── scene-template.md
+│   └── project-structure.md
+└── examples/
+    ├── example-scene.md
+    └── example-animation-workflow.md
+
+Step 3: Verify Discovery
+
+Start a fresh agent session in your workspace and ask: "List available skills and confirm educational-animation-skill is indexed." Ensure the agent reads the YAML frontmatter in SKILL.md.
+
+
+6. Activation & Usage Instructions
+
+Automatic Activation
+
+The YAML description in SKILL.md triggers automatically whenever you ask the agent to storyboard, design, or build a browser-based educational animation or visual explainer.
+
+Prompt Patterns
+
+1. Creating a Full Educational Animation on a New Topic
+
+Using educational-animation-skill, build a complete browser-native educational animation for:
+- Topic: [e.g., Virtual Memory & Paging]
+- Target Audience: [e.g., Undergraduate CS / GATE aspirants]
+- Depth: [Intermediate]
+- Language: [English]
+- Output format: [Modular (index.html, style.css, script.js) OR Single-file HTML]
+
+2. Generating Only the Storyboard First (Recommended for Complex Topics)
+
+Using educational-animation-skill, produce Steps 1–6 (storyboard + visual role mapping)
+for [Topic] before generating any code.
+
+3. Editing or Extending an Existing Animation
+
+Using educational-animation-skill, update Scene 4 in our [Topic] animation to add a
+cache-miss branch without altering the visual design system or other scenes.
+
+4. Adapting to a Non-CS Subject
+
+Using educational-animation-skill, create an animation explaining Fourier Transform
+(Time Domain vs. Frequency Domain) using the 38/62 dual-view mental model.
+
+
+7. Verification Test Case (Completely Different Educational Topic)
+
+To verify that the skill transfers the extracted animation DNA and teaching DNA cleanly onto a completely new subject, below is a complete skill execution for Virtual Memory & Paging (Address Translation, Page Faults & TLB) — Undergraduate CS / Intermediate / English.
+
+Phase A: Storyboard & Color-Role Mapping (Steps 1–6)
+
+Semantic Color-Role Assignment (Locked Across All 6 Scenes):Crimson Red (--role-primary): Process P1 & its Virtual Address Space / Page Fault trap alert.
+Slate Blue (--role-secondary): Process P2 & Page Table entries.
+Amber Gold (--role-system / --role-title-gold): MMU (Memory Management Unit), OS Kernel, TLB cache, section anchors, translation arrows.
+Olive Green (--role-tertiary): TLB Hit fast path & valid bit V = 1.
+Indigo + Magenta → Violet (--role-blend-*): P1 physical frames (#3E3BB8), P2 physical frames (#A4249C), Shared library frame (#5D2EA6).
+Burnt Orange (--role-accent-orange): Page Number (p) vs. Offset (d) bit brackets & Disk swap storage.
+
+# Scene ID Title Pillar Layout Archetype Duration Transition
+1 s01-hook The Illusion of Infinite Contiguous RAM Concrete Hook Center Stage 9.5s fade
+2 s02-fragmentation Why Contiguous Allocation Breaks Failure-First Break Swimlane 11.5s fade
+3 s03-paging-dual Paging: Virtual View vs. Physical Frames Dual-View Mental Model 38/62 Dual-View 13.5s morph
+4 s04-addr-split Dissecting a Virtual Address (p + d) Progressive Micro-Zoom Center Stage (Byte/Bit Strip) 12.0s flipY
+5 s05-page-fault Page Faults & Demand Paging Failure-First + Recovery Swimlane 12.5s fade
+6 s06-tlb-proof Page Table Walk vs. TLB Hit Quantitative Visual Proof 33/67 Icon + Sequence 13.5s fade
+
+
+Phase B: Complete Runnable Implementation (Steps 7–11)
+
+Save the three files below (index.html, style.css, script.js) in one folder and open index.html directly in any modern browser.
+
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Memory &amp; Paging — Educational Animation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="studio-shell">
+    <header class="top-bar">
+      <div class="brand-tag">VIRTUAL MEMORY &amp; PAGING</div>
+      <div class="scene-meta">
+        <span id="scene-counter">Scene 1 / 6</span>
+        <span class="dot">•</span>
+        <span id="scene-title-label">1. The Illusion of Contiguous RAM</span>
+      </div>
+    </header>
+
+    <section class="stage-perspective" id="stage-perspective">
+      <div class="stage-frame" id="stage-frame">
+        <svg id="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-label="Educational animation stage">
+          <defs>
+            <marker id="arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ffffff" />
+            </marker>
+            <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e2a829" />
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d93838" />
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6e8fb8" />
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8dc63f" />
+            </marker>
+
+            <linearGradient id="swim-primary" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(185, 28, 28, 0.24)" />
+              <stop offset="100%" stop-color="rgba(185, 28, 28, 0.02)" />
+            </linearGradient>
+            <linearGradient id="swim-secondary" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(74, 120, 180, 0.22)" />
+              <stop offset="100%" stop-color="rgba(74, 120, 180, 0.02)" />
+            </linearGradient>
+            <linearGradient id="swim-system" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(175, 125, 15, 0.28)" />
+              <stop offset="100%" stop-color="rgba(175, 125, 15, 0.02)" />
+            </linearGradient>
+          </defs>
+
+          <g id="layer-bg"></g>
+          <g id="layer-main"></g>
+          <g id="layer-fx"></g>
+          <g id="layer-ui"></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="caption-bar" aria-live="polite">
+      <p id="caption-text">Press Play to start the animation.</p>
+    </section>
+
+    <footer class="controls-bar">
+      <div class="btn-group">
+        <button id="btn-prev" type="button" title="Previous Scene (Left Arrow)">◀ Prev</button>
+        <button id="btn-play" type="button" class="btn-accent" title="Play / Pause (Space)">▶ Play</button>
+        <button id="btn-restart" type="button" title="Restart Scene (R)">↺ Restart</button>
+        <button id="btn-next" type="button" title="Next Scene (Right Arrow)">Next ▶</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span id="time-readout">00.0s / 09.5s</span>
+      </div>
+
+      <select id="scene-select" aria-label="Jump to scene"></select>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+style.css
+
+:root {
+  /* Fixed Visual Design System Tokens */
+  --bg-canvas: #000000;
+  --bg-shell: #0a0a0a;
+  --bg-surface: #1d1d1d;
+  --bg-surface-border: #ffffff;
+  --divider-muted: #555555;
+
+  --text-primary: #ffffff;
+  --text-secondary: #cfcfcf;
+  --text-muted: #8a8a8a;
+
+  --role-primary-stroke: #d93838;
+  --role-primary-fill: rgba(185, 28, 28, 0.24);
+
+  --role-secondary-stroke: #6e8fb8;
+  --role-secondary-fill: rgba(74, 120, 180, 0.22);
+
+  --role-system-stroke: #e2a829;
+  --role-system-fill: rgba(175, 125, 15, 0.28);
+  --role-title-gold: #f5a623;
+
+  --role-tertiary-stroke: #8dc63f;
+  --role-tertiary-fill: rgba(110, 165, 45, 0.20);
+
+  --role-blend-a: #3e3bb8;
+  --role-blend-b: #a4249c;
+  --role-blend-overlap: #5d2ea6;
+
+  --role-accent-orange: #d96b27;
+  --role-container-teal: #0b465a;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Courier New', monospace;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-shell);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.studio-shell {
+  width: min(100%, 1180px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.brand-tag {
+  color: var(--role-title-gold);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.scene-meta {
+  color: var(--text-secondary);
+  display: flex;
+  gap: 8px;
+}
+
+.stage-perspective {
+  width: 100%;
+  perspective: 1400px;
+}
+
+.stage-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-canvas);
+  border: 1px solid #2b2b2b;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 350ms ease-in-out, opacity 350ms ease-out;
+}
+
+.stage-frame.flip-out {
+  transform: rotateY(90deg);
+}
+
+.stage-frame.flip-in-start {
+  transform: rotateY(-90deg);
+  transition: none;
+}
+
+.stage-frame.fade-out {
+  opacity: 0;
+}
+
+#stage-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+/* 4-Tier SVG Typography Hierarchy */
+.text-l1 {
+  font-family: var(--font-mono);
+  font-size: 50px;
+  font-weight: 700;
+  fill: var(--role-title-gold);
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.04em;
+}
+
+.text-l2 {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 600;
+  fill: var(--text-primary);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.text-l3 {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  fill: var(--text-primary);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.text-l4 {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 400;
+  fill: var(--text-secondary);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.divider-dashed {
+  stroke: var(--divider-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 8;
+}
+
+/* Dedicated Narration Caption Bar */
+.caption-bar {
+  background: #111111;
+  border: 1px solid #262626;
+  padding: 12px 18px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#caption-text {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+/* Studio Controls HUD */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: #111111;
+  border: 1px solid #262626;
+  padding: 10px 14px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+button,
+select {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid #3c3c3c;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover,
+select:hover {
+  border-color: var(--text-primary);
+}
+
+.btn-accent {
+  border-color: var(--role-system-stroke);
+  background: var(--role-system-fill);
+}
+
+.progress-wrap {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: #262626;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--role-system-stroke);
+}
+
+#time-readout {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  min-width: 112px;
+  text-align: right;
+}
+
+script.js
+
+(() => {
+  'use strict';
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const ROLES = {
+    primary:   { stroke: '#d93838', fill: 'rgba(185, 28, 28, 0.24)' },
+    secondary: { stroke: '#6e8fb8', fill: 'rgba(74, 120, 180, 0.22)' },
+    system:    { stroke: '#e2a829', fill: 'rgba(175, 125, 15, 0.28)' },
+    tertiary:  { stroke: '#8dc63f', fill: 'rgba(110, 165, 45, 0.20)' },
+    blendA:    { stroke: '#ffffff', fill: '#3e3bb8' },
+    blendB:    { stroke: '#ffffff', fill: '#a4249c' },
+    overlap:   { stroke: '#ffffff', fill: '#5d2ea6' },
+    orange:    { stroke: '#d96b27', fill: 'rgba(217, 107, 39, 0.26)' },
+    surface:   { stroke: '#ffffff', fill: '#1d1d1d' },
+    free:      { stroke: '#555555', fill: '#141414' }
+  };
+
+  /* =====================================================================
+   * 1. EASING CURVES (Permanent Reference Motion Profile)
+   * ===================================================================== */
+  const EASING = {
+    linear: (t) => t,
+    enter:  (t) => 1 - Math.pow(1 - t, 3.2),                // cubic-bezier(0.22, 1, 0.36, 1)
+    camera: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+  };
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  /* =====================================================================
+   * 2. REUSABLE DIAGRAM COMPONENT FACTORY (DiagramKit)
+   * ===================================================================== */
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  const DiagramKit = {
+    createText(parent, { x, y, text, cls = 'text-l4', fill, anchor, opacity = 1 }) {
+      const t = el('text', { x, y, class: cls, opacity }, parent);
+      if (fill) t.style.fill = fill;
+      if (anchor) t.style.textAnchor = anchor;
+      t.textContent = text;
+      return t;
+    },
+
+    createLine(parent, { x1, y1, x2, y2, cls, stroke, strokeWidth = 2, dash, opacity = 1 }) {
+      return el('line', {
+        x1, y1, x2, y2, class: cls, stroke,
+        'stroke-width': cls ? undefined : strokeWidth,
+        'stroke-dasharray': dash, opacity
+      }, parent);
+    },
+
+    createPath(parent, { d, stroke = '#ffffff', strokeWidth = 2, fill = 'none', dash, markerEnd, opacity = 1 }) {
+      return el('path', {
+        d, stroke, 'stroke-width': strokeWidth, fill,
+        'stroke-dasharray': dash, 'marker-end': markerEnd, opacity
+      }, parent);
+    },
+
+    createNodeCircle(parent, { cx, cy, r = 46, label, role = 'primary', opacity = 1 }) {
+      const style = ROLES[role];
+      const g = el('g', { opacity }, parent);
+      el('circle', {
+        cx, cy, r, fill: style.fill, stroke: style.stroke, 'stroke-width': 2
+      }, g);
+      this.createText(g, { x: cx, y: cy, text: label, cls: 'text-l3' });
+      return g;
+    },
+
+    createRectBox(parent, { x, y, w, h, label = '', sublabel = '', role = 'surface', rx = 0, strokeWidth = 2, opacity = 1 }) {
+      const style = ROLES[role];
+      const g = el('g', { opacity }, parent);
+      const rect = el('rect', {
+        x, y, width: w, height: h, rx, ry: rx,
+        fill: style.fill, stroke: style.stroke, 'stroke-width': strokeWidth
+      }, g);
+      let textEl = null;
+      if (label) {
+        textEl = this.createText(g, {
+          x: x + w / 2, y: sublabel ? y + h / 2 - 10 : y + h / 2,
+          text: label, cls: h < 42 ? 'text-l4' : 'text-l3'
+        });
+      }
+      if (sublabel) {
+        this.createText(g, { x: x + w / 2, y: y + h / 2 + 13, text: sublabel, cls: 'text-l4' });
+      }
+      return { group: g, rect, textEl };
+    },
+
+    createMemoryColumn(parent, { x, y, w, title, segments, opacity = 1 }) {
+      const g = el('g', { opacity }, parent);
+      if (title) {
+        this.createText(g, { x: x + w / 2, y: y - 24, text: title, cls: 'text-l3' });
+      }
+      let curY = y;
+      const segRefs = [];
+      for (const seg of segments) {
+        const box = this.createRectBox(g, {
+          x, y: curY, w, h: seg.h, label: seg.label, sublabel: seg.sublabel || '',
+          role: seg.role || 'surface', rx: 0, strokeWidth: 2
+        });
+        segRefs.push({ ...box, y: curY, h: seg.h, midY: curY + seg.h / 2 });
+        curY += seg.h;
+      }
+      return { group: g, segments: segRefs, bottomY: curY };
+    },
+
+    createBrace(parent, { x, y1, y2, label = '', side = 'right', color = '#ffffff', opacity = 1 }) {
+      const g = el('g', { opacity }, parent);
+      const dir = side === 'right' ? 1 : -1;
+      const buildD = (a, b) => {
+        const mid = (a + b) / 2;
+        const w = 14 * dir;
+        return `M ${x} ${a} C ${x + w} ${a}, ${x + w * 0.4} ${mid}, ${x + w} ${mid} ` +
+               `C ${x + w * 0.4} ${mid}, ${x + w} ${b}, ${x} ${b}`;
+      };
+      const path = el('path', { d: buildD(y1, y2), fill: 'none', stroke: color, 'stroke-width': 1.5 }, g);
+      const text = label ? this.createText(g, {
+        x: x + (side === 'right' ? 24 : -24), y: (y1 + y2) / 2, text: label,
+        cls: 'text-l4', fill: color, anchor: side === 'right' ? 'start' : 'end'
+      }) : null;
+      return {
+        group: g, path, text,
+        update(newY1, newY2) {
+          path.setAttribute('d', buildD(newY1, newY2));
+          if (text) text.setAttribute('y', String((newY1 + newY2) / 2));
+        }
+      };
+    },
+
+    createSwimlane(parent, { x1, x2, y, h, role = 'primary', opacity = 1 }) {
+      return el('rect', {
+        x: x1, y, width: x2 - x1, height: h,
+        fill: `url(#swim-${role})`, opacity
+      }, parent);
+    },
+
+    createCellArray(parent, { x, y, cellW, cellH, cells, opacity = 1 }) {
+      const g = el('g', { opacity }, parent);
+      const refs = [];
+      cells.forEach((cell, i) => {
+        const cx = x + i * cellW;
+        const box = this.createRectBox(g, {
+          x: cx, y, w: cellW, h: cellH, label: cell.text,
+          role: cell.role || 'surface', rx: 0, strokeWidth: 2
+        });
+        refs.push({ ...box, x: cx, midX: cx + cellW / 2 });
+      });
+      return { group: g, cells: refs };
+    },
+
+    createUnderBracket(parent, { x1, x2, y, label, color = '#e2a829', opacity = 1 }) {
+      const g = el('g', { opacity }, parent);
+      const mid = (x1 + x2) / 2;
+      const d = `M ${x1} ${y} L ${x1} ${y + 16} L ${x2} ${y + 16} L ${x2} ${y} M ${mid} ${y + 16} L ${mid} ${y + 30}`;
+      const path = el('path', { d, fill: 'none', stroke: color, 'stroke-width': 2 }, g);
+      const text = this.createText(g, { x: mid, y: y + 48, text: label, cls: 'text-l4', fill: color });
+      return { group: g, path, text };
+    },
+
+    createThoughtBubble(parent, { x, y, w = 250, h = 48, text, role = 'primary', opacity = 1 }) {
+      const style = ROLES[role];
+      const g = el('g', { opacity }, parent);
+      el('rect', {
+        x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 18, ry: 18,
+        fill: style.fill, stroke: style.stroke, 'stroke-width': 1.5
+      }, g);
+      this.createText(g, { x, y, text, cls: 'text-l4', fill: '#ffffff' });
+      return g;
+    },
+
+    createSequenceDiagram(parent, { actors, x, y, w, h, opacity = 1 }) {
+      const g = el('g', { opacity }, parent);
+      const colSpan = w / actors.length;
+      const xs = actors.map((_, i) => x + colSpan * (i + 0.5));
+      actors.forEach((act, i) => {
+        this.createRectBox(g, {
+          x: xs[i] - 66, y, w: 132, h: 46, label: act.label, role: act.role, rx: 8
+        });
+        this.createLine(g, {
+          x1: xs[i], y1: y + 46, x2: xs[i], y2: y + h,
+          stroke: '#ffffff', strokeWidth: 1.5, dash: '6 6', opacity: 0.7
+        });
+      });
+      return { group: g, xs };
+    }
+  };
+
+  /* =====================================================================
+   * 3. REUSABLE ANIMATION PRIMITIVES (AnimOps)
+   * ===================================================================== */
+  const AnimOps = {
+    fadeElement(target, from, to, at, duration = 350, easing = EASING.enter) {
+      return {
+        at, duration, easing,
+        onStart: () => target.setAttribute('opacity', String(from)),
+        onUpdate: (t) => target.setAttribute('opacity', String(lerp(from, to, t))),
+        onComplete: () => target.setAttribute('opacity', String(to))
+      };
+    },
+
+    crossFadeText(oldEl, newEl, at, duration = 350) {
+      return {
+        at, duration, easing: EASING.enter,
+        onUpdate: (t) => {
+          oldEl.setAttribute('opacity', String(1 - t));
+          newEl.setAttribute('opacity', String(t));
+        },
+        onComplete: () => {
+          oldEl.setAttribute('opacity', '0');
+          newEl.setAttribute('opacity', '1');
+        }
+      };
+    },
+
+    drawLine(pathEl, at, duration = 600, opts = {}) {
+      let totalLen = 0;
+      const { labelEl, keepDash } = opts;
+      return {
+        at, duration, easing: EASING.enter,
+        onStart: () => {
+          totalLen = pathEl.getTotalLength();
+          pathEl.setAttribute('opacity', '1');
+          pathEl.style.strokeDasharray = `${totalLen} ${totalLen}`;
+          pathEl.style.strokeDashoffset = `${totalLen}`;
+          if (labelEl) {
+            labelEl.setAttribute('opacity', '1');
+            labelEl.style.clipPath = 'inset(0 100% 0 0)';
+          }
+        },
+        onUpdate: (t) => {
+          pathEl.style.strokeDashoffset = `${totalLen * (1 - t)}`;
+          if (labelEl) labelEl.style.clipPath = `inset(0 ${(1 - t) * 100}% 0 0)`;
+        },
+        onComplete: () => {
+          pathEl.style.strokeDashoffset = '0';
+          if (keepDash) pathEl.style.strokeDasharray = keepDash;
+          else pathEl.style.strokeDasharray = 'none';
+          if (labelEl) labelEl.style.clipPath = 'inset(0 0% 0 0)';
+        }
+      };
+    },
+
+    moveObject(target, from, to, at, duration = 800, easing = EASING.camera) {
+      return {
+        at, duration, easing,
+        onUpdate: (t) => {
+          const x = lerp(from.x, to.x, t);
+          const y = lerp(from.y, to.y, t);
+          const s = lerp(from.scale ?? 1, to.scale ?? 1, t);
+          target.setAttribute('transform', `translate(${x}, ${y}) scale(${s})`);
+        }
+      };
+    },
+
+    moveAlongPath(tokenEl, pathEl, at, duration = 750, opts = {}) {
+      let totalLen = 0;
+      return {
+        at, duration, easing: EASING.camera,
+        onStart: () => {
+          totalLen = pathEl.getTotalLength();
+          tokenEl.setAttribute('opacity', '1');
+        },
+        onUpdate: (t) => {
+          const pt = pathEl.getPointAtLength(t * totalLen);
+          tokenEl.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+        },
+        onComplete: () => {
+          if (opts.onArrive) opts.onArrive();
+        }
+      };
+    },
+
+    morphRect(rectEl, fromBox, toBox, at, duration = 850, onTick = null) {
+      return {
+        at, duration, easing: EASING.camera,
+        onUpdate: (t) => {
+          const box = {
+            x: lerp(fromBox.x, toBox.x, t),
+            y: lerp(fromBox.y, toBox.y, t),
+            w: lerp(fromBox.w, toBox.w, t),
+            h: lerp(fromBox.h, toBox.h, t)
+          };
+          rectEl.setAttribute('x', String(box.x));
+          rectEl.setAttribute('y', String(box.y));
+          rectEl.setAttribute('width', String(box.w));
+          rectEl.setAttribute('height', String(box.h));
+          if (onTick) onTick(box);
+        }
+      };
+    },
+
+    cameraFocus(svgEl, fromVB, toVB, at, duration = 900) {
+      return {
+        at, duration, easing: EASING.camera,
+        onUpdate: (t) => {
+          const vb = [0, 1, 2, 3].map((i) => lerp(fromVB[i], toVB[i], t)).join(' ');
+          svgEl.setAttribute('viewBox', vb);
+        }
+      };
+    }
+  };
+
+  /* =====================================================================
+   * 4. TOPIC SCENES: VIRTUAL MEMORY & PAGING (6 SCENES)
+   * ===================================================================== */
+  const SCENES = [
+    // SCENE 1: CONCRETE HOOK
+    {
+      id: 's01-hook',
+      title: '1. The Illusion of Contiguous RAM',
+      duration: 9500,
+      transition: 'fade',
+      setup({ layers, setCaption }) {
+        const title = DiagramKit.createText(layers.ui, { x: 640, y: 66, text: 'VIRTUAL MEMORY', cls: 'text-l1', opacity: 0 });
+        const p1 = DiagramKit.createNodeCircle(layers.main, { cx: 290, cy: 380, r: 52, label: 'P1', role: 'primary', opacity: 0 });
+        const p2 = DiagramKit.createNodeCircle(layers.main, { cx: 990, cy: 380, r: 52, label: 'P2', role: 'secondary', opacity: 0 });
+
+        const v1 = DiagramKit.createMemoryColumn(layers.main, {
+          x: 410, y: 205, w: 180, title: 'P1 View (0..4GB)',
+          segments: [
+            { label: 'TEXT', h: 75, role: 'orange' },
+            { label: 'HEAP', h: 95, role: 'primary' },
+            { label: 'FREE', h: 100, role: 'free' },
+            { label: 'STACK', h: 75, role: 'primary' }
+          ], opacity: 0
+        });
+
+        const v2 = DiagramKit.createMemoryColumn(layers.main, {
+          x: 690, y: 205, w: 180, title: 'P2 View (0..4GB)',
+          segments: [
+            { label: 'TEXT', h: 75, role: 'orange' },
+            { label: 'HEAP', h: 95, role: 'secondary' },
+            { label: 'FREE', h: 100, role: 'free' },
+            { label: 'STACK', h: 75, role: 'secondary' }
+          ], opacity: 0
+        });
+
+        const focus = DiagramKit.createPath(layers.fx, {
+          d: 'M 398 168 L 882 168 L 882 565 L 398 565 Z',
+          stroke: '#e2a829', strokeWidth: 2.5, opacity: 0
+        });
+        const note = DiagramKit.createText(layers.fx, {
+          x: 640, y: 615, text: 'Both processes believe they own address 0x0000 to 0xFFFF',
+          cls: 'text-l4', fill: '#f5a623', opacity: 0
+        });
+
+        return {
+          cues: [
+            { at: 0, duration: 0, onStart: () => setCaption('Every running program thinks it owns one clean, private, contiguous block of RAM.') },
+            AnimOps.fadeElement(title, 0, 1, 0, 400),
+            AnimOps.fadeElement(p1, 0, 1, 500, 350),
+            AnimOps.fadeElement(v1.group, 0, 1, 900, 450),
+            { at: 2400, duration: 0, onStart: () => setCaption('Even when P2 launches beside it, P2 sees the exact same address range starting at zero.') },
+            AnimOps.fadeElement(p2, 0, 1, 2400, 350),
+            AnimOps.fadeElement(v2.group, 0, 1, 2800, 450),
+            { at: 4600, duration: 0, onStart: () => setCaption('Yet both live inside the same finite physical RAM chip. How does the OS pull off this illusion?') },
+            AnimOps.drawLine(focus, 4600, 650),
+            AnimOps.fadeElement(note, 0, 1, 5300, 400)
+          ]
+        };
+      }
+    },
+
+    // SCENE 2: FAILURE-FIRST (EXTERNAL FRAGMENTATION)
+    {
+      id: 's02-fragmentation',
+      title: '2. Failure-First: External Fragmentation',
+      duration: 11500,
+      transition: 'fade',
+      setup({ layers, setCaption }) {
+        const title = DiagramKit.createText(layers.ui, { x: 640, y: 60, text: 'Why Contiguous Allocation Fails', cls: 'text-l2', opacity: 0 });
+        const p3 = DiagramKit.createNodeCircle(layers.main, { cx: 170, cy: 380, r: 50, label: 'P3', role: 'tertiary', opacity: 0 });
+        const reqLabel = DiagramKit.createText(layers.main, { x: 170, y: 455, text: 'Needs 4 MB contiguous', cls: 'text-l4', fill: '#8dc63f', opacity: 0 });
+
+        const osPill = DiagramKit.createRectBox(layers.main, {
+          x: 370, y: 230, w: 92, h: 310, label: 'OS', role: 'orange', rx: 8, opacity: 0
+        });
+
+        const ram = DiagramKit.createMemoryColumn(layers.main, {
+          x: 680, y: 175, w: 220, title: 'Physical RAM (10 MB)',
+          segments: [
+            { label: 'P1 (3 MB)', h: 120, role: 'blendA' },
+            { label: 'FREE (2 MB)', h: 80, role: 'free' },
+            { label: 'P2 (3 MB)', h: 120, role: 'blendB' },
+            { label: 'FREE (2 MB)', h: 80, role: 'free' }
+          ], opacity: 0
+        });
+
+        const b1 = DiagramKit.createBrace(layers.fx, { x: 915, y1: 295, y2: 375, label: '2 MB hole', color: '#e2a829', opacity: 0 });
+        const b2 = DiagramKit.createBrace(layers.fx, { x: 915, y1: 495, y2: 575, label: '2 MB hole', color: '#e2a829', opacity: 0 });
+
+        const tryArrow = DiagramKit.createPath(layers.fx, {
+          d: 'M 225 380 L 366 380', stroke: '#8dc63f', strokeWidth: 2.5, markerEnd: 'url(#arrow-green)', opacity: 0
+        });
+        const rejectBubble = DiagramKit.createThoughtBubble(layers.fx, {
+          x: 560, y: 625, w: 460, h: 50, text: 'ALLOCATION FAILED: 4 MB free total, 0 contiguous!', role: 'primary', opacity: 0
+        });
+
+        return {
+          cues: [
+            { at: 0, duration: 0, onStart: () => setCaption('If the OS places every process in one unbroken chunk of physical RAM, holes form over time.') },
+            AnimOps.fadeElement(title, 0, 1, 0, 350),
+            AnimOps.fadeElement(ram.group, 0, 1, 400, 450),
+            AnimOps.fadeElement(osPill.group, 0, 1, 900, 350),
+            { at: 2200, duration: 0, onStart: () => setCaption('Two separate 2 MB holes exist—4 MB of free RAM in total.') },
+            AnimOps.fadeElement(b1.group, 0, 1, 2200, 400),
+            AnimOps.fadeElement(b2.group, 0, 1, 2600, 400),
+            { at: 4200, duration: 0, onStart: () => setCaption('Now P3 arrives asking for 4 MB of contiguous memory.') },
+            AnimOps.fadeElement(p3, 0, 1, 4200, 350),
+            AnimOps.fadeElement(reqLabel, 0, 1, 4500, 350),
+            AnimOps.drawLine(tryArrow, 5200, 550),
+            { at: 6300, duration: 0, onStart: () => setCaption('Even though 4 MB is free, neither hole fits P3. External fragmentation blocks the load.') },
+            AnimOps.fadeElement(rejectBubble, 0, 1, 6400, 400),
+            AnimOps.fadeElement(p3, 1, 0.25, 7000, 400)
+          ]
+        };
+      }
+    },
+
+    // SCENE 3: 38/62 DUAL-VIEW MENTAL MODEL (PAGING)
+    {
+      id: 's03-paging-dual',
+      title: '3. Paging: Virtual View vs. Physical Frames',
+      duration: 13500,
+      transition: 'fade',
+      setup({ layers, setCaption }) {
+        const title = DiagramKit.createText(layers.ui, { x: 640, y: 58, text: 'Paging: Decoupling Virtual from Physical', cls: 'text-l2', opacity: 0 });
+        const divider = DiagramKit.createLine(layers.bg, { x1: 486, y1: 112, x2: 486, y2: 660, cls: 'divider-dashed', opacity: 0 });
+
+        // Left 38%: Logical Contiguous Pages
+        const vMem = DiagramKit.createMemoryColumn(layers.main, {
+          x: 145, y: 195, w: 190, title: 'P1 Virtual Pages',
+          segments: [
+            { label: 'Page 0', h: 90, role: 'primary' },
+            { label: 'Page 1', h: 90, role: 'primary' },
+            { label: 'Page 2', h: 90, role: 'primary' },
+            { label: 'Page 3', h: 90, role: 'primary' }
+          ], opacity: 0
+        });
+
+        // Right 62%: Page Table + Scattered Physical Frames
+        const pTable = DiagramKit.createMemoryColumn(layers.main, {
+          x: 545, y: 235, w: 185, title: 'Page Table',
+          segments: [
+            { label: '0 → Frame 3', h: 66, role: 'secondary' },
+            { label: '1 → Frame 0', h: 66, role: 'secondary' },
+            { label: '2 → Frame 4', h: 66, role: 'secondary' },
+            { label: '3 → Frame 1', h: 66, role: 'secondary' }
+          ], opacity: 0
+        });
+
+        const phys = DiagramKit.createMemoryColumn(layers.main, {
+          x: 880, y: 175, w: 210, title: 'Physical Frames',
+          segments: [
+            { label: 'Frame 0 (P1-1)', h: 74, role: 'blendA' },
+            { label: 'Frame 1 (P1-3)', h: 74, role: 'blendA' },
+            { label: 'Frame 2 (P2-0)', h: 74, role: 'blendB' },
+            { label: 'Frame 3 (P1-0)', h: 74, role: 'blendA' },
+            { label: 'Frame 4 (P1-2)', h: 74, role: 'blendA' },
+            { label: 'Frame 5 (FREE)', h: 74, role: 'free' }
+          ], opacity: 0
+        });
+
+        const a0 = DiagramKit.createPath(layers.fx, { d: 'M 335 240 L 542 268', stroke: '#e2a829', strokeWidth: 2, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const b0 = DiagramKit.createPath(layers.fx, { d: 'M 730 268 C 805 268, 805 434, 876 434', stroke: '#e2a829', strokeWidth: 2.2, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const a1 = DiagramKit.createPath(layers.fx, { d: 'M 335 330 L 542 334', stroke: '#e2a829', strokeWidth: 2, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const b1 = DiagramKit.createPath(layers.fx, { d: 'M 730 334 C 805 334, 805 212, 876 212', stroke: '#e2a829', strokeWidth: 2.2, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+
+        const tok = el('circle', { cx: 0, cy: 0, r: 8, fill: '#f5a623', stroke: '#ffffff', 'stroke-width': 2, opacity: 0 }, layers.fx);
+        const brace = DiagramKit.createBrace(layers.fx, { x: 1104, y1: 175, y2: 619, label: 'Any frame fits!', color: '#8dc63f', opacity: 0 });
+
+        return {
+          cues: [
+            { at: 0, duration: 0, onStart: () => setCaption('Paging chops virtual memory into fixed-size Pages and physical RAM into equal-sized Frames.') },
+            AnimOps.fadeElement(title, 0, 1, 0, 350),
+            AnimOps.fadeElement(vMem.group, 0, 1, 400, 400),
+            AnimOps.fadeElement(divider, 0, 1, 1200, 400),
+            AnimOps.fadeElement(pTable.group, 0, 1, 1700, 450),
+            AnimOps.fadeElement(phys.group, 0, 1, 2200, 450),
+            { at: 3600, duration: 0, onStart: () => setCaption('P1 sees Pages 0–3 in order, while the Page Table maps Page 0 directly into Physical Frame 3.') },
+            AnimOps.drawLine(a0, 3600, 500),
+            AnimOps.drawLine(b0, 4200, 650),
+            AnimOps.moveAlongPath(tok, b0, 4900, 750),
+            { at: 6400, duration: 0, onStart: () => setCaption('Page 1 maps into Frame 0—even across non-adjacent RAM slots. Zero external fragmentation.') },
+            AnimOps.drawLine(a1, 6400, 500),
+            AnimOps.drawLine(b1, 7000, 650),
+            AnimOps.moveAlongPath(tok, b1, 7700, 750),
+            AnimOps.fadeElement(brace.group, 0, 1, 8800, 450)
+          ]
+        };
+      }
+    },
+
+    // SCENE 4: BIT-LEVEL ADDRESS DISSECTION
+    {
+      id: 's04-addr-split',
+      title: '4. Dissecting a Virtual Address (p + d)',
+      duration: 12000,
+      transition: 'flipY',
+      setup({ layers, setCaption }) {
+        const title = DiagramKit.createText(layers.ui, { x: 640, y: 60, text: 'Inside the MMU: Translating Virtual Bits', cls: 'text-l2', opacity: 0 });
+        const bits = [
+          { text: '0', role: 'orange' }, { text: '0', role: 'orange' },
+          { text: '1', role: 'orange' }, { text: '0', role: 'orange' },
+          { text: '1', role: 'blendA' }, { text: '0', role: 'blendA' },
+          { text: '1', role: 'blendA' }, { text: '1', role: 'blendA' },
+          { text: '0', role: 'blendA' }, { text: '1', role: 'blendA' },
+          { text: '0', role: 'blendA' }, { text: '0', role: 'blendA' }
+        ];
+        const strip = DiagramKit.createCellArray(layers.main, { x: 160, y: 215, cellW: 80, cellH: 72, cells: bits, opacity: 0 });
+        const vLabel = DiagramKit.createText(layers.main, { x: 640, y: 175, text: '12-bit Virtual Address', cls: 'text-l3', opacity: 0 });
+
+        const brP = DiagramKit.createUnderBracket(layers.fx, { x1: 164, x2: 476, y: 298, label: 'Page Number p = 2 (0010)', color: '#d96b27', opacity: 0 });
+        const brD = DiagramKit.createUnderBracket(layers.fx, { x1: 484, x2: 1116, y: 298, label: 'Byte Offset d = 180 (unchanged)', color: '#6e8fb8', opacity: 0 });
+
+        const mmu = DiagramKit.createRectBox(layers.main, {
+          x: 200, y: 405, w: 240, h: 66, label: 'Page Table [2] → 4', role: 'system', rx: 8, opacity: 0
+        });
+        const arrowP = DiagramKit.createPath(layers.fx, { d: 'M 320 362 L 320 402', stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const arrowOut = DiagramKit.createPath(layers.fx, { d: 'M 320 472 L 320 538', stroke: '#8dc63f', strokeWidth: 2.5, markerEnd: 'url(#arrow-green)', opacity: 0 });
+        const arrowD = DiagramKit.createPath(layers.fx, { d: 'M 800 362 L 800 538', stroke: '#6e8fb8', strokeWidth: 2.5, markerEnd: 'url(#arrow-blue)', opacity: 0 });
+
+        const physBits = [
+          { text: '0', role: 'tertiary' }, { text: '1', role: 'tertiary' },
+          { text: '0', role: 'tertiary' }, { text: '0', role: 'tertiary' },
+          ...bits.slice(4)
+        ];
+        const physStrip = DiagramKit.createCellArray(layers.main, { x: 160, y: 545, cellW: 80, cellH: 72, cells: physBits, opacity: 0 });
+        const pLabel = DiagramKit.createText(layers.fx, { x: 640, y: 652, text: 'Physical Address: Frame 4 (0100) + exact same Offset d', cls: 'text-l4', fill: '#8dc63f', opacity: 0 });
+
+        return {
+          cues: [
+            { at: 0, duration: 0, onStart: () => setCaption('Hardware splits every virtual address into two bit-fields: Page Number (p) and Offset (d).') },
+            AnimOps.fadeElement(title, 0, 1, 0, 350),
+            AnimOps.fadeElement(vLabel, 0, 1, 400, 350),
+            AnimOps.fadeElement(strip.group, 0, 1, 700, 450),
+            AnimOps.fadeElement(brP.group, 0, 1, 1800, 450),
+            AnimOps.fadeElement(brD.group, 0, 1, 2300, 450),
+            { at: 3800, duration: 0, onStart: () => setCaption('The MMU looks up Page 2 in the Page Table and replaces only the top bits with Frame 4.') },
+            AnimOps.drawLine(arrowP, 3800, 450),
+            AnimOps.fadeElement(mmu.group, 0, 1, 4300, 350),
+            AnimOps.drawLine(arrowOut, 5400, 500),
+            { at: 6200, duration: 0, onStart: () => setCaption('The lower Offset bits pass straight through untouched—pinpointing the exact byte inside Frame 4.') },
+            AnimOps.drawLine(arrowD, 6200, 550),
+            AnimOps.fadeElement(physStrip.group, 0, 1, 6900, 450),
+            AnimOps.fadeElement(pLabel, 0, 1, 7600, 400)
+          ]
+        };
+      }
+    },
+
+    // SCENE 5: PAGE FAULT & DEMAND PAGING (SWIMLANE)
+    {
+      id: 's05-page-fault',
+      title: '5. Page Faults & Demand Paging',
+      duration: 12500,
+      transition: 'fade',
+      setup({ layers, setCaption }) {
+        const title = DiagramKit.createText(layers.ui, { x: 640, y: 58, text: 'What If a Page Is Not in RAM? (Page Fault)', cls: 'text-l2', opacity: 0 });
+        const swim1 = DiagramKit.createSwimlane(layers.bg, { x1: 140, x2: 740, y: 175, h: 130, role: 'primary', opacity: 0 });
+        const swim2 = DiagramKit.createSwimlane(layers.bg, { x1: 140, x2: 740, y: 405, h: 150, role: 'system', opacity: 0 });
+
+        const cpu = DiagramKit.createNodeCircle(layers.main, { cx: 140, cy: 240, r: 48, label: 'CPU', role: 'primary', opacity: 0 });
+        const os  = DiagramKit.createRectBox(layers.main, { x: 350, y: 440, w: 220, h: 80, label: 'OS Trap Handler', role: 'system', rx: 8, opacity: 0 });
+        const disk = DiagramKit.createRectBox(layers.main, { x: 1030, y: 420, w: 185, h: 120, label: 'SSD / Swap', sublabel: 'Page 7 stored', role: 'orange', rx: 14, opacity: 0 });
+
+        const pt = DiagramKit.createMemoryColumn(layers.main, {
+          x: 740, y: 175, w: 210, title: 'Page Table Entry',
+          segments: [
+            { label: 'P7 | V = 0', sublabel: 'Invalid (on disk)', h: 110, role: 'primary' }
+          ], opacity: 0
+        });
+        const ptValid = DiagramKit.createRectBox(layers.main, {
+          x: 740, y: 175, w: 210, h: 110, label: 'P7 → F5 | V = 1', sublabel: 'Valid in RAM', role: 'tertiary', rx: 0, opacity: 0
+        });
+
+        const aReq  = DiagramKit.createPath(layers.fx, { d: 'M 192 240 L 736 240', stroke: '#d93838', strokeWidth: 2.5, markerEnd: 'url(#arrow-red)', opacity: 0 });
+        const aTrap = DiagramKit.createPath(layers.fx, { d: 'M 845 286 L 845 360 L 460 360 L 460 436', stroke: '#d93838', strokeWidth: 2.5, markerEnd: 'url(#arrow-red)', opacity: 0 });
+        const aDisk = DiagramKit.createPath(layers.fx, { d: 'M 572 480 L 1026 480', stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const aLoad = DiagramKit.createPath(layers.fx, { d: 'M 1122 418 C 1122 230, 1020 230, 954 230', stroke: '#8dc63f', strokeWidth: 2.5, markerEnd: 'url(#arrow-green)', opacity: 0 });
+
+        const trapLbl = DiagramKit.createText(layers.fx, { x: 650, y: 344, text: '1. Hardware Page Fault Trap!', cls: 'text-l4', fill: '#d93838', opacity: 0 });
+        const diskLbl = DiagramKit.createText(layers.fx, { x: 798, y: 462, text: '2. Fetch Page 7 from Disk', cls: 'text-l4', fill: '#f5a623', opacity: 0 });
+        const loadLbl = DiagramKit.createText(layers.fx, { x: 1085, y: 205, text: '3. Load & set V=1', cls: 'text-l4', fill: '#8dc63f', opacity: 0 });
+
+        return {
+          cues: [
+            { at: 0, duration: 0, onStart: () => setCaption('Pages do not all need to sit in RAM at once. Unloaded pages are marked Invalid (V = 0).') },
+            AnimOps.fadeElement(title, 0, 1, 0, 350),
+            AnimOps.fadeElement(swim1, 0, 1, 250, 400),
+            AnimOps.fadeElement(swim2, 0, 1, 250, 400),
+            AnimOps.fadeElement(cpu, 0, 1, 450, 350),
+            AnimOps.fadeElement(pt.group, 0, 1, 700, 400),
+            AnimOps.fadeElement(os.group, 0, 1, 1000, 350),
+            AnimOps.fadeElement(disk.group, 0, 1, 1250, 350),
+            { at: 2600, duration: 0, onStart: () => setCaption('When the CPU accesses Page 7, the MMU sees V = 0 and triggers a Page Fault trap to the OS.') },
+            AnimOps.drawLine(aReq, 2600, 550),
+            AnimOps.drawLine(aTrap, 3500, 750, { labelEl: trapLbl }),
+            { at: 5500, duration: 0, onStart: () => setCaption('The OS reads Page 7 from disk into a free RAM frame and flips the entry to Valid (V = 1).') },
+            AnimOps.drawLine(aDisk, 5500, 650, { labelEl: diskLbl }),
+            AnimOps.drawLine(aLoad, 6700, 750, { labelEl: loadLbl }),
+            AnimOps.crossFadeText(pt.segments[0].group, ptValid.group, 7700, 450),
+            { at: 8600, duration: 0, onStart: () => setCaption('The CPU restarts the exact same instruction—and this time translation succeeds seamlessly.') }
+          ]
+        };
+      }
+    },
+
+    // SCENE 6: 33/67 ICON + UML SEQUENCE PROOF (PAGE TABLE WALK VS. TLB HIT)
+    {
+      id: 's06-tlb-proof',
+      title: '6. Speed Proof: Page Table Walk vs. TLB Hit',
+      duration: 13500,
+      transition: 'fade',
+      setup({ layers, setCaption }) {
+        const title = DiagramKit.createText(layers.ui, { x: 640, y: 54, text: 'PERFORMANCE PROOF', cls: 'text-l1', opacity: 0 });
+        const divider = DiagramKit.createLine(layers.bg, { x1: 425, y1: 112, x2: 425, y2: 660, cls: 'divider-dashed', opacity: 0 });
+
+        // Left 33%: Mode Badge (Swaps from Slow Walk -> Fast TLB Hit)
+        const modeSlow = el('g', { opacity: 0 }, layers.main);
+        DiagramKit.createText(modeSlow, { x: 225, y: 230, text: 'Without TLB', cls: 'text-l2', fill: '#d93838' });
+        DiagramKit.createRectBox(modeSlow, { x: 95, y: 295, w: 260, h: 74, label: '2 RAM Accesses', sublabel: '100 ns + 100 ns = 200 ns', role: 'primary', rx: 10 });
+
+        const modeFast = el('g', { opacity: 0 }, layers.main);
+        DiagramKit.createText(modeFast, { x: 225, y: 230, text: 'With TLB Hit', cls: 'text-l2', fill: '#8dc63f' });
+        DiagramKit.createRectBox(modeFast, { x: 95, y: 295, w: 260, h: 74, label: '1 RAM Access', sublabel: '1 ns + 100 ns = 101 ns', role: 'tertiary', rx: 10 });
+
+        // Right 67%: 3-Column UML Sequence Diagram
+        const seq = DiagramKit.createSequenceDiagram(layers.main, {
+          actors: [
+            { label: 'CPU', role: 'primary' },
+            { label: 'TLB', role: 'system' },
+            { label: 'RAM', role: 'secondary' }
+          ],
+          x: 455, y: 130, w: 785, h: 520, opacity: 0
+        });
+        const [xCPU, xTLB, xRAM] = seq.xs;
+
+        // Slow Path Arrows (4 horizontal trips to RAM)
+        const slowGroup = el('g', { opacity: 1 }, layers.fx);
+        const s1 = DiagramKit.createPath(slowGroup, { d: `M ${xCPU} 230 L ${xRAM - 6} 230`, stroke: '#d93838', strokeWidth: 2.5, markerEnd: 'url(#arrow-red)', opacity: 0 });
+        const s1L = DiagramKit.createText(slowGroup, { x: (xCPU + xRAM) / 2, y: 214, text: '1. Read Page Table Entry (RAM)', cls: 'text-l4', fill: '#d93838', opacity: 0 });
+        const s2 = DiagramKit.createPath(slowGroup, { d: `M ${xRAM} 305 L ${xCPU + 6} 305`, stroke: '#d93838', strokeWidth: 2, dash: '6 5', markerEnd: 'url(#arrow-red)', opacity: 0 });
+        const s2L = DiagramKit.createText(slowGroup, { x: (xCPU + xRAM) / 2, y: 289, text: 'Frame #4 returned (~100 ns)', cls: 'text-l4', opacity: 0 });
+        const s3 = DiagramKit.createPath(slowGroup, { d: `M ${xCPU} 405 L ${xRAM - 6} 405`, stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const s3L = DiagramKit.createText(slowGroup, { x: (xCPU + xRAM) / 2, y: 389, text: '2. Read Actual Data Byte (RAM)', cls: 'text-l4', fill: '#f5a623', opacity: 0 });
+        const s4 = DiagramKit.createPath(slowGroup, { d: `M ${xRAM} 480 L ${xCPU + 6} 480`, stroke: '#e2a829', strokeWidth: 2, dash: '6 5', markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const s4L = DiagramKit.createText(slowGroup, { x: (xCPU + xRAM) / 2, y: 464, text: 'Data returned (~100 ns)', cls: 'text-l4', opacity: 0 });
+
+        // Fast Path Arrows (Tiny TLB hit + Single RAM trip)
+        const fastGroup = el('g', { opacity: 1 }, layers.fx);
+        const f1 = DiagramKit.createPath(fastGroup, { d: `M ${xCPU} 235 L ${xTLB - 6} 235`, stroke: '#8dc63f', strokeWidth: 2.5, markerEnd: 'url(#arrow-green)', opacity: 0 });
+        const f1L = DiagramKit.createText(fastGroup, { x: (xCPU + xTLB) / 2, y: 218, text: 'TLB Lookup (1 ns)', cls: 'text-l4', fill: '#8dc63f', opacity: 0 });
+        const f2 = DiagramKit.createPath(fastGroup, { d: `M ${xTLB} 295 L ${xCPU + 6} 295`, stroke: '#8dc63f', strokeWidth: 2, dash: '6 5', markerEnd: 'url(#arrow-green)', opacity: 0 });
+        const f2L = DiagramKit.createText(fastGroup, { x: (xCPU + xTLB) / 2, y: 279, text: 'HIT → Frame #4', cls: 'text-l4', fill: '#8dc63f', opacity: 0 });
+        const f3 = DiagramKit.createPath(fastGroup, { d: `M ${xCPU} 395 L ${xRAM - 6} 395`, stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const f3L = DiagramKit.createText(fastGroup, { x: (xCPU + xRAM) / 2, y: 379, text: 'Single RAM Fetch for Data', cls: 'text-l4', fill: '#f5a623', opacity: 0 });
+        const f4 = DiagramKit.createPath(fastGroup, { d: `M ${xRAM} 470 L ${xCPU + 6} 470`, stroke: '#e2a829', strokeWidth: 2, dash: '6 5', markerEnd: 'url(#arrow-gold)', opacity: 0 });
+        const f4L = DiagramKit.createText(fastGroup, { x: (xCPU + xRAM) / 2, y: 454, text: 'Data returned (~100 ns)', cls: 'text-l4', opacity: 0 });
+
+        return {
+          cues: [
+            { at: 0, duration: 0, onStart: () => setCaption('Because the Page Table itself lives in RAM, naive paging doubles every memory access.') },
+            AnimOps.fadeElement(title, 0, 1, 0, 350),
+            AnimOps.fadeElement(divider, 0, 1, 200, 350),
+            AnimOps.fadeElement(seq.group, 0, 1, 350, 400),
+            AnimOps.fadeElement(modeSlow, 0, 1, 500, 350),
+            AnimOps.drawLine(s1, 1200, 600, { labelEl: s1L }),
+            AnimOps.drawLine(s2, 2000, 550, { labelEl: s2L, keepDash: '6 5' }),
+            AnimOps.drawLine(s3, 2900, 600, { labelEl: s3L }),
+            AnimOps.drawLine(s4, 3700, 550, { labelEl: s4L, keepDash: '6 5' }),
+
+            // Pivot to TLB Hit
+            { at: 6400, duration: 0, onStart: () => setCaption('Adding a tiny hardware cache—the TLB—caches recent translations in ~1 ns, cutting RAM trips in half.') },
+            AnimOps.fadeElement(slowGroup, 1, 0, 6400, 350),
+            AnimOps.crossFadeText(modeSlow, modeFast, 6400, 350),
+            AnimOps.drawLine(f1, 7100, 450, { labelEl: f1L }),
+            AnimOps.drawLine(f2, 7750, 450, { labelEl: f2L, keepDash: '6 5' }),
+            AnimOps.drawLine(f3, 8550, 600, { labelEl: f3L }),
+            AnimOps.drawLine(f4, 9350, 550, { labelEl: f4L, keepDash: '6 5' }),
+            { at: 10500, duration: 0, onStart: () => setCaption('Virtual Memory gives every process isolation, zero external fragmentation, and near-native speed via the TLB.') }
+          ]
+        };
+      }
+    }
+  ];
+
+  /* =====================================================================
+   * 5. CENTRALIZED TIMELINE ENGINE & SCENE CONTROLLER
+   * ===================================================================== */
+  class TimelineEngine {
+    constructor(scenes) {
+      this.scenes = scenes;
+      this.svg = document.getElementById('stage-svg');
+      this.frame = document.getElementById('stage-frame');
+      this.layers = {
+        bg:   document.getElementById('layer-bg'),
+        main: document.getElementById('layer-main'),
+        fx:   document.getElementById('layer-fx'),
+        ui:   document.getElementById('layer-ui')
+      };
+      this.captionEl = document.getElementById('caption-text');
+      this.counterEl = document.getElementById('scene-counter');
+      this.titleEl = document.getElementById('scene-title-label');
+      this.progressEl = document.getElementById('progress-fill');
+      this.timeEl = document.getElementById('time-readout');
+      this.playBtn = document.getElementById('btn-play');
+      this.selectEl = document.getElementById('scene-select');
+
+      this.currentIndex = 0;
+      this.elapsed = 0;
+      this.playing = false;
+      this.lastTs = 0;
+      this.rafId = null;
+      this.runId = 0;
+      this.activeCues = [];
+      this.activeOnFrame = null;
+      this.activeOnExit = null;
+
+      this._initUI();
+      this.loadScene(0, false);
+    }
+
+    _initUI() {
+      this.scenes.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = s.title;
+        this.selectEl.appendChild(opt);
+      });
+
+      this.playBtn.addEventListener('click', () => (this.playing ? this.pause() : this.play()));
+      document.getElementById('btn-restart').addEventListener('click', () => this.loadScene(this.currentIndex, true));
+      document.getElementById('btn-prev').addEventListener('click', () => this.goToScene(this.currentIndex - 1));
+      document.getElementById('btn-next').addEventListener('click', () => this.goToScene(this.currentIndex + 1));
+      this.selectEl.addEventListener('change', (e) => this.goToScene(Number(e.target.value)));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'SELECT') return;
+        if (e.code === 'Space') { e.preventDefault(); this.playing ? this.pause() : this.play(); }
+        if (e.code === 'ArrowRight') this.goToScene(this.currentIndex + 1);
+        if (e.code === 'ArrowLeft') this.goToScene(this.currentIndex - 1);
+        if (e.key === 'r' || e.key === 'R') this.loadScene(this.currentIndex, true);
+      });
+    }
+
+    _clearStage() {
+      if (this.activeOnExit) this.activeOnExit();
+      Object.values(this.layers).forEach((g) => { g.innerHTML = ''; });
+      this.svg.setAttribute('viewBox', '0 0 1280 720');
+      this.activeCues = [];
+      this.activeOnFrame = null;
+      this.activeOnExit = null;
+    }
+
+    loadScene(index, autoPlay = false) {
+      this.runId++;
+      this.pause();
+      this._clearStage();
+
+      this.currentIndex = Math.max(0, Math.min(index, this.scenes.length - 1));
+      const scene = this.scenes[this.currentIndex];
+      this.elapsed = 0;
+
+      this.counterEl.textContent = `Scene ${this.currentIndex + 1} / ${this.scenes.length}`;
+      this.titleEl.textContent = scene.title;
+      this.selectEl.value = String(this.currentIndex);
+
+      const built = scene.setup({
+        svg: this.svg,
+        layers: this.layers,
+        setCaption: (txt) => { this.captionEl.textContent = txt; }
+      });
+
+      this.activeCues = (built.cues || []).map((c) => ({ ...c, started: false, done: false }));
+      this.activeOnFrame = built.onFrame || null;
+      this.activeOnExit = built.onExit || null;
+
+      this._stepCues(0);
+      this._updateHUD();
+      if (autoPlay) this.play();
+    }
+
+    goToScene(targetIndex) {
+      if (targetIndex < 0 || targetIndex >= this.scenes.length) return;
+      const fromScene = this.scenes[this.currentIndex];
+      const mode = fromScene ? fromScene.transition : 'fade';
+      const token = ++this.runId;
+      this.pause();
+
+      if (mode === 'flipY') {
+        this.frame.classList.add('flip-out');
+        window.setTimeout(() => {
+          if (token !== this.runId) return;
+          this.loadScene(targetIndex, false);
+          this.frame.classList.remove('flip-out');
+          this.frame.classList.add('flip-in-start');
+          void this.frame.offsetWidth;
+          this.frame.classList.remove('flip-in-start');
+          this.play();
+        }, 350);
+      } else {
+        this.frame.classList.add('fade-out');
+        window.setTimeout(() => {
+          if (token !== this.runId) return;
+          this.loadScene(targetIndex, true);
+          this.frame.classList.remove('fade-out');
+        }, 300);
+      }
+    }
+
+    play() {
+      if (this.playing) return;
+      const scene = this.scenes[this.currentIndex];
+      if (this.elapsed >= scene.duration) {
+        this.loadScene(this.currentIndex, true);
+        return;
+      }
+      this.playing = true;
+      this.playBtn.textContent = '⏸ Pause';
+      this.lastTs = performance.now();
+      const tick = (now) => {
+        if (!this.playing) return;
+        const dt = Math.min(now - this.lastTs, 50);
+        this.lastTs = now;
+        this.elapsed += dt;
+        this._stepCues(dt);
+        this._updateHUD();
+
+        if (this.elapsed >= scene.duration) {
+          if (this.currentIndex < this.scenes.length - 1) {
+            this.goToScene(this.currentIndex + 1);
+          } else {
+            this.pause();
+          }
+          return;
+        }
+        this.rafId = requestAnimationFrame(tick);
+      };
+      this.rafId = requestAnimationFrame(tick);
+    }
+
+    pause() {
+      this.playing = false;
+      this.playBtn.textContent = '▶ Play';
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+
+    _stepCues(dt) {
+      for (const cue of this.activeCues) {
+        if (this.elapsed < cue.at || cue.done) continue;
+        if (!cue.started) {
+          cue.started = true;
+          if (cue.onStart) cue.onStart();
+        }
+        if (cue.duration <= 0) {
+          if (cue.onComplete) cue.onComplete();
+          cue.done = true;
+          continue;
+        }
+        const raw = Math.min(1, (this.elapsed - cue.at) / cue.duration);
+        const eased = (cue.easing || EASING.enter)(raw);
+        if (cue.onUpdate) cue.onUpdate(eased);
+        if (raw >= 1) {
+          if (cue.onComplete) cue.onComplete();
+          cue.done = true;
+        }
+      }
+      if (this.activeOnFrame) this.activeOnFrame(dt, this.elapsed);
+    }
+
+    _updateHUD() {
+      const dur = this.scenes[this.currentIndex].duration;
+      const pct = Math.min(100, (this.elapsed / dur) * 100);
+      this.progressEl.style.width = `${pct}%`;
+      this.timeEl.textContent = `${(this.elapsed / 1000).toFixed(1).padStart(4, '0')}s / ${(dur / 1000).toFixed(1).padStart(4, '0')}s`;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    new TimelineEngine(SCENES);
+  });
+})();
+
+Phase C: 12-Point QA Validation Summary (Test Case)
+
+Visual Fidelity & Palette: Pure #000000 canvas, #1d1d1d cells, zero drop shadows, consistent semantic roles (P1 red, P2/Page Table blue, MMU/OS/TLB amber, TLB Hit/valid olive, physical frames indigo/magenta).
+Animation & Transitions: Every arrow uses getTotalLength() stroke-tracing with synced clip-path labels; Scene 3 uses the 38/62 dual-view model; Scene 4 transitions via 350ms + 350ms 3D Y-axis card flip into Scene 5; Scene 6 proves TLB speedup with the 33/67 UML sequence layout.
+Stability: Single requestAnimationFrame clock with runId cancellation prevents overlapping timelines across rapid Prev / Next / Restart clicks or keyboard shortcuts (Space, ArrowLeft, ArrowRight, R).
+
+Powered by AI Exporter (https://saveai.net)

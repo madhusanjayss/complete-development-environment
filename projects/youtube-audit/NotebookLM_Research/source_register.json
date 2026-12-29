@@ -1,0 +1,21 @@
+{
+  "notebook_title": "YouTube Channel Research Dossier",
+  "notebook_url": "https://notebook.google.com/notebook/afe8b785-657e-45bc-b957-2264e7925411",
+  "platform_note": "Google redirects notebooklm.google.com to notebook.google.com ('Gemini Notebook'). Authenticated PRO session active in Gemini Autonomous Browser. GAB's built-in /api/notebooklm/* controller checks only 'notebooklm.google.com', so direct /api/browser/action calls were used successfully.",
+  "created_date": "2026-12-29",
+  "sources_verified_count": 11,
+  "chat_synthesis_status": "BLOCKED_RECOVERABLE (GAB reported BROWSER_NOT_READY / tabCount: 0 after source ingestion; notebook & 11 processed sources are saved and intact at the URL above for one-click follow-up query.)",
+  "sources": [
+    { "type": "copied_text_dossier", "name": "channel_15_dossier.md (all 15 channels, metrics, styles, URLs)", "url": "local://NotebookLM_Research/channel_15_dossier.md", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "Asianometry", "title": "Why the Soviet Computer Failed", "url": "https://www.youtube.com/watch?v=dnHdqPBrtH8", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "Asianometry", "title": "What Eating the Rich Did For Japan", "url": "https://www.youtube.com/watch?v=5_-Ac68FKG4", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "Asianometry", "title": "How China Got the Bomb", "url": "https://www.youtube.com/watch?v=ZpBxBuIzbV8", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "Asianometry", "title": "How the Soviets Landed on Venus", "url": "https://www.youtube.com/watch?v=UEmlOjKmL68", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "Asianometry", "title": "The Dawn and Dusk of Sun Microsystems", "url": "https://www.youtube.com/watch?v=P1TsVW4P5DI", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "How Money Works", "title": "Your Job Achieves Nothing... (probably)", "url": "https://www.youtube.com/watch?v=uK3OBAxCi6k", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "How Money Works", "title": "How The Wolf of Wall Street Scam Actually Worked", "url": "https://www.youtube.com/watch?v=bVM76YxNPjQ", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "How Money Works", "title": "If Nobody Can Afford A Home... Who's Going To Buy Them?", "url": "https://www.youtube.com/watch?v=1zjcZ661ups", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "How Money Works", "title": "The (Overdue) Collapse Of Short Term Rentals", "url": "https://www.youtube.com/watch?v=vT6qh72wCZk", "status": "processed_verified" },
+    { "type": "youtube_video", "channel": "How Money Works", "title": "Here's Why You Want A Really Boring Job", "url": "https://www.youtube.com/watch?v=4hiVQf9MPzg", "status": "processed_verified" }
+  ]
+}

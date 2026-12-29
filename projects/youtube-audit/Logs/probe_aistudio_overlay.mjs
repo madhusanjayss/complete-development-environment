@@ -1,0 +1,16 @@
+﻿import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\gemini-autonomous-browser\\node_modules\\playwright-core');
+const browser = await chromium.connectOverCDP('http://127.0.0.1:9223');
+const pages = browser.contexts()[0].pages();
+const page = pages.find(p => p.url().includes('aistudio.google.com')) || pages[0];
+console.log('URL:', page.url());
+const overlay = await page.locator('.cdk-overlay-container').innerText().catch(() => '');
+console.log('OVERLAY:', overlay.slice(0, 600));
+await page.keyboard.press('Escape');
+await page.waitForTimeout(800);
+const overlayAfter = await page.locator('.cdk-overlay-container').innerText().catch(() => '');
+console.log('OVERLAY_AFTER_ESC:', overlayAfter.slice(0, 300));
+const modelBtn = await page.locator('button.model-selector-card, ms-model-selector button').first().innerText().catch(() => '');
+console.log('MODEL:', modelBtn.replace(/\s+/g, ' ').slice(0, 120));
+await browser.close();

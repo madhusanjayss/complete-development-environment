@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TabVault — Save State Review</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="prompt.css">
+</head>
+<body>
+  <div class="prompt-app">
+    <header class="prompt-header">
+      <div class="prompt-brand">
+        <img src="../icons/icon-48.png" alt="" class="prompt-icon">
+        <div>
+          <span id="reason-pill" class="pill pill-warning">Window Closed</span>
+          <h1 id="prompt-title">Save your session state?</h1>
+          <p id="prompt-subtitle" class="prompt-subtitle">Review tabs before deciding what to keep.</p>
+        </div>
+      </div>
+      <span id="queue-badge" class="pill pill-neutral hidden">1 of 1</span>
+    </header>
+
+    <main id="prompt-body" class="prompt-body">
+      <!-- Populated dynamically -->
+    </main>
+
+    <footer class="prompt-footer">
+      <div class="footer-left">
+        <button id="btn-skip" class="btn btn-ghost" type="button">Skip</button>
+        <button id="btn-skip-all" class="btn btn-ghost btn-sm hidden" type="button">Skip All</button>
+      </div>
+      <button id="btn-save" class="btn btn-primary" type="button">Save State</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="prompt.js"></script>
+</body>
+</html>

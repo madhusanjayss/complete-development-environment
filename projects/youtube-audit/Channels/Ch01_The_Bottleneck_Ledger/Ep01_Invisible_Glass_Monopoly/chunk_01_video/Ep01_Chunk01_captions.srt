@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:11,200
+Okay... but seriously, when people talk about what's slowing down AI, have you ever noticed they point at the exact same three suspects?
+
+2
+00:00:11,200 --> 00:00:22,500
+Nvidia's chips. TSMC's nanometer fabs in Taiwan. And giant power grids struggling to feed gigawatt data centers.
+
+3
+00:00:22,500 --> 00:00:35,000
+Fair enough! Those bottlenecks are very real. You can photograph a chip fab from orbit. You can hear a transformer hum. You can track GPU shipments on an earnings call.
+
+4
+00:00:35,000 --> 00:00:54,000
+Yet sitting right underneath every multi-million-dollar server rack—woven inside the dark board that holds the silicon flat, and stretched for thousands of miles between every cluster—is something far older. And way quieter.
+
+5
+00:00:54,000 --> 00:01:01,500
+Glass. Not the glass in your windows. Definitely not the screen you're watching this on.
+
+6
+00:01:01,500 --> 00:01:18,000
+We're talking about two wildly specialized forms of engineered glass. The first is a paper-thin woven cloth spun from silica and alumina in Fukushima Prefecture, Japan, by a former silk-spinning company called Nittobo.
+
+7
+00:01:18,000 --> 00:01:29,000
+By industry estimates, roughly ninety percent of the global market for the exact fiberglass stopping modern AI chips from warping apart runs through them.
+
+8
+00:01:29,000 --> 00:01:38,500
+And the second? Optical glass so freakishly pure that a laser pulse travels for kilometers inside it without vanishing!
+
+9
+00:01:38,500 --> 00:01:52,500
+That world has been anchored since 1970 by Corning—who signed a multiyear deal worth up to six billion dollars with Meta in January 2026 just to keep its AI clusters talking!
+
+10
+00:01:52,500 --> 00:02:05,000
+And right when engineers thought solid glass had hit the hard wall of physics, they started pulling tubes filled with empty air instead—cutting signal delay by roughly a third!
+
+11
+00:02:05,000 --> 00:02:11,490
+Today, we're tracing the invisible glass monopoly inside every AI data center.

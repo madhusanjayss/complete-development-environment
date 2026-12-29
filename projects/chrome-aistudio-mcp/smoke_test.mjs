@@ -1,0 +1,15 @@
+﻿import { spawn } from 'node:child_process';
+const proc = spawn('C:\\Program Files\\nodejs\\node.exe', ['C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\chrome-aistudio-mcp\\server.mjs'], { stdio: ['pipe', 'pipe', 'pipe'] });
+let out = '';
+proc.stdout.on('data', d => { out += d.toString(); });
+proc.stderr.on('data', d => console.error('STDERR:', d.toString()));
+const send = obj => proc.stdin.write(JSON.stringify(obj) + '\n');
+send({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'smoke', version: '1.0' } } });
+send({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
+send({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'generate_tts_chunk', arguments: { text: 'Too short one line test.', outPath: 'C:\\Temp\\x.wav' } } });
+await new Promise(r => setTimeout(r, 1500));
+proc.kill();
+const lines = out.trim().split('\n').map(l => JSON.parse(l));
+console.log('INIT:', lines[0]?.result?.serverInfo);
+console.log('TOOLS_COUNT:', lines[1]?.result?.tools?.length, lines[1]?.result?.tools?.map(t => t.name));
+console.log('RULE_GATE_TEST:', lines[2]?.result?.isError, lines[2]?.result?.content?.[0]?.text);

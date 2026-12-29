@@ -1,0 +1,90 @@
+{
+    "skillName":  "educational-animation-skill",
+    "version":  "2.1.0",
+    "snapshotName":  "2.1.0_20261229_164507_041",
+    "createdAt":  "2026-12-29T16:45:07.2219894+05:30",
+    "sourcePath":  "C:\\Users\\Madhu Sanjay\\.gemini\\config\\skills\\educational-animation-skill",
+    "fileCount":  16,
+    "files":  [
+                  {
+                      "relativePath":  "examples\\example-animation-workflow.md",
+                      "bytes":  3330,
+                      "sha256":  "B8A37568667BD56A55BF82DF1F04427BC1F7342D310C3A2DA171F629C3152076"
+                  },
+                  {
+                      "relativePath":  "examples\\example-scene.md",
+                      "bytes":  6729,
+                      "sha256":  "06D8D3B05E7D21FF30A1E42FD9481558151DBCCC51A608F337BCFD1E016199D0"
+                  },
+                  {
+                      "relativePath":  "references\\animation-rules.md",
+                      "bytes":  5806,
+                      "sha256":  "98C85D0A746CDD018F2C88D81120BBFC9FC4AE45AEF06082B6F65C0E9F972C7A"
+                  },
+                  {
+                      "relativePath":  "references\\explanation-methodology.md",
+                      "bytes":  4824,
+                      "sha256":  "2947FE06371C0F57760376FFCA1D2BE6312E13D75741953F7091A25F775372DF"
+                  },
+                  {
+                      "relativePath":  "references\\scene-composition.md",
+                      "bytes":  3988,
+                      "sha256":  "D26CCF6353701234CA798E4A9DB122F2DECB2CBFE76D3A2755EF87E6328ABA66"
+                  },
+                  {
+                      "relativePath":  "references\\technical-guidelines.md",
+                      "bytes":  6919,
+                      "sha256":  "65077C6B46A6F5E981D7C9ABF19377B11D1835C4C6427B2B27CA2D9773A29ECA"
+                  },
+                  {
+                      "relativePath":  "references\\verbal-explanation-script.md",
+                      "bytes":  6145,
+                      "sha256":  "F124ED403F66B8C27DD9DD9EC26F9A2E9757073C0D61D75554FB6300A252741F"
+                  },
+                  {
+                      "relativePath":  "references\\visual-design-system.md",
+                      "bytes":  6768,
+                      "sha256":  "72AD054D4967552555C078D279DEAD7356B66327111EA0C8865CF082405CED79"
+                  },
+                  {
+                      "relativePath":  "references\\voice-timestamp-sync.md",
+                      "bytes":  19469,
+                      "sha256":  "EDDD036A03ABA0EE1C0852E8FDB4503787AFCEBBB06358466B61EF52B8302853"
+                  },
+                  {
+                      "relativePath":  "scripts\\generate_voice_sync.py",
+                      "bytes":  4530,
+                      "sha256":  "6DE2EA1030823154F38F29A9EC41322F9C60585FF646BCE097E96D19CBC93645"
+                  },
+                  {
+                      "relativePath":  "scripts\\Test-VoiceRuntime.ps1",
+                      "bytes":  4102,
+                      "sha256":  "EC1E4D4A80AA9FD7739F6BCB5A731EA30852A5DCF723CAFE71CB4A16A15BC360"
+                  },
+                  {
+                      "relativePath":  "SKILL.md",
+                      "bytes":  17982,
+                      "sha256":  "763E1C78778C93B3ACDC261872F94B6493885C186292AACD37F7426DE4DF2A2E"
+                  },
+                  {
+                      "relativePath":  "templates\\narration-script-template.json",
+                      "bytes":  916,
+                      "sha256":  "629FBCD6D59565A52633BB5382241C6558F898CFCAF7F6F8CFB430088F48C52F"
+                  },
+                  {
+                      "relativePath":  "templates\\project-structure.md",
+                      "bytes":  3223,
+                      "sha256":  "871E951276896F09F40BA41290389A47D775C131AE9A0B143D4ACC1FE3767E60"
+                  },
+                  {
+                      "relativePath":  "templates\\scene-template.md",
+                      "bytes":  2444,
+                      "sha256":  "88DFE6EDCEFD6C5D4C3C2BADDDFFAEB8D31CA050781A700E4C219410319BC300"
+                  },
+                  {
+                      "relativePath":  "templates\\storyboard-template.md",
+                      "bytes":  3026,
+                      "sha256":  "9B7084AF28E9AF6A1AB51EC87BBCA4DAA4872C28D0FB2BFDAE3ACB3A31524ADD"
+                  }
+              ]
+}

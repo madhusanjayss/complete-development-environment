@@ -1,0 +1,118 @@
+<resources>
+    <string name="app_name">Life Progress</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_rewards">Rewards</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_economy">Economy</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">Good Morning</string>
+    <string name="greeting_afternoon">Good Afternoon</string>
+    <string name="greeting_evening">Good Evening</string>
+
+    <!-- Home Dashboard -->
+    <string name="recorded_today">Recorded Today</string>
+    <string name="unallocated_time">Unallocated Time</string>
+    <string name="daily_summary_title">Daily Summary</string>
+    <string name="daily_timeline_title">24-Hour Timeline</string>
+    <string name="total_study_time">Total Study</string>
+    <string name="total_entertainment_time">Entertainment</string>
+    <string name="total_sleep_time">Total Sleep</string>
+    <string name="total_tracked_time">Tracked Time</string>
+    <string name="of_the_day">%1$.1f%% of day</string>
+    <string name="today_label">Today</string>
+    <string name="previous_day_desc">Previous day</string>
+    <string name="next_day_desc">Next day</string>
+    <string name="pick_date_desc">Select date</string>
+
+    <!-- Session Recording -->
+    <string name="add_new_session">Add New Session</string>
+    <string name="edit_session">Edit Session</string>
+    <string name="save_session">Save Session</string>
+    <string name="update_session">Update Session</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="start_time">Start Time</string>
+    <string name="end_time">End Time</string>
+    <string name="session_date">Date</string>
+    <string name="calculated_duration">Calculated Duration</string>
+    <string name="crosses_midnight_badge">Crosses midnight (+1 day)</string>
+    <string name="recorded_sessions_heading">Recorded Sessions</string>
+    <string name="no_sessions_for_day">No sessions recorded for this day yet.</string>
+    <string name="delete_session_title">Delete Session?</string>
+    <string name="delete_session_message">This session will be permanently removed and your analytics will update immediately.</string>
+    <string name="session_saved_toast">Session saved</string>
+    <string name="session_updated_toast">Session updated</string>
+    <string name="session_deleted_toast">Session deleted</string>
+    <string name="overlap_warning_title">Time Overlap Detected</string>
+    <string name="save_anyway">Save Anyway</string>
+
+    <!-- Progress -->
+    <string name="progress_title">Progress</string>
+    <string name="period_week">Week</string>
+    <string name="period_month">Month</string>
+    <string name="period_year">Year</string>
+    <string name="chart_activity_distribution">Activity Distribution</string>
+    <string name="chart_daily_performance">Daily Time Performance</string>
+    <string name="chart_productivity_comparison">Productivity Comparison</string>
+    <string name="weekly_performance_title">Weekly Performance</string>
+    <string name="monthly_performance_title">Monthly Performance</string>
+    <string name="yearly_performance_title">Yearly Performance</string>
+    <string name="study_heatmap_title">Study Intensity Heatmap</string>
+    <string name="yearly_heatmap_title">Yearly Study Consistency</string>
+    <string name="empty_chart_message">Record sessions to unlock live performance analytics.</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="search_sessions_placeholder">Search activity or date…</string>
+    <string name="filter_all">All</string>
+    <string name="filtered_total">Filtered Total</string>
+    <string name="empty_history_title">No matching sessions</string>
+    <string name="empty_history_subtitle">Start recording sessions on the Home dashboard or adjust your filters.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="settings_time_calendar">Time &amp; Calendar</string>
+    <string name="time_format_label">Time Format</string>
+    <string name="time_format_12h">12-hour</string>
+    <string name="time_format_24h">24-hour</string>
+    <string name="first_day_of_week_label">First Day of Week</string>
+    <string name="settings_customize_activities">Customize Activities</string>
+    <string name="reset_defaults">Reset Defaults</string>
+    <string name="settings_data_management">Data &amp; Backup</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_json">Export JSON Backup</string>
+    <string name="import_backup">Restore / Import Backup</string>
+    <string name="clear_all_data">Clear All Data</string>
+    <string name="clear_all_confirm_title">Clear All Recorded Data?</string>
+    <string name="clear_all_confirm_message">This permanently deletes all saved sessions. Export a JSON backup first if you want to restore later.</string>
+    <string name="clear_all_confirm_action">Delete Everything</string>
+    <string name="edit_action_desc">Edit session</string>
+    <string name="delete_action_desc">Delete session</string>
+    <string name="close_desc">Close</string>
+
+    <!-- Onboarding & Google Drive Cloud Backup -->
+    <string name="onboarding_ask_name">What should we call you?</string>
+    <string name="onboarding_ask_aim">What is your main aim?</string>
+    <string name="onboarding_ask_drive">Keep your data safe with Google Drive.</string>
+    <string name="google_drive_backup_title">Google Drive Cloud Backup</string>
+    <string name="backup_history_title">Backup History</string>
+
+    <!-- Live Timer, Flow State & Notifications -->
+    <string name="flow_state_label">Flow State</string>
+    <string name="timer_action_pause">Pause</string>
+    <string name="timer_action_resume">Resume</string>
+    <string name="timer_action_start">Start</string>
+    <string name="timer_action_ready">Ready</string>
+    <string name="notification_timer_channel_name">Live Focus Timer</string>
+    <string name="notification_timer_channel_desc">Shows the active activity name, Flow State indicator, and Pause/Resume control.</string>
+    <string name="time_left_today">Time Left Today</string>
+</resources>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE CS/IT — Operating Systems: CPU Scheduling (BT Level 4)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.42;
+    }
+    .page {
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 16mm 14mm;
+      background: #ffffff;
+      border: 1px solid #000000;
+    }
+    header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 16pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .meta {
+      margin: 2px 0;
+      font-size: 10pt;
+    }
+    .instructions {
+      border: 1px solid #000000;
+      padding: 8px 12px;
+      margin-bottom: 18px;
+      font-size: 9.8pt;
+    }
+    .instructions ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    .question {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #000000;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-header {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 10pt;
+    }
+    .q-text {
+      margin: 0 0 8px 0;
+    }
+    .options {
+      list-style: none;
+      margin: 0 0 0 14px;
+      padding: 0;
+    }
+    .options li {
+      margin: 4px 0;
+    }
+    .options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .options input[type="checkbox"] {
+      margin-top: 3px;
+      width: 14px;
+      height: 14px;
+      accent-color: #000000;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nat-wrap {
+      margin: 6px 0 2px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5pt;
+    }
+    .nat-input {
+      width: 160px;
+      padding: 5px 8px;
+      border: 1px solid #000000;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Courier New", monospace;
+      font-size: 11pt;
+    }
+    .footer-bar {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 2px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .counter {
+      font-size: 10.5pt;
+      font-weight: bold;
+    }
+    .export-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 11pt;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .status-msg {
+      width: 100%;
+      font-size: 9.5pt;
+      margin: 4px 0 0 0;
+    }
+    @media print {
+      body { padding: 0; }
+      .page { border: none; width: 100%; padding: 10mm; }
+      .footer-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>GATE CS/IT — Operating Systems: CPU Scheduling</h1>
+      <p class="meta">Bloom's Taxonomy Level 4 (Analyse) | Total Questions: 50 | Format: MCQ / MSQ / NAT</p>
+      <p class="meta">Total Marks: 85 (15 × 1-Mark + 35 × 2-Mark) | Printable A4 Examination Sheet</p>
+    </header>
+    <div class="instructions">
+      <strong>Instructions:</strong>
+      <ul>
+        <li><strong>[MCQ]</strong> — Exactly one correct option. Checking an option unchecks the others; clicking again clears it.</li>
+        <li><strong>[MSQ]</strong> — One or more options may be correct. Select all that apply.</li>
+        <li><strong>[NAT]</strong> — Enter your exact integer or decimal answer using the specified rounding rule.</li>
+      </ul>
+    </div>
+    <form id="exam-form">
+      <section class="question" data-id="Q1" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q1. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">Let t₁ be the time for a User-to-Kernel mode switch and t₂ be the time for a full process switch between two user processes. Which event causes a mode switch of cost t₁ without triggering a full process switch of cost t₂?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q1" value="A" /> <span>(A) A running process terminates via exit() while the ready queue is non-empty.</span></label></li>
+          <li><label><input type="checkbox" name="Q1" value="B" /> <span>(B) A timer interrupt fires, and the scheduler resumes the same interrupted process.</span></label></li>
+          <li><label><input type="checkbox" name="Q1" value="C" /> <span>(C) A running process blocks on a synchronous disk read system call.</span></label></li>
+          <li><label><input type="checkbox" name="Q1" value="D" /> <span>(D) A higher-priority process preempts the currently running user process.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q2" data-type="NAT" data-marks="2">
+        <div class="q-header">Q2. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">On a single-CPU system, dispatcher loading overhead is δ = 2 ms per PCB load (charged each time a process is loaded onto the CPU). Over a schedule of total length L = 94 ms, 3 processes undergo 12 PCB loads in total, accumulate 62 ms of useful CPU execution, and accumulate 110 ms of I/O time across concurrent devices. What is the total CPU idle time (in ms) during L? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q2">Answer:</label><input id="nat-Q2" class="nat-input" type="text" inputmode="decimal" name="Q2" /></div>
+      </section>
+      <section class="question" data-id="Q3" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q3. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">In a 7-state process model, 40 processes reside in main memory, yet CPU utilization drops below 15% because most processes are waiting in the Blocked state. Which scheduler action restores CPU efficiency without terminating any process?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q3" value="A" /> <span>(A) STS bypasses the ready queue and dispatches Blocked processes directly.</span></label></li>
+          <li><label><input type="checkbox" name="Q3" value="B" /> <span>(B) LTS increases the degree of multiprogramming by loading more jobs into RAM.</span></label></li>
+          <li><label><input type="checkbox" name="Q3" value="C" /> <span>(C) MTS swaps out Blocked processes to disk, freeing RAM for Ready processes.</span></label></li>
+          <li><label><input type="checkbox" name="Q3" value="D" /> <span>(D) Dispatcher disables timer interrupts to eliminate all context switches.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q4" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q4. [MSQ | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">Consider n distinct CPU-only processes arriving at t = 0 with zero scheduling overhead (δ = 0) under non-preemptive scheduling. Which of the following statements is/are TRUE?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q4" value="A" /> <span>(A) There are exactly n! distinct orderings of the n processes on the CPU.</span></label></li>
+          <li><label><input type="checkbox" name="Q4" value="B" /> <span>(B) Every distinct ordering produces a strictly different average waiting time.</span></label></li>
+          <li><label><input type="checkbox" name="Q4" value="C" /> <span>(C) Reversing any ordering leaves the average turnaround time unchanged.</span></label></li>
+          <li><label><input type="checkbox" name="Q4" value="D" /> <span>(D) Throughput (n / L) is identical for all n! orderings.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q5" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q5. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">In the waiting-time formula WT = TAT − (BT + IOBT + n·δ), where δ is the time to load a PCB onto the CPU, what does the integer n represent?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q5" value="A" /> <span>(A) The total number of processes currently residing in the ready queue.</span></label></li>
+          <li><label><input type="checkbox" name="Q5" value="B" /> <span>(B) The number of I/O devices concurrently accessed by the process.</span></label></li>
+          <li><label><input type="checkbox" name="Q5" value="C" /> <span>(C) The total number of clock ticks elapsed between arrival and termination.</span></label></li>
+          <li><label><input type="checkbox" name="Q5" value="D" /> <span>(D) The number of times that process is scheduled and loaded onto the CPU.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q6" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q6. [MSQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Four CPU-only processes arrive at t = 0 with distinct burst times and PCB loading cost δ = 1 ms. System X runs ⟨P₁, P₂, P₃, P₄⟩ and System Y runs ⟨P₄, P₃, P₂, P₁⟩ with no idle gaps. Which of the following metrics MUST be identical across X and Y?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q6" value="A" /> <span>(A) Average waiting time of the four processes.</span></label></li>
+          <li><label><input type="checkbox" name="Q6" value="B" /> <span>(B) Total schedule length L and overall throughput (4 / L).</span></label></li>
+          <li><label><input type="checkbox" name="Q6" value="C" /> <span>(C) Percentage of total schedule length spent on PCB loading overhead.</span></label></li>
+          <li><label><input type="checkbox" name="Q6" value="D" /> <span>(D) Individual turnaround time of process P₂.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q7" data-type="NAT" data-marks="1">
+        <div class="q-header">Q7. [NAT | 1 Mark | 1-Mark]</div>
+        <p class="q-text">Three processes are scheduled under non-preemptive FCFS (δ = 0): P₁(AT=5, BT=2), P₂(AT=3, BT=1), P₃(AT=8, BT=4). If schedule length is measured as L = max(CTᵢ) − min(ATᵢ), what is the percentage of CPU idleness during L? (Rounded off to two decimal places)</p>
+        <div class="nat-wrap"><label for="nat-Q7">Answer:</label><input id="nat-Q7" class="nat-input" type="text" inputmode="decimal" name="Q7" /></div>
+      </section>
+      <section class="question" data-id="Q8" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q8. [MCQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Two processes arrive at t = 0 under FCFS (δ = 0) with lifecycles ⟨BT₁, IOBT, BT₂⟩: P₁ = ⟨3, 5, 2⟩ and P₂ = ⟨6, 0, 4⟩. Assume P₁ runs first. Compared to treating P₂'s IOBT = 0 as a non-blocking continuation on the CPU, treating IOBT = 0 as an immediate re-enqueue to the back of the ready queue causes:</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q8" value="A" /> <span>(A) P₁ to finish earlier (at t = 11 instead of t = 15), while P₂ still finishes at t = 15.</span></label></li>
+          <li><label><input type="checkbox" name="Q8" value="B" /> <span>(B) P₂ to finish earlier (at t = 10 instead of t = 15), while P₁ finishes at t = 15.</span></label></li>
+          <li><label><input type="checkbox" name="Q8" value="C" /> <span>(C) Both P₁ and P₂ to finish at the exact same completion times as before.</span></label></li>
+          <li><label><input type="checkbox" name="Q8" value="D" /> <span>(D) P₁ to starve permanently behind P₂'s second CPU burst.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q9" data-type="NAT" data-marks="2">
+        <div class="q-header">Q9. [NAT | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">A single-processor system admits processes at a steady rate of 12 processes per minute. Each process requires exactly 4.5 seconds of CPU execution time. What is the maximum context-switch overhead (in seconds per process) that the system can tolerate before CPU utilization exceeds 100%? (Answer up to one decimal place)</p>
+        <div class="nat-wrap"><label for="nat-Q9">Answer:</label><input id="nat-Q9" class="nat-input" type="text" inputmode="decimal" name="Q9" /></div>
+      </section>
+      <section class="question" data-id="Q10" data-type="MSQ" data-marks="1">
+        <div class="q-header">Q10. [MSQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">Which of the following statements accurately characterize CPU-bound and I/O-bound processes in a multiprogrammed operating system?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q10" value="A" /> <span>(A) CPU-bound processes typically have long CPU bursts and infrequent I/O requests.</span></label></li>
+          <li><label><input type="checkbox" name="Q10" value="B" /> <span>(B) Running only I/O-bound processes often leaves the CPU idle while all jobs wait for I/O.</span></label></li>
+          <li><label><input type="checkbox" name="Q10" value="C" /> <span>(C) Running only CPU-bound processes maximizes both CPU and I/O device utilization.</span></label></li>
+          <li><label><input type="checkbox" name="Q10" value="D" /> <span>(D) A balanced mix of both types overlaps CPU execution with I/O operations.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q11" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q11. [MCQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Three processes run under FCFS (δ = 0) with lifecycles ⟨BT₁, IOBT, BT₂⟩: P₁(AT=0, ⟨3, 5, 3⟩), P₂(AT=2, ⟨3, 10, 2⟩), P₃(AT=3, ⟨1, 3, 5⟩). Switching from multiple independent I/O devices to a single shared FIFO I/O device increases the final schedule length L primarily because:</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q11" value="A" /> <span>(A) P₁ must wait in the ready queue behind P₃ before starting its first CPU burst.</span></label></li>
+          <li><label><input type="checkbox" name="Q11" value="B" /> <span>(B) P₂ and P₃ incur sequential I/O queueing delay behind P₁ on the shared device.</span></label></li>
+          <li><label><input type="checkbox" name="Q11" value="C" /> <span>(C) Total CPU burst time across all three processes doubles on a single I/O device.</span></label></li>
+          <li><label><input type="checkbox" name="Q11" value="D" /> <span>(D) FCFS disables the blocked state and forces busy waiting on the CPU.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q12" data-type="NAT" data-marks="2">
+        <div class="q-header">Q12. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Using the same FCFS data as Q7: P₁(AT=5, BT=2), P₂(AT=3, BT=1), P₃(AT=8, BT=4), with δ = 0. If schedule length is measured starting from t = 0 (i.e., L = max(CTᵢ) − 0), what is the percentage of CPU idleness during L? (Rounded off to two decimal places)</p>
+        <div class="nat-wrap"><label for="nat-Q12">Answer:</label><input id="nat-Q12" class="nat-input" type="text" inputmode="decimal" name="Q12" /></div>
+      </section>
+      <section class="question" data-id="Q13" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q13. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">In a single-CPU system executing FCFS (δ = 0), P₁ arrives at t = 0 with BT = 50 ms, and P₂, P₃, P₄, P₅ arrive at t = 1, 2, 3, 4 ms respectively, each with BT = 2 ms. If P₁ had instead arrived at t = 5 ms, the average waiting time of the five processes would:</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q13" value="A" /> <span>(A) Remain unchanged because the sum of all CPU bursts is still 58 ms.</span></label></li>
+          <li><label><input type="checkbox" name="Q13" value="B" /> <span>(B) Increase because P₁ must wait behind four processes before starting.</span></label></li>
+          <li><label><input type="checkbox" name="Q13" value="C" /> <span>(C) Drop sharply from approximately 49.6 ms to 1.6 ms by removing the convoy effect.</span></label></li>
+          <li><label><input type="checkbox" name="Q13" value="D" /> <span>(D) Become zero for all five processes because no arrival occurs after t = 5 ms.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q14" data-type="NAT" data-marks="1">
+        <div class="q-header">Q14. [NAT | 1 Mark | 1-Mark]</div>
+        <p class="q-text">Three processes are scheduled under non-preemptive FCFS (δ = 0): P₀(AT=0, BT=6), P₁(AT=4, BT=8), P₂(AT=4, BT=2). If the tie-breaking rule is changed from 'lower PID first' to 'higher PID first', by how many milliseconds does the average waiting time decrease? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q14">Answer:</label><input id="nat-Q14" class="nat-input" type="text" inputmode="decimal" name="Q14" /></div>
+      </section>
+      <section class="question" data-id="Q15" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q15. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">In an FCFS schedule (δ = 0) of five CPU-only processes ordered by arrival time (P₁ through P₅), WT(P₁) = 0 and WT(P₂), WT(P₃), WT(P₅) are all strictly positive, while WT(P₄) = 0. Which relation MUST hold?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q15" value="A" /> <span>(A) BT(P₄) < BT(P₃)</span></label></li>
+          <li><label><input type="checkbox" name="Q15" value="B" /> <span>(B) AT(P₄) < CT(P₃)</span></label></li>
+          <li><label><input type="checkbox" name="Q15" value="C" /> <span>(C) TAT(P₄) = WT(P₄)</span></label></li>
+          <li><label><input type="checkbox" name="Q15" value="D" /> <span>(D) AT(P₄) ≥ CT(P₃)</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q16" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q16. [MSQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">An OS replaces FCFS with non-preemptive Last-Come First-Served (LCFS) on a continuous stream of processes arriving every 3 ms with burst times alternating between 2 ms and 5 ms. Which of the following statements is/are TRUE?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q16" value="A" /> <span>(A) The average CPU burst time (3.5 ms) exceeds the inter-arrival time (3 ms), so the ready queue grows over time.</span></label></li>
+          <li><label><input type="checkbox" name="Q16" value="B" /> <span>(B) Non-preemptive LCFS guarantees bounded waiting time for the earliest arriving process.</span></label></li>
+          <li><label><input type="checkbox" name="Q16" value="C" /> <span>(C) Older processes sitting at the bottom of the ready queue can suffer starvation.</span></label></li>
+          <li><label><input type="checkbox" name="Q16" value="D" /> <span>(D) Average waiting time under LCFS can be drastically higher for long-waiting early jobs than under FCFS.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q17" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q17. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">Processes P₁(AT=0, BT=5), P₂(AT=1, BT=4), and P₃(AT=2, BT=2) are scheduled using preemptive SRTF (δ = 0). Why does NO preemption occur at t = 1 when P₂ arrives?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q17" value="A" /> <span>(A) SRTF checks for preemption only at even clock ticks.</span></label></li>
+          <li><label><input type="checkbox" name="Q17" value="B" /> <span>(B) At t = 1, P₁'s remaining time (4 ms) equals P₂'s burst time (4 ms), so it is not strictly shorter.</span></label></li>
+          <li><label><input type="checkbox" name="Q17" value="C" /> <span>(C) SRTF compares only original burst times, and ties always favor P₂.</span></label></li>
+          <li><label><input type="checkbox" name="Q17" value="D" /> <span>(D) P₂ cannot enter the ready queue while P₁ is executing.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q18" data-type="NAT" data-marks="2">
+        <div class="q-header">Q18. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Four processes arrive as follows: P₁(AT=0, BT=10), P₂(AT=3, BT=6), P₃(AT=7, BT=1), P₄(AT=8, BT=3). Using preemptive SRTF (δ = 0), calculate the average turnaround time (in ms). (Rounded off to two decimal places)</p>
+        <div class="nat-wrap"><label for="nat-Q18">Answer:</label><input id="nat-Q18" class="nat-input" type="text" inputmode="decimal" name="Q18" /></div>
+      </section>
+      <section class="question" data-id="Q19" data-type="NAT" data-marks="2">
+        <div class="q-header">Q19. [NAT | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">Four processes run on a single processor using preemptive SRTF (δ = 0): P₁(AT=0, BT=3), P₂(AT=1, BT=1), P₃(AT=3, BT=3), P₄(AT=4, BT=Z). If the average waiting time of the four processes is exactly 1 ms, what is the integer value of Z? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q19">Answer:</label><input id="nat-Q19" class="nat-input" type="text" inputmode="decimal" name="Q19" /></div>
+      </section>
+      <section class="question" data-id="Q20" data-type="NAT" data-marks="2">
+        <div class="q-header">Q20. [NAT | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">Six jobs arrive simultaneously at t = 0 with CPU burst times 9, 7, 5, 2, 1, and x, where 5 < x < 7. Under non-preemptive SJF (δ = 0), the average completion time of the six jobs is 13 time units. Find the value of x. (Rounded off to two decimal places)</p>
+        <div class="nat-wrap"><label for="nat-Q20">Answer:</label><input id="nat-Q20" class="nat-input" type="text" inputmode="decimal" name="Q20" /></div>
+      </section>
+      <section class="question" data-id="Q21" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q21. [MSQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Consider a workload of CPU-only processes with distinct arrival times scheduled under both non-preemptive SJF and preemptive SRTF (δ = 0). Which of the following statements is/are ALWAYS TRUE?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q21" value="A" /> <span>(A) SRTF always performs strictly more context switches than non-preemptive SJF.</span></label></li>
+          <li><label><input type="checkbox" name="Q21" value="B" /> <span>(B) SRTF yields an average waiting time less than or equal to that of non-preemptive SJF.</span></label></li>
+          <li><label><input type="checkbox" name="Q21" value="C" /> <span>(C) Both algorithms guarantee freedom from starvation for long CPU-bound jobs.</span></label></li>
+          <li><label><input type="checkbox" name="Q21" value="D" /> <span>(D) If all arrivals are tied at t = 0, SRTF completes the longest job strictly earlier than SJF.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q22" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q22. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">Which pair of drawbacks prevents pure SJF/SRTF from being deployed directly as short-term CPU schedulers in general-purpose interactive operating systems?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q22" value="A" /> <span>(A) Unknown future CPU burst times and possible starvation of long processes.</span></label></li>
+          <li><label><input type="checkbox" name="Q22" value="B" /> <span>(B) Fixed time quantum selection and high memory fragmentation.</span></label></li>
+          <li><label><input type="checkbox" name="Q22" value="C" /> <span>(C) Inability to execute I/O operations and lack of user-mode support.</span></label></li>
+          <li><label><input type="checkbox" name="Q22" value="D" /> <span>(D) Violation of mutual exclusion and inability to break PID ties.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q23" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q23. [MCQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">A 100 KB background program abruptly changes behavior from long 30-second bursts to short 5 ms interactive bursts. How do static prediction (based on file size/initial class) and dynamic prediction (exponential averaging) respond?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q23" value="A" /> <span>(A) Static prediction immediately resets to 5 ms; dynamic prediction stays at 30 seconds.</span></label></li>
+          <li><label><input type="checkbox" name="Q23" value="B" /> <span>(B) Both predictors remain permanently locked at 30 seconds.</span></label></li>
+          <li><label><input type="checkbox" name="Q23" value="C" /> <span>(C) Dynamic prediction gradually tracks down toward 5 ms; static prediction stays fixed at its initial estimate.</span></label></li>
+          <li><label><input type="checkbox" name="Q23" value="D" /> <span>(D) Both predictors immediately jump to 5 ms after a single burst regardless of α.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q24" data-type="NAT" data-marks="2">
+        <div class="q-header">Q24. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">An OS uses exponential averaging τₙ₊₁ = α·tₙ + (1 − α)·τₙ with smoothing factor α = 0.5 and initial prediction τ₁ = 10 ms. If the first three actual CPU bursts are t₁ = 4 ms, t₂ = 8 ms, and t₃ = 12 ms, what is the predicted length of the fourth CPU burst τ₄ (in ms)? (Rounded off to two decimal places)</p>
+        <div class="nat-wrap"><label for="nat-Q24">Answer:</label><input id="nat-Q24" class="nat-input" type="text" inputmode="decimal" name="Q24" /></div>
+      </section>
+      <section class="question" data-id="Q25" data-type="NAT" data-marks="2">
+        <div class="q-header">Q25. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Using exponential averaging with initial guess τ₁ = 10 ms and actual bursts t₁ = 4 ms, t₂ = 4 ms, and a sudden spike t₃ = 40 ms, compute the predicted fourth burst τ₄ (in ms) when α = 0.8. (Rounded off to two decimal places)</p>
+        <div class="nat-wrap"><label for="nat-Q25">Answer:</label><input id="nat-Q25" class="nat-input" type="text" inputmode="decimal" name="Q25" /></div>
+      </section>
+      <section class="question" data-id="Q26" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q26. [MSQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Consider the exponential averaging recurrence τₙ₊₁ = α·tₙ + (1 − α)·τₙ with α ∈ [0, 1]. Which of the following statements is/are TRUE?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q26" value="A" /> <span>(A) When α = 0, recent actual burst measurements tₙ are completely ignored.</span></label></li>
+          <li><label><input type="checkbox" name="Q26" value="B" /> <span>(B) When α = 1, only the most recent actual burst tₙ determines τₙ₊₁.</span></label></li>
+          <li><label><input type="checkbox" name="Q26" value="C" /> <span>(C) For α ∈ (0, 1), the coefficient of tₙ₋ₖ shrinks geometrically as α(1 − α)ᵏ.</span></label></li>
+          <li><label><input type="checkbox" name="Q26" value="D" /> <span>(D) If α = 0 and all processes share the same τ₁, non-preemptive SJF reduces to FCFS (with tie-breaking).</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q27" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q27. [MCQ | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">A process strictly alternates between short and long CPU bursts: 2, 20, 2, 20, ... with initial prediction τ₁ = 11. In steady state, why does α = 1 produce a strictly worse mean absolute prediction error than α = 0.5?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q27" value="A" /> <span>(A) α = 1 causes arithmetic overflow when bursts alternate evenly.</span></label></li>
+          <li><label><input type="checkbox" name="Q27" value="B" /> <span>(B) α = 0.5 converges exactly to 2 before short bursts and 20 before long bursts.</span></label></li>
+          <li><label><input type="checkbox" name="Q27" value="C" /> <span>(C) α = 1 ignores every second burst and retains only τ₁ forever.</span></label></li>
+          <li><label><input type="checkbox" name="Q27" value="D" /> <span>(D) α = 1 always predicts the opposite extreme (error = 18 per burst), while α = 0.5 damps oscillations toward 11.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q28" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q28. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">In Highest Response Ratio Next (HRRN), rewriting the response ratio as RR = 1 + (WT / BT) directly explains how HRRN balances short-job preference against starvation because:</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q28" value="A" /> <span>(A) When WT is large, BT is multiplied by zero so all processes tie at RR = 1.</span></label></li>
+          <li><label><input type="checkbox" name="Q28" value="B" /> <span>(B) Small BT boosts RR for newly arrived jobs, while growing WT eventually lifts RR for long waiting jobs.</span></label></li>
+          <li><label><input type="checkbox" name="Q28" value="C" /> <span>(C) Growing WT decreases RR, preventing long jobs from blocking shorter ones.</span></label></li>
+          <li><label><input type="checkbox" name="Q28" value="D" /> <span>(D) HRRN preempts any running job the moment a waiting job exceeds RR = 2.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q29" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q29. [MCQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Five processes are scheduled under non-preemptive HRRN (δ = 0, lowest PID tie-break): P₁(AT=0, BT=3), P₂(AT=2, BT=6), P₃(AT=4, BT=4), P₄(AT=6, BT=5), P₅(AT=8, BT=2). Immediately after P₂ completes at t = 9, which process is dispatched next?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q29" value="A" /> <span>(A) P₄, because its burst time is closest to the mean burst time.</span></label></li>
+          <li><label><input type="checkbox" name="Q29" value="B" /> <span>(B) P₅, because it has the shortest burst time among waiting processes.</span></label></li>
+          <li><label><input type="checkbox" name="Q29" value="C" /> <span>(C) P₃, because its response ratio (2.25) exceeds both P₄ (1.60) and P₅ (1.50).</span></label></li>
+          <li><label><input type="checkbox" name="Q29" value="D" /> <span>(D) P₄ and P₅ tie at RR = 2.25 and P₄ wins by lower PID.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q30" data-type="NAT" data-marks="2">
+        <div class="q-header">Q30. [NAT | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">Under HRRN, a long job with BT = 1000 ms competes against a continuous stream of short jobs (each with BT = 1 ms) that arrive every 1 ms. What exact waiting time (in ms) must the long job reach before its response ratio equals that of a short job that has waited 1 ms? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q30">Answer:</label><input id="nat-Q30" class="nat-input" type="text" inputmode="decimal" name="Q30" /></div>
+      </section>
+      <section class="question" data-id="Q31" data-type="NAT" data-marks="2">
+        <div class="q-header">Q31. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Three processes arrive at t = 0: A(BT=4), B(BT=6), and C(BT=9). They are scheduled using preemptive Longest Remaining Time First (LRTF) with δ = 0, breaking ties by lowest PID (A < B < C). What is the average completion time (in ms) of all three processes? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q31">Answer:</label><input id="nat-Q31" class="nat-input" type="text" inputmode="decimal" name="Q31" /></div>
+      </section>
+      <section class="question" data-id="Q32" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q32. [MSQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Compare preemptive LRTF and preemptive SRTF on n processes arriving simultaneously at t = 0 with distinct integer burst times b₁ < b₂ < ... < bₙ (δ = 0). Which of the following statements is/are TRUE?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q32" value="A" /> <span>(A) SRTF executes every process to completion with zero mid-burst preemptions.</span></label></li>
+          <li><label><input type="checkbox" name="Q32" value="B" /> <span>(B) LRTF minimizes average turnaround time across the n processes.</span></label></li>
+          <li><label><input type="checkbox" name="Q32" value="C" /> <span>(C) LRTF triggers frequent context switches once remaining burst times equalize and decrement in lockstep.</span></label></li>
+          <li><label><input type="checkbox" name="Q32" value="D" /> <span>(D) Both algorithms always produce the same number of context switches.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q33" data-type="NAT" data-marks="1">
+        <div class="q-header">Q33. [NAT | 1 Mark | 1-Mark]</div>
+        <p class="q-text">In a static priority system (δ = 0), high-priority interactive events arrive regularly every 4 ms and each consumes 3 ms of CPU time. What percentage of total CPU bandwidth remains available for low-priority batch jobs? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q33">Answer:</label><input id="nat-Q33" class="nat-input" type="text" inputmode="decimal" name="Q33" /></div>
+      </section>
+      <section class="question" data-id="Q34" data-type="NAT" data-marks="2">
+        <div class="q-header">Q34. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Three periodic tasks P₁, P₂, P₃ have their first instances arrive at t = 1 ms. Their periods are (3, 7, 20) ms and CPU bursts are (1, 2, 4) ms respectively. Under preemptive priority scheduling where priority = 1/period (δ = 0), what is the completion time (in ms) of the first instance of P₃? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q34">Answer:</label><input id="nat-Q34" class="nat-input" type="text" inputmode="decimal" name="Q34" /></div>
+      </section>
+      <section class="question" data-id="Q35" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q35. [MCQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">In the periodic system of Q34 (periods 3, 7, 20 ms; bursts 1, 2, 4 ms), suppose P₁'s CPU burst increases from 1 ms to 2 ms while all periods remain unchanged. What is the new CPU utilization U = Σ(Cᵢ / Tᵢ) and its schedulability implication?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q35" value="A" /> <span>(A) U ≈ 1.152 (> 1.0), so the processor is overloaded and deadlines cannot all be met.</span></label></li>
+          <li><label><input type="checkbox" name="Q35" value="B" /> <span>(B) U ≈ 0.852 (< 1.0), so all tasks remain trivially schedulable.</span></label></li>
+          <li><label><input type="checkbox" name="Q35" value="C" /> <span>(C) U = 1.000, so zero idle time exists and P₃ finishes exactly at t = 20 ms.</span></label></li>
+          <li><label><input type="checkbox" name="Q35" value="D" /> <span>(D) U ≈ 0.667, because only the highest-priority task P₁ contributes to utilization.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q36" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q36. [MSQ | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">In a preemptive dynamic-priority scheduler, every arriving process starts with priority 0. The running process changes priority at rate β, while each waiting process in the ready queue changes priority at rate α. Which parameter-to-discipline mappings is/are CORRECT?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q36" value="A" /> <span>(A) β > α > 0 yields FCFS (no waiting process can overtake the running process).</span></label></li>
+          <li><label><input type="checkbox" name="Q36" value="B" /> <span>(B) α < β < 0 yields preemptive LCFS (newly arriving priority-0 jobs preempt older negative-priority jobs).</span></label></li>
+          <li><label><input type="checkbox" name="Q36" value="C" /> <span>(C) β > α > 0 yields SRTF.</span></label></li>
+          <li><label><input type="checkbox" name="Q36" value="D" /> <span>(D) α > β > 0 allows waiting processes to age upward and eventually preempt the running process.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q37" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q37. [MCQ | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">A scheduler assigns every CPU-only process arriving at t = 0 a priority strictly proportional to its cumulative waiting time (starting at 0), and re-evaluates priorities every T time units (δ = 0). This scheduling policy is equivalent to:</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q37" value="A" /> <span>(A) Non-preemptive FCFS.</span></label></li>
+          <li><label><input type="checkbox" name="Q37" value="B" /> <span>(B) Preemptive Longest Remaining Time First (LRTF).</span></label></li>
+          <li><label><input type="checkbox" name="Q37" value="C" /> <span>(C) Round Robin with time quantum T.</span></label></li>
+          <li><label><input type="checkbox" name="Q37" value="D" /> <span>(D) Static priority scheduling with PID tie-breaking.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q38" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q38. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">In Round Robin scheduling with quantum TQ = 2 ms (δ = 0), suppose P₁(AT=0, BT=5), P₂(AT=3, BT=4), P₃(AT=5, BT=3). If the OS enqueues a new arrival BEFORE a simultaneously preempted running process, compared to the reverse order, the completion time of P₁:</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q38" value="A" /> <span>(A) Stays identical at 7 ms.</span></label></li>
+          <li><label><input type="checkbox" name="Q38" value="B" /> <span>(B) Increases from 5 ms to 7 ms.</span></label></li>
+          <li><label><input type="checkbox" name="Q38" value="C" /> <span>(C) Decreases from 7 ms to 5 ms.</span></label></li>
+          <li><label><input type="checkbox" name="Q38" value="D" /> <span>(D) Increases from 7 ms to 12 ms.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q39" data-type="NAT" data-marks="1">
+        <div class="q-header">Q39. [NAT | 1 Mark | 1-Mark]</div>
+        <p class="q-text">Four processes A, B, C, D arrive in that order at t = 0⁺ with CPU bursts of 4, 1, 8, and 1 ms respectively. Using Round Robin scheduling with time quantum TQ = 1 ms (δ = 0), what is the completion time (in ms) of process A? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q39">Answer:</label><input id="nat-Q39" class="nat-input" type="text" inputmode="decimal" name="Q39" /></div>
+      </section>
+      <section class="question" data-id="Q40" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q40. [MSQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Consider Round Robin scheduling with time quantum q and non-zero context-switch overhead s. Which of the following statements is/are TRUE?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q40" value="A" /> <span>(A) As q approaches 0, CPU efficiency approaches 100%.</span></label></li>
+          <li><label><input type="checkbox" name="Q40" value="B" /> <span>(B) As q grows larger than max(BTᵢ), Round Robin degenerates into non-preemptive FCFS.</span></label></li>
+          <li><label><input type="checkbox" name="Q40" value="C" /> <span>(C) Very small q improves interactive response time at the cost of higher context-switch overhead.</span></label></li>
+          <li><label><input type="checkbox" name="Q40" value="D" /> <span>(D) Very large q lowers context-switch overhead at the cost of poorer interactive response time.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q41" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q41. [MCQ | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">A system runs n CPU-bound processes arriving at t = 0⁺ with very large burst times under Round Robin with scheduling overhead s seconds per switch and time quantum q seconds. To guarantee that each process receives its turn at the CPU at least once every t seconds (measured from completion of its previous quantum to the start of its next run), q must satisfy:</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q41" value="A" /> <span>(A) q ≥ (t − ns) / (n − 1)</span></label></li>
+          <li><label><input type="checkbox" name="Q41" value="B" /> <span>(B) q ≤ (t + ns) / (n + 1)</span></label></li>
+          <li><label><input type="checkbox" name="Q41" value="C" /> <span>(C) q = t / n</span></label></li>
+          <li><label><input type="checkbox" name="Q41" value="D" /> <span>(D) q ≤ (t − ns) / (n − 1)</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q42" data-type="NAT" data-marks="2">
+        <div class="q-header">Q42. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Ten identical processes arrive at t = 0 under Round Robin (TQ = 20 ms, dispatcher overhead δ = 2 ms per load). Each process issues 20 requests; each request needs 20 ms CPU followed by 10 ms concurrent I/O before issuing the next request. What is the start time (in ms) of the 2nd request of P₁? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q42">Answer:</label><input id="nat-Q42" class="nat-input" type="text" inputmode="decimal" name="Q42" /></div>
+      </section>
+      <section class="question" data-id="Q43" data-type="MCQ" data-marks="2">
+        <div class="q-header">Q43. [MCQ | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">Two processes arrive at t = 0 (P₁ slightly before P₂): P₁ executes 4 rounds of (3 ms CPU + 5 ms I/O), and P₂ requires 15 ms pure CPU. Under SRTF, CT(P₁) = 32 and CT(P₂) = 24; under Round Robin (TQ = 4 ms), CT(P₁) = 32 and CT(P₂) = 21. Why does P₂ finish 3 ms earlier under RR?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q43" value="A" /> <span>(A) Under SRTF, returning P₁ (3 ms remaining burst) repeatedly preempts P₂; RR lets P₂ consume its full 4 ms slice when at the front of the queue.</span></label></li>
+          <li><label><input type="checkbox" name="Q43" value="B" /> <span>(B) Under RR, P₁'s I/O bursts are executed on the CPU instead of I/O devices.</span></label></li>
+          <li><label><input type="checkbox" name="Q43" value="C" /> <span>(C) Under SRTF, P₂ is blocked during P₁'s 5 ms I/O phases.</span></label></li>
+          <li><label><input type="checkbox" name="Q43" value="D" /> <span>(D) Under RR, total CPU time required by P₂ drops from 15 ms to 12 ms.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q44" data-type="MSQ" data-marks="1">
+        <div class="q-header">Q44. [MSQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">Compared to a single ready-queue scheduler, which of the following statements accurately describe Multilevel Queue (MLQ) scheduling?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q44" value="A" /> <span>(A) MLQ partitions processes into distinct queues by class (e.g., system, interactive, batch).</span></label></li>
+          <li><label><input type="checkbox" name="Q44" value="B" /> <span>(B) Each queue in MLQ can run its own scheduling algorithm suited to its workload.</span></label></li>
+          <li><label><input type="checkbox" name="Q44" value="C" /> <span>(C) Strict fixed-priority scheduling across MLQ queues can starve lower-priority queues.</span></label></li>
+          <li><label><input type="checkbox" name="Q44" value="D" /> <span>(D) Processes in pure MLQ automatically migrate between queues based on CPU burst history.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q45" data-type="NAT" data-marks="2">
+        <div class="q-header">Q45. [NAT | 2 Marks | 2-Mark]</div>
+        <p class="q-text">A CPU-bound process with BT = 80 s (no I/O) enters a Multilevel Feedback Queue (MLFQ). Queue 0 has time quantum TQ₀ = 4 s, and each lower queue increases the quantum by +10 s (i.e., TQ₁ = 14 s, TQ₂ = 24 s, ...). How many times is the process interrupted (demoted) before completing execution? (Answer in integer)</p>
+        <div class="nat-wrap"><label for="nat-Q45">Answer:</label><input id="nat-Q45" class="nat-input" type="text" inputmode="decimal" name="Q45" /></div>
+      </section>
+      <section class="question" data-id="Q46" data-type="MCQ" data-marks="1">
+        <div class="q-header">Q46. [MCQ | 1 Mark | 1-Mark]</div>
+        <p class="q-text">In an MLFQ with queues Q₀ (TQ = 3), Q₁ (TQ = 5), and Q₂ (TQ = 7), a process exhausts its quantum in Q₀ and moves to Q₁ while two other processes remain in Q₀. Under strict inter-queue priority, when will the demoted process in Q₁ be dispatched?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q46" value="A" /> <span>(A) Immediately after its demotion, ahead of the remaining Q₀ processes.</span></label></li>
+          <li><label><input type="checkbox" name="Q46" value="B" /> <span>(B) Only after every process in Q₂ has terminated.</span></label></li>
+          <li><label><input type="checkbox" name="Q46" value="C" /> <span>(C) Only when Q₀ becomes completely empty.</span></label></li>
+          <li><label><input type="checkbox" name="Q46" value="D" /> <span>(D) Exactly 5 time units after entering Q₁ regardless of Q₀ occupancy.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q47" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q47. [MSQ | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">A malicious CPU-bound process exploits an MLFQ that keeps processes in the highest-priority queue Q₀ whenever they relinquish the CPU before their quantum expires. Which of the following outcomes occur?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q47" value="A" /> <span>(A) The process is immediately demoted to Q₂ for releasing the CPU early.</span></label></li>
+          <li><label><input type="checkbox" name="Q47" value="B" /> <span>(B) Issuing a dummy I/O request just before TQ₀ expires lets it stay in Q₀ and monopolize CPU priority.</span></label></li>
+          <li><label><input type="checkbox" name="Q47" value="C" /> <span>(C) All legitimate interactive jobs receive faster response times as a result.</span></label></li>
+          <li><label><input type="checkbox" name="Q47" value="D" /> <span>(D) Legitimate interactive and lower-queue processes experience degraded response time or starvation.</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q48" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q48. [MSQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Which of the following scheduling algorithms are strictly NON-PREEMPTIVE in their standard textbook definition?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q48" value="A" /> <span>(A) First-Come, First-Served (FCFS)</span></label></li>
+          <li><label><input type="checkbox" name="Q48" value="B" /> <span>(B) Highest Response Ratio Next (HRRN)</span></label></li>
+          <li><label><input type="checkbox" name="Q48" value="C" /> <span>(C) Shortest Remaining Time First (SRTF)</span></label></li>
+          <li><label><input type="checkbox" name="Q48" value="D" /> <span>(D) Shortest Job First (SJF)</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q49" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q49. [MSQ | 2 Marks | 2-Mark]</div>
+        <p class="q-text">Which of the following scheduling algorithms can suffer from starvation of a process under an infinite stream of newly arriving processes (assuming no aging mechanism is added)?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q49" value="A" /> <span>(A) Preemptive Static Priority Scheduling</span></label></li>
+          <li><label><input type="checkbox" name="Q49" value="B" /> <span>(B) Round Robin with finite time quantum q</span></label></li>
+          <li><label><input type="checkbox" name="Q49" value="C" /> <span>(C) Shortest Remaining Time First (SRTF)</span></label></li>
+          <li><label><input type="checkbox" name="Q49" value="D" /> <span>(D) First-Come, First-Served (FCFS) with finite burst times</span></label></li>
+        </ul>
+      </section>
+      <section class="question" data-id="Q50" data-type="MSQ" data-marks="2">
+        <div class="q-header">Q50. [MSQ | 2 Marks | 2-Mark Hard]</div>
+        <p class="q-text">Which of the following algorithm–limitation pairings are CORRECT?</p>
+        <ul class="options">
+          <li><label><input type="checkbox" name="Q50" value="A" /> <span>(A) SRTF requires advance knowledge of future CPU burst time and can starve long jobs.</span></label></li>
+          <li><label><input type="checkbox" name="Q50" value="B" /> <span>(B) FCFS exhibits the convoy effect, degrading interactive response time.</span></label></li>
+          <li><label><input type="checkbox" name="Q50" value="C" /> <span>(C) Round Robin with a very small time quantum incurs excessive context-switch overhead.</span></label></li>
+          <li><label><input type="checkbox" name="Q50" value="D" /> <span>(D) Fixed-priority MLFQ without aging can starve long CPU-bound jobs in lower queues.</span></label></li>
+        </ul>
+      </section>
+    </form>
+    <footer class="footer-bar">
+      <div class="counter" id="answered-counter">Answered: 0 / 50</div>
+      <button type="button" class="export-btn" id="export-btn">Export Answers (JSON)</button>
+      <p class="status-msg" id="export-status"></p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const sections = Array.from(document.querySelectorAll('.question'));
+      const counterEl = document.getElementById('answered-counter');
+      const statusEl = document.getElementById('export-status');
+
+      // Enforce single-selection for MCQ checkboxes (click again to clear)
+      sections.forEach(function (sec) {
+        if (sec.getAttribute('data-type') === 'MCQ') {
+          const boxes = Array.from(sec.querySelectorAll('input[type="checkbox"]'));
+          boxes.forEach(function (box) {
+            box.addEventListener('change', function () {
+              if (box.checked) {
+                boxes.forEach(function (other) {
+                  if (other !== box) other.checked = false;
+                });
+              }
+              updateCounter();
+            });
+          });
+        } else if (sec.getAttribute('data-type') === 'MSQ') {
+          sec.querySelectorAll('input[type="checkbox"]').forEach(function (box) {
+            box.addEventListener('change', updateCounter);
+          });
+        } else {
+          const inp = sec.querySelector('input.nat-input');
+          if (inp) inp.addEventListener('input', updateCounter);
+        }
+      });
+
+      function getSelected(sec) {
+        const type = sec.getAttribute('data-type');
+        if (type === 'NAT') {
+          const inp = sec.querySelector('input.nat-input');
+          const raw = inp ? inp.value.trim() : '';
+          return raw;
+        }
+        return Array.from(sec.querySelectorAll('input[type="checkbox"]:checked')).map(function (cb) {
+          return cb.value;
+        });
+      }
+
+      function updateCounter() {
+        let count = 0;
+        sections.forEach(function (sec) {
+          const sel = getSelected(sec);
+          if (Array.isArray(sel) ? sel.length > 0 : sel !== '') count++;
+        });
+        counterEl.textContent = 'Answered: ' + count + ' / ' + sections.length;
+        return count;
+      }
+
+      document.getElementById('export-btn').addEventListener('click', function () {
+        const answers = [];
+        let answeredCount = 0;
+
+        sections.forEach(function (sec) {
+          const id = sec.getAttribute('data-id');
+          const type = sec.getAttribute('data-type');
+          const marks = Number(sec.getAttribute('data-marks'));
+          const selected = getSelected(sec);
+          const isAnswered = Array.isArray(selected) ? selected.length > 0 : selected !== '';
+          if (isAnswered) answeredCount++;
+          answers.push({
+            id: id,
+            type: type,
+            marks: marks,
+            selected: selected
+          });
+        });
+
+        const payload = {
+          topic: "Operating Systems - CPU Scheduling (GATE BT Level 4)",
+          total_questions: sections.length,
+          answered_count: answeredCount,
+          exported_at: new Date().toISOString(),
+          answers: answers
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cpu_scheduling_gate_bt4_answers.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        statusEl.textContent = 'Exported ' + answeredCount + ' / ' + sections.length + ' answers to cpu_scheduling_gate_bt4_answers.json.';
+      });
+    })();
+  </script>
+</body>
+</html>

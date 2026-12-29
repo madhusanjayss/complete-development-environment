@@ -1,0 +1,75 @@
+{
+  "verified_date": "2026-12-29",
+  "source": "Live YouTube channel Videos tab (Popular sort) verified via built-in browser subagent",
+  "channel": {
+    "name": "Asianometry",
+    "handle": "@Asianometry",
+    "url": "https://www.youtube.com/@Asianometry",
+    "videos_tab_url": "https://www.youtube.com/@Asianometry/videos",
+    "subscribers_displayed": "979k",
+    "total_videos_displayed": 758,
+    "monthly_views_30d_est": "4.38M - 4.90M (VidIQ/NexLev Dec 2026)"
+  },
+  "top_5_videos": [
+    {
+      "rank": 1,
+      "title": "Why the Soviet Computer Failed",
+      "url": "https://www.youtube.com/watch?v=dnHdqPBrtH8",
+      "views_displayed": "4.1M",
+      "duration": "18:57",
+      "upload_age": "4 yr ago",
+      "topic": "Cold War computing & industrial policy failure",
+      "category": "Technology & Industrial History",
+      "thumbnail_style": "Vintage mainframe/tape-drive room photo; white uppercase text on green rectangular strips ('WHY SOVIET COMPUTERS FAILED'); small red 'asianometry' pill top-right",
+      "storytelling_format": "Historical ambition -> architectural cloning/policy mistake -> bottleneck cascade -> structural collapse"
+    },
+    {
+      "rank": 2,
+      "title": "What Eating the Rich Did For Japan",
+      "url": "https://www.youtube.com/watch?v=5_-Ac68FKG4",
+      "views_displayed": "2.8M",
+      "duration": "18:08",
+      "upload_age": "5 yr ago",
+      "topic": "Post-WWII Japanese land reform & zaibatsu dissolution",
+      "category": "Economic & Industrial History",
+      "thumbnail_style": "Colorized vintage Tokyo streetscape; green text strips top-left; red brand pill top-right",
+      "storytelling_format": "Provocative economic paradox -> historical reform mechanics -> unexpected growth outcome"
+    },
+    {
+      "rank": 3,
+      "title": "How China Got the Bomb",
+      "url": "https://www.youtube.com/watch?v=ZpBxBuIzbV8",
+      "views_displayed": "2.3M",
+      "duration": "25:39",
+      "upload_age": "3 yr ago",
+      "topic": "State-led megaproject engineering & geopolitics",
+      "category": "Geopolitics & Tech History",
+      "thumbnail_style": "B&W archival mushroom cloud silhouette photo; green text strips bottom-left; red brand pill top-right",
+      "storytelling_format": "Geopolitical crisis -> scientific/engineering race -> supply-chain constraint -> milestone breakthrough"
+    },
+    {
+      "rank": 4,
+      "title": "How the Soviets Landed on Venus",
+      "url": "https://www.youtube.com/watch?v=UEmlOjKmL68",
+      "views_displayed": "2.0M",
+      "duration": "17:25",
+      "upload_age": "5 yr ago",
+      "topic": "Venera program extreme-environment spacecraft engineering",
+      "category": "Aerospace & Engineering History",
+      "thumbnail_style": "Museum photo of Soviet Venera lander marked CCCP; green text strips left; red brand pill top-right",
+      "storytelling_format": "Hostile physics problem -> iterative failures -> clever engineering solution -> historic triumph"
+    },
+    {
+      "rank": 5,
+      "title": "The Dawn and Dusk of Sun Microsystems",
+      "url": "https://www.youtube.com/watch?v=P1TsVW4P5DI",
+      "views_displayed": "1.7M",
+      "duration": "18:33",
+      "upload_age": "4 yr ago",
+      "topic": "Rise and fall of a foundational Silicon Valley hardware/software giant",
+      "category": "Tech Business History",
+      "thumbnail_style": "B&W archival photo of 4 founders around workstation; green text strips bottom-left ('THE RISE AND FALL OF SUN MICROSYSTEMS'); red brand pill top-right",
+      "storytelling_format": "Origin insight -> market dominance -> strategic misstep/disruption -> decline & acquisition"
+    }
+  ]
+}

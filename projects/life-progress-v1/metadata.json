@@ -1,0 +1,6 @@
+{
+  "name": "Life Progress",
+  "description": "Minimalist tablet-first personal time tracking and performance analytics app for monitoring Study, Instagram, YouTube, Video Games, and Sleep sessions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

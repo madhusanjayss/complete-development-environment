@@ -1,0 +1,80 @@
+﻿[
+    {
+        "directory":  "android-cli-plugin",
+        "name":  "android-cli-plugin",
+        "version":  "1.0.16625370",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "chemistry",
+        "name":  "chemistry",
+        "version":  "1.1.0",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "chrome-devtools-plugin",
+        "name":  "chrome-devtools-plugin",
+        "version":  "1.14.0",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "firebase",
+        "name":  "firebase",
+        "version":  "1.0.3-agy.d2375b50",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "flutter",
+        "name":  "flutter",
+        "version":  "1.0.9",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "gdrive",
+        "name":  "gdrive",
+        "version":  "0.0.13",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "gemini-api",
+        "name":  "gemini-api",
+        "version":  "2.16.0",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "genomics",
+        "name":  "genomics",
+        "version":  "1.1.0",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "google_maps_platform",
+        "name":  "google_maps_platform",
+        "version":  "1.0.0",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "google-antigravity-sdk",
+        "name":  "google-antigravity-sdk",
+        "version":  "0.0.9",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "modern-web-guidance-plugin",
+        "name":  "modern-web-guidance-plugin",
+        "version":  "1.0.5",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "science-overview",
+        "name":  "science-overview",
+        "version":  "1.0.2",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    },
+    {
+        "directory":  "scientific-literature",
+        "name":  "scientific-literature",
+        "version":  "1.1.0",
+        "source":  "Antigravity Marketplace (third-party/upstream, reinstall via Plugins Manager)"
+    }
+]

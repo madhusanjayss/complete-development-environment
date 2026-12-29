@@ -1,0 +1,1107 @@
+1
+00:00:00,102 --> 00:00:03,904
+Every time someone tries to explain the artificial intelligence boom
+
+2
+00:00:04,191 --> 00:00:08,032
+they point to the same three things Nvidia's graphics processors
+
+3
+00:00:08,292 --> 00:00:12,719
+TSMC's nanometer factories in Taiwan and the sheer electrical hunger
+
+4
+00:00:12,732 --> 00:00:18,336
+of gigawatt-scale power grids Those bottlenecks are real You can
+
+5
+00:00:18,268 --> 00:00:23,479
+photograph a chip fab You can measure a substation You
+
+6
+00:00:23,424 --> 00:00:27,826
+can read an earnings call about GPU shipments Yet hidden
+
+7
+00:00:27,838 --> 00:00:32,500
+underneath every multi-million-dollar server rack literally woven inside the dark
+
+8
+00:00:32,513 --> 00:00:35,432
+board that holds the silicon flat and strung by the
+
+9
+00:00:35,300 --> 00:00:38,880
+thousands of miles between every cluster sits a far older
+
+10
+00:00:39,154 --> 00:00:44,792
+far quieter material Glass Not the glass in your windows
+
+11
+00:00:45,690 --> 00:00:49,456
+Not the screen you are watching this video on We
+
+12
+00:00:49,388 --> 00:00:53,776
+are talking about two radically different almost absurdly specialized forms
+
+13
+00:00:53,789 --> 00:00:58,101
+of engineered glass The first is a translucent cloth spun
+
+14
+00:00:58,114 --> 00:01:02,427
+from silica and alumina in Fukushima Prefecture Japan by a
+
+15
+00:01:02,268 --> 00:01:06,109
+former silk-spinning company called Nittobo a firm that holds roughly
+
+16
+00:01:06,122 --> 00:01:09,247
+ninety percent of the global market for the exact fiberglass
+
+17
+00:01:09,260 --> 00:01:12,867
+fabric stopping modern AI chips from warping apart under heat
+
+18
+00:01:13,766 --> 00:01:16,685
+The second is optical glass so pure that light can
+
+19
+00:01:16,565 --> 00:01:20,435
+travel kilometers through it without vanishing an industry anchored since
+
+20
+00:01:20,445 --> 00:01:23,911
+nineteen seventy by Corning which signed a multiyear deal worth
+
+21
+00:01:23,909 --> 00:01:26,838
+up to six billion dollars with Meta in January twenty
+
+22
+00:01:26,851 --> 00:01:31,216
+twenty-six simply to keep its data centers stitched together And
+
+23
+00:01:31,200 --> 00:01:33,557
+right when the industry thought it had reached the physical
+
+24
+00:01:33,570 --> 00:01:37,984
+limit of solid glass researchers began pulling something stranger hollow
+
+25
+00:01:37,997 --> 00:01:41,539
+glass fibers that guide light through pure air cutting latency
+
+26
+00:01:41,552 --> 00:01:46,736
+by roughly a third Welcome to The Bottleneck Ledger Today
+
+27
+00:01:46,997 --> 00:01:50,656
+we trace the invisible glass monopoly inside every AI data
+
+28
+00:01:50,669 --> 00:01:54,705
+center and how a century of textile looms vapor deposition
+
+29
+00:01:54,718 --> 00:01:59,184
+furnaces and microscopic air tubes quietly became the physical ceiling
+
+30
+00:01:59,197 --> 00:02:01,294
+of the artificial intelligence economy
+
+31
+00:02:04,510 --> 00:02:08,080
+To understand why trillion-dollar cloud giants are now waiting in
+
+32
+00:02:07,948 --> 00:02:11,284
+line behind a specialty furnace in northern Japan you have
+
+33
+00:02:11,229 --> 00:02:14,890
+to rewind more than a century In the late nineteenth
+
+34
+00:02:14,903 --> 00:02:19,007
+and early twentieth centuries Fukushima Prefecture and the city of
+
+35
+00:02:18,861 --> 00:02:23,603
+Koriyama were deeply tied to Japan's textile industry Out of
+
+36
+00:02:23,444 --> 00:02:27,728
+that silk-spinning world emerged Nitto Boseki known today as Nittobo
+
+37
+00:02:28,002 --> 00:02:32,624
+taking its formal name in nineteen twenty-three Back then spinning
+
+38
+00:02:32,637 --> 00:02:37,366
+meant natural fibers Nobody imagined a textile loom would one
+
+39
+00:02:37,364 --> 00:02:40,700
+day sit upstream of the most complex computing hardware ever
+
+40
+00:02:40,671 --> 00:02:45,558
+built The pivot happened in nineteen thirty-eight when Nittobo achieved
+
+41
+00:02:45,571 --> 00:02:48,933
+the industrial production of glass fiber putting it among the
+
+42
+00:02:48,800 --> 00:02:54,961
+world's earliest pioneers alongside American industrial labs Melting sand drawing
+
+43
+00:02:54,974 --> 00:02:57,942
+brittle filaments thinner than a strand of hair and weaving
+
+44
+00:02:57,956 --> 00:03:02,630
+them without snapping required obsessive control over temperature furnace chemistry
+
+45
+00:03:02,851 --> 00:03:07,838
+and filament tension For decades glass fiber was mostly known
+
+46
+00:03:07,851 --> 00:03:14,781
+for insulation boats and industrial composites Then came electronics In
+
+47
+00:03:14,726 --> 00:03:19,896
+nineteen sixty-nine Nittobo began supplying specialized glass fabrics for printed
+
+48
+00:03:19,909 --> 00:03:25,378
+circuit boards Circuit boards needed a skeleton resin alone expands
+
+49
+00:03:25,638 --> 00:03:31,263
+flexes and sags when heated Woven fiberglass cloth gave electronics
+
+50
+00:03:31,276 --> 00:03:37,434
+dimensional stability For ordinary consumer gadgets a cheap industry-standard recipe
+
+51
+00:03:37,447 --> 00:03:42,983
+called E-glass worked fine Until processors started running hotter faster
+
+52
+00:03:43,218 --> 00:03:48,569
+and vastly larger In nineteen eighty-four Nittobo introduced something far
+
+53
+00:03:48,582 --> 00:03:54,468
+more difficult to manufacture T-glass a high-silica alumina-rich glass formulation
+
+54
+00:03:54,481 --> 00:03:59,181
+engineered for extraordinarily low thermal expansion and high mechanical stiffness
+
+55
+00:04:00,080 --> 00:04:04,403
+Fourteen years later in nineteen ninety-eight it followed with N-E-glass
+
+56
+00:04:04,702 --> 00:04:08,869
+tuned for low dielectric loss so high-frequency electrical signals wouldn't
+
+57
+00:04:08,882 --> 00:04:12,606
+bleed away as heat inside the board At the time
+
+58
+00:04:12,814 --> 00:04:18,074
+those products were lucrative industrial niches Nobody called them geopolitical
+
+59
+00:04:18,088 --> 00:04:23,908
+chokepoints They were simply obscure catalog codes buried inside materials-science
+
+60
+00:04:23,921 --> 00:04:28,257
+datasheets until the modern AI accelerator exploded in size
+
+61
+00:04:31,478 --> 00:04:34,215
+Why does a piece of woven glass cloth matter so
+
+62
+00:04:34,212 --> 00:04:37,376
+much to a GPU worth tens of thousands of dollars
+
+63
+00:04:38,277 --> 00:04:43,475
+The answer is ruthless mechanical physics Every material expands when
+
+64
+00:04:43,368 --> 00:04:47,222
+it heats up and shrinks when it cools down Engineers
+
+65
+00:04:47,235 --> 00:04:50,464
+measure that stubborn tendency with a number called the Coefficient
+
+66
+00:04:50,478 --> 00:04:55,087
+of Thermal Expansion or C-T-E Here is the problem inside
+
+67
+00:04:55,100 --> 00:04:59,436
+an advanced AI processor package At the very top sit
+
+68
+00:04:59,449 --> 00:05:04,592
+silicon dies and stacks of high-bandwidth memory Silicon expands very
+
+69
+00:05:04,605 --> 00:05:07,616
+little when heated barely a few parts per million per
+
+70
+00:05:07,522 --> 00:05:13,046
+degree Celsius Underneath it sits an organic build-up substrate often
+
+71
+00:05:13,058 --> 00:05:17,368
+built with Ajinomoto Build-up Film layered with microscopic copper traces
+
+72
+00:05:17,381 --> 00:05:22,214
+that route thousands of signals and enormous electrical currents Organic
+
+73
+00:05:22,227 --> 00:05:25,639
+resin and copper want to expand far faster than silicon
+
+74
+00:05:26,537 --> 00:05:30,144
+During manufacturing when the package is baked in solder reflow
+
+75
+00:05:30,157 --> 00:05:33,646
+ovens and again during its operating life as power surges
+
+76
+00:05:33,660 --> 00:05:36,784
+through an AI training run the silicon and the substrate
+
+77
+00:05:36,798 --> 00:05:41,134
+fight each other On a tiny smartphone chip that stress
+
+78
+00:05:41,146 --> 00:05:46,527
+is manageable On a massive multi-chip AI accelerator package like
+
+79
+00:05:46,537 --> 00:05:52,596
+Nvidia's Blackwell or next-generation Rubin platforms it is catastrophic Even
+
+80
+00:05:52,610 --> 00:05:56,685
+microscopic bowing pulls solder joints out of alignment cracks brittle
+
+81
+00:05:56,698 --> 00:06:00,331
+interconnects or leaves the package unable to seat cleanly onto
+
+82
+00:06:00,344 --> 00:06:04,330
+the server board That is where T-glass enters the picture
+
+83
+00:06:05,229 --> 00:06:08,591
+Woven into ultra-thin sheets buried inside the core of the
+
+84
+00:06:08,445 --> 00:06:14,580
+substrate T-glass acts like microscopic rebar inside concrete Because its
+
+85
+00:06:14,539 --> 00:06:18,510
+thermal expansion is dramatically lower than standard E-glass and because
+
+86
+00:06:18,523 --> 00:06:21,974
+its tensile modulus is far higher it pins the substrate
+
+87
+00:06:21,987 --> 00:06:26,948
+flat while heat cycles surge around it Meanwhile low-D-k glass
+
+88
+00:06:26,961 --> 00:06:31,466
+variants like N-E-R glass reduce signal attenuation inside high-speed networking
+
+89
+00:06:31,479 --> 00:06:35,944
+switches pushing hundreds of gigabits per second per lane Swap
+
+90
+00:06:35,957 --> 00:06:40,605
+out standard fiberglass for T-glass and the entire multi-chip skyscraper
+
+91
+00:06:40,618 --> 00:06:44,709
+stays level Run out of T-glass and it doesn't matter
+
+92
+00:06:44,722 --> 00:06:48,524
+how many lithography machines TSMC runs or how much power
+
+93
+00:06:48,537 --> 00:06:51,649
+a utility builds the package simply cannot ship
+
+94
+00:06:55,070 --> 00:06:59,328
+Market-research estimates from TrendForce and Yole Group put Nittobo's dominance
+
+95
+00:06:59,341 --> 00:07:02,778
+in stark relief roughly ninety percent of the global market
+
+96
+00:07:02,792 --> 00:07:05,968
+for T-glass and sixty to seventy percent of the global
+
+97
+00:07:05,982 --> 00:07:10,385
+market for N-E-R glass Think about the parallel with Ajinomoto
+
+98
+00:07:10,398 --> 00:07:15,020
+Build-up Film A-B-F the insulating resin that choked global CPU
+
+99
+00:07:15,033 --> 00:07:20,163
+and GPU supply in twenty twenty-one Nittobo sits right beside
+
+100
+00:07:20,176 --> 00:07:24,567
+it on the same invisible bottleneck tier Substrate giants like
+
+101
+00:07:24,538 --> 00:07:29,174
+Unimicron Nan Ya Plastics and Ibiden cannot build advanced AI
+
+102
+00:07:29,187 --> 00:07:35,244
+substrates without low-C-T-E reinforcement cloth And each successive generation of
+
+103
+00:07:35,124 --> 00:07:40,801
+AI hardware multiplies consumption bigger substrates higher layer counts thicker
+
+104
+00:07:40,814 --> 00:07:46,166
+cores and tighter flatness tolerances In twenty twenty-five and twenty
+
+105
+00:07:46,179 --> 00:07:51,962
+twenty-six that pressure collided with finite furnace physics Unlike software
+
+106
+00:07:52,196 --> 00:07:54,999
+you cannot spin up a new glass-cloth factory in a
+
+107
+00:07:54,814 --> 00:07:59,840
+weekend A semiconductor-grade glass furnace has to melt ultra-pure minerals
+
+108
+00:07:59,853 --> 00:08:04,397
+continuously at extreme temperatures pull flawless filaments with zero bubbles
+
+109
+00:08:04,410 --> 00:08:07,941
+or inclusions spin them into uniform yarn and weave them
+
+110
+00:08:07,874 --> 00:08:11,301
+cleanly enough that a stray micron-scale defect won't short an
+
+111
+00:08:11,155 --> 00:08:15,738
+entire substrate Then every single batch has to survive months
+
+112
+00:08:15,751 --> 00:08:19,749
+of qualification testing by substrate makers and chip designers before
+
+113
+00:08:19,762 --> 00:08:24,609
+entering a live AI rack Leading AI chipmakers moved early
+
+114
+00:08:24,622 --> 00:08:28,385
+to lock up allocations well ahead of competitors leaving mobile
+
+115
+00:08:28,398 --> 00:08:33,686
+and cloud rivals scrambling for residual supply Nittobo announced roughly
+
+116
+00:08:33,699 --> 00:08:38,233
+fifteen billion yen in expansion investments in Fukushima alongside new
+
+117
+00:08:38,192 --> 00:08:43,895
+lines in Taiwan backed by Japanese economic-security priorities Yet even
+
+118
+00:08:43,908 --> 00:08:48,166
+running flat out meaningful new capacity isn't expected online until
+
+119
+00:08:48,178 --> 00:08:53,608
+mid twenty twenty-seven Challengers like Nan Ya Plastics Taiwan Glass
+
+120
+00:08:53,868 --> 00:08:57,814
+and Unitika are racing to retrofit furnaces and qualify competing
+
+121
+00:08:57,827 --> 00:09:03,096
+yarns Some will eventually chip away at the share But
+
+122
+00:09:03,028 --> 00:09:08,015
+Nittobo is already developing next-generation T-glass targeting roughly thirty percent
+
+123
+00:09:08,028 --> 00:09:11,922
+lower thermal expansion than legacy grades moving the goalpost forward
+
+124
+00:09:11,935 --> 00:09:14,135
+before rivals even match the current one
+
+125
+00:09:17,534 --> 00:09:20,972
+If T-glass solves the problem inside a single chip package
+
+126
+00:09:21,271 --> 00:09:25,143
+another form of glass solves the problem between them For
+
+127
+00:09:25,140 --> 00:09:29,112
+thirty years the internet mostly moved along what network architects
+
+128
+00:09:29,125 --> 00:09:33,682
+call north-south traffic You requested a webpage from a server
+
+129
+00:09:33,916 --> 00:09:38,317
+the server replied to you Servers rarely needed to synchronize
+
+130
+00:09:38,330 --> 00:09:42,002
+billions of floating-point parameters with tens of thousands of neighboring
+
+131
+00:09:42,015 --> 00:09:47,656
+servers simultaneously AI training and modern frontier inference shattered that
+
+132
+00:09:47,588 --> 00:09:51,911
+geometry When a cluster trains a large model across tens
+
+133
+00:09:51,924 --> 00:09:55,560
+of thousands of GPUs the cluster behaves less like a
+
+134
+00:09:55,401 --> 00:09:59,138
+warehouse of independent computers and more like one colossal distributed
+
+135
+00:09:59,151 --> 00:10:05,117
+brain Every layer every gradient update every synchronization step blasts
+
+136
+00:10:05,130 --> 00:10:09,274
+torrents of data sideways across the floor east-west traffic at
+
+137
+00:10:09,154 --> 00:10:12,162
+speeds where copper wire hits a brutal wall of electrical
+
+138
+00:10:12,174 --> 00:10:17,346
+resistance heat and distance Within a single chassis or neighboring
+
+139
+00:10:17,359 --> 00:10:22,307
+rack copper can still push short distances cheaply Stretch more
+
+140
+00:10:22,320 --> 00:10:25,252
+than a meter or two at extreme data rates and
+
+141
+00:10:25,184 --> 00:10:29,807
+copper signal loss balloons The only medium capable of carrying
+
+142
+00:10:29,820 --> 00:10:33,479
+terabits per second across a sprawling data center campus without
+
+143
+00:10:33,492 --> 00:10:38,032
+drowning in heat is light traveling through glass And suddenly
+
+144
+00:10:38,293 --> 00:10:41,183
+a product that Wall Street treated for years as a boring
+
+145
+00:10:41,444 --> 00:10:46,262
+low-margin telecom commodity optical fiber flipped straight into a strategic
+
+146
+00:10:46,274 --> 00:10:47,538
+AI choke point
+
+147
+00:10:50,742 --> 00:10:53,271
+To see why you can't just melt beach sand and
+
+148
+00:10:53,151 --> 00:10:56,458
+call it an AI fiber cable step back to nineteen
+
+149
+00:10:56,471 --> 00:11:00,914
+seventy inside Corning's laboratories in New York At the time
+
+150
+00:11:01,135 --> 00:11:06,372
+glass optical fibers existed only as curiosities They lost light
+
+151
+00:11:06,382 --> 00:11:10,380
+so rapidly hundreds of decibels per kilometer that a signal
+
+152
+00:11:10,393 --> 00:11:15,497
+vanished before leaving a building Three Corning scientists Robert Maurer
+
+153
+00:11:15,757 --> 00:11:20,940
+Donald Keck and Peter Schultz changed telecommunications forever by demonstrating
+
+154
+00:11:20,952 --> 00:11:24,598
+the first low-loss optical fiber capable of carrying light signals
+
+155
+00:11:24,611 --> 00:11:29,940
+over long distances The breakthrough wasn't just the fiber It
+
+156
+00:11:29,859 --> 00:11:32,596
+was the chemical purity behind a rod of glass called
+
+157
+00:11:32,606 --> 00:11:37,072
+a preform Corning mastered a process known as Outside Vapor
+
+158
+00:11:37,084 --> 00:11:41,972
+Deposition or O-V-D Instead of melting raw mineral rocks full
+
+159
+00:11:41,956 --> 00:11:46,422
+of iron and water impurities O-V-D reacts ultra-pure chemical vapors
+
+160
+00:11:46,436 --> 00:11:50,628
+in a precise flame depositing microscopic layers of synthetic silica
+
+161
+00:11:50,641 --> 00:11:54,626
+soot onto a rotating ceramic target rod layer by painstaking
+
+162
+00:11:54,639 --> 00:11:58,922
+layer controlling the exact refractive index profile between the fiber's
+
+163
+00:11:58,936 --> 00:12:03,001
+inner core and outer cladding That soot cylinder is then
+
+164
+00:12:02,959 --> 00:12:07,024
+dried purged of trace hydroxyl ions that absorb light and
+
+165
+00:12:06,904 --> 00:12:11,149
+sintered inside a high-temperature furnace into a crystal-clear bubble-free glass
+
+166
+00:12:11,162 --> 00:12:16,034
+rod the preform Finally the preform is suspended at the
+
+167
+00:12:15,888 --> 00:12:19,169
+top of a multi-story draw tower heated until the tip
+
+168
+00:12:19,182 --> 00:12:23,234
+glows incandescent white and pulled down under laser-measured tension into
+
+169
+00:12:23,245 --> 00:12:27,895
+a hair-thin strand of optical fiber That process birthed Corning's
+
+170
+00:12:27,908 --> 00:12:31,997
+S-M-F twenty-eight single-mode fiber which became the backbone of global
+
+171
+00:12:32,010 --> 00:12:38,143
+telecommunications Decades of capital process secrets and vertical scale turned
+
+172
+00:12:38,156 --> 00:12:41,869
+O-V-D glass preforms into a deep industrial moat one that
+
+173
+00:12:41,749 --> 00:12:45,476
+hyperscalers suddenly realized they could no longer buy casually on
+
+174
+00:12:45,343 --> 00:12:46,228
+the spot market
+
+175
+00:12:49,638 --> 00:12:53,831
+In January twenty twenty-six that quiet shift hit the headlines
+
+176
+00:12:54,731 --> 00:12:58,276
+Meta Platforms and Corning announced a multiyear agreement worth up
+
+177
+00:12:58,195 --> 00:13:00,580
+to six billion dollars running through the end of the
+
+178
+00:13:00,448 --> 00:13:05,356
+decade locking in optical fiber cable and high-density connectivity hardware
+
+179
+00:13:05,369 --> 00:13:09,825
+for Meta's expanding fleet of massive AI data centers The
+
+180
+00:13:09,744 --> 00:13:13,705
+agreement anchored a major expansion at Corning's manufacturing hub in
+
+181
+00:13:13,560 --> 00:13:19,135
+Hickory, North Carolina scaling domestic optical cable capacity by roughly fifteen to
+
+182
+00:13:18,976 --> 00:13:21,661
+twenty percent and cementing the campus as one of the
+
+183
+00:13:21,515 --> 00:13:25,919
+largest optical cable plants on earth Look closely at what
+
+184
+00:13:25,851 --> 00:13:31,060
+that contract actually represents Meta isn't paying six billion dollars
+
+185
+00:13:31,072 --> 00:13:35,106
+for a breakthrough chip design It is paying six billion
+
+186
+00:13:35,119 --> 00:13:40,070
+dollars to reserve physical manufacturing time glass preform capacity and
+
+187
+00:13:39,989 --> 00:13:44,156
+specialized high-density fiber ribbons years in advance the same instinct
+
+188
+00:13:44,169 --> 00:13:48,247
+that pushed cloud titans like Microsoft Google and Amazon to
+
+189
+00:13:48,101 --> 00:13:52,832
+secure multi-year fiber supply directly from the factory floor In
+
+190
+00:13:52,752 --> 00:13:56,439
+the old telecom cycle you laid fiber once dug up
+
+191
+00:13:56,345 --> 00:13:59,512
+the trench and upgraded the transceivers at the ends for
+
+192
+00:13:59,431 --> 00:14:04,692
+a decade Inside an AI campus optical fiber density scales
+
+193
+00:14:04,705 --> 00:14:09,744
+directly with GPU count switch radix and cluster interconnect topology
+
+194
+00:14:10,642 --> 00:14:14,210
+More compute literally demands miles more ultra-pure glass
+
+195
+00:14:17,422 --> 00:14:21,120
+Yet just as Corning's solid silica reached peak strategic demand
+
+196
+00:14:21,394 --> 00:14:24,896
+engineers ran face-first into two hard laws of physics baked
+
+197
+00:14:24,909 --> 00:14:30,942
+right into solid glass itself First attenuation Even if you
+
+198
+00:14:30,836 --> 00:14:34,836
+removed every single impurity on earth solid silica glass is
+
+199
+00:14:34,729 --> 00:14:38,052
+still made of disordered silicon and oxygen atoms frozen in
+
+200
+00:14:37,919 --> 00:14:43,896
+place Those microscopic density fluctuations scatter light a fundamental limit
+
+201
+00:14:43,908 --> 00:14:48,687
+called Rayleigh scattering At the standard telecom wavelength of fifteen
+
+202
+00:14:48,700 --> 00:14:52,620
+hundred and fifty nanometers solid single-mode fiber hits a physical
+
+203
+00:14:52,632 --> 00:14:57,476
+floor right around zero point fourteen decibels per kilometer Half
+
+204
+00:14:57,489 --> 00:15:01,344
+a century of brilliance couldn't push solid silica meaningfully lower
+
+205
+00:15:02,242 --> 00:15:08,618
+Second speed Glass slows light down Because silica has a
+
+206
+00:15:08,433 --> 00:15:12,756
+refractive index near one point four five laser pulses traveling
+
+207
+00:15:12,769 --> 00:15:16,063
+down a standard fiber crawl at roughly two-thirds the vacuum
+
+208
+00:15:16,076 --> 00:15:19,608
+speed of light taking about five microseconds to cross a
+
+209
+00:15:19,436 --> 00:15:24,138
+single kilometer Inside a giant AI region or spread across
+
+210
+00:15:24,151 --> 00:15:28,318
+distributed data centers those microseconds stack up into real latency
+
+211
+00:15:28,331 --> 00:15:33,620
+penalties and wasted GPU idle cycles So engineers asked an
+
+212
+00:15:33,461 --> 00:15:36,716
+audacious question what if the light didn't travel through glass
+
+213
+00:15:36,729 --> 00:15:39,922
+at all What if you built a glass fiber that
+
+214
+00:15:39,828 --> 00:15:44,711
+was mostly empty air That idea hollow-core fiber was once
+
+215
+00:15:44,724 --> 00:15:50,263
+a laboratory novelty Early commercial designs including the fiber produced
+
+216
+00:15:50,276 --> 00:15:54,677
+by University of Southampton spin-out Lumenisity suffered roughly two point
+
+217
+00:15:54,690 --> 00:15:58,610
+five decibels per kilometer of loss nearly twenty times worse
+
+218
+00:15:58,622 --> 00:16:03,885
+than standard fiber Then Microsoft acquired Lumenisity in twenty twenty-two
+
+219
+00:16:03,898 --> 00:16:07,622
+and poured industrial engineering into a geometry called Double Nested
+
+220
+00:16:07,635 --> 00:16:12,101
+Antiresonant Nodeless Fiber or D-N-A-N-F Picture a tiny glass outer
+
+221
+00:16:12,114 --> 00:16:16,648
+tube holding five delicate symmetric double-loop glass membranes arranged like
+
+222
+00:16:16,593 --> 00:16:20,825
+petals around a hollow central air channel Instead of bouncing
+
+223
+00:16:20,838 --> 00:16:25,265
+light by total internal reflection inside solid glass those razor-thin
+
+224
+00:16:25,278 --> 00:16:29,276
+glass membranes act as resonant reflectors trapping the laser beam
+
+225
+00:16:29,289 --> 00:16:32,596
+squarely inside the air core so the photons barely touch
+
+226
+00:16:32,609 --> 00:16:38,033
+silica at all By twenty twenty-four and twenty twenty-five Microsoft
+
+227
+00:16:38,046 --> 00:16:42,369
+Research and Azure Fiber published results that shocked optical physicists
+
+228
+00:16:42,681 --> 00:16:46,160
+an attenuation of zero point zero nine one decibels per
+
+229
+00:16:46,106 --> 00:16:50,012
+kilometer at fifteen hundred and fifty nanometers shattering the zero
+
+230
+00:16:50,025 --> 00:16:53,215
+point fourteen decibel floor that had stood since the days
+
+231
+00:16:53,228 --> 00:16:58,165
+of S-M-F twenty-eight Loss stayed below zero point two decibels
+
+232
+00:16:58,178 --> 00:17:03,440
+per kilometer across a massive sixty-six terahertz bandwidth window And
+
+233
+00:17:03,385 --> 00:17:07,305
+because the beam travels through air propagation speed jumped roughly
+
+234
+00:17:07,318 --> 00:17:11,615
+thirty to forty-seven percent faster than solid silica cutting latency
+
+235
+00:17:11,628 --> 00:17:15,432
+by about one third dropping propagation delay from five down
+
+236
+00:17:15,443 --> 00:17:18,685
+to roughly three point three to three point five microseconds
+
+237
+00:17:18,698 --> 00:17:22,266
+per kilometer and shaving more than one point five milliseconds
+
+238
+00:17:22,279 --> 00:17:27,127
+off every thousand-kilometer link And notice who Microsoft tapped to
+
+239
+00:17:26,994 --> 00:17:32,739
+industrialize that air-core future Corning and Heraeus Covantics Even when
+
+240
+00:17:32,619 --> 00:17:36,070
+the industry escapes solid glass it still needs the world's
+
+241
+00:17:36,083 --> 00:17:39,950
+most obsessive glassmakers to build the microscopic tubes that cage
+
+242
+00:17:39,963 --> 00:17:40,497
+the air
+
+243
+00:17:44,118 --> 00:17:47,022
+Put all three layers side by side on our Bottleneck
+
+244
+00:17:47,035 --> 00:17:50,681
+Ledger and the invisible architecture of the AI buildout clicks
+
+245
+00:17:50,694 --> 00:17:57,532
+sharply into focus Layer one Nittobo T-glass cloth Estimated global
+
+246
+00:17:57,545 --> 00:18:03,573
+share roughly ninety percent Physics moat extreme low thermal expansion
+
+247
+00:18:03,586 --> 00:18:08,732
+and zero-defect weaving Relief window mid twenty twenty-seven at the
+
+248
+00:18:08,599 --> 00:18:13,026
+earliest for major new capacity while next-gen formulations keep raising
+
+249
+00:18:13,040 --> 00:18:17,688
+the bar Bottleneck severity nine point four out of ten
+
+250
+00:18:18,586 --> 00:18:25,461
+Layer two Ultra-pure silica optical preforms Capital moat multi-decade Outside
+
+251
+00:18:25,474 --> 00:18:30,813
+Vapor Deposition scale anchored by mega-contracts like Meta's up-to-six-billion-dollar deal
+
+252
+00:18:30,826 --> 00:18:35,982
+with Corning running to twenty thirty Relief window continuous multi-year
+
+253
+00:18:35,995 --> 00:18:42,582
+factory expansions like Hickory, North Carolina Bottleneck severity eight point two out
+
+254
+00:18:42,501 --> 00:18:48,271
+of ten Layer three Double Nested Antiresonant Nodeless Hollow-Core Fiber
+
+255
+00:18:49,170 --> 00:18:53,886
+Status transitioning from breakthrough to live underground Azure deployment and
+
+256
+00:18:53,792 --> 00:19:00,084
+industrial scaling alongside Corning and Heraeus Covantics Bottleneck severity eight
+
+257
+00:19:00,029 --> 00:19:03,756
+point six out of ten not because demand disappeared but
+
+258
+00:19:03,636 --> 00:19:08,141
+because scaling sub-micron suspended glass tubes across thousands of kilometers
+
+259
+00:19:08,154 --> 00:19:11,058
+is one of the hardest manufacturing challenges on earth
+
+260
+00:19:14,678 --> 00:19:18,194
+It is easy to assume progress in artificial intelligence lives
+
+261
+00:19:18,207 --> 00:19:23,456
+purely in mathematics weights and code Every software demo looks
+
+262
+00:19:23,469 --> 00:19:30,045
+weightless Every API call feels instantaneous But beneath the abstraction
+
+263
+00:19:30,058 --> 00:19:34,394
+layer artificial intelligence is still an exercise in industrial materials
+
+264
+00:19:34,407 --> 00:19:37,964
+science of controlling how atoms expand when they heat up
+
+265
+00:19:38,222 --> 00:19:41,438
+how pure you can bake synthetic sand and how accurately
+
+266
+00:19:41,451 --> 00:19:44,732
+you can suspend five paper-thin glass petals around an empty
+
+267
+00:19:44,745 --> 00:19:48,641
+corridor of air You can spend hundreds of billions of
+
+268
+00:19:48,495 --> 00:19:54,135
+dollars designing faster silicon and leasing more electricity Still every
+
+269
+00:19:54,146 --> 00:19:57,755
+time a GPU stays flat inside its package and every
+
+270
+00:19:57,740 --> 00:20:00,760
+time a cluster exchanges light across a kilometer of dark
+
+271
+00:20:00,773 --> 00:20:04,094
+conduit the ceiling of what software can become is quietly
+
+272
+00:20:04,107 --> 00:20:07,714
+dictated by a handful of glassmakers whose names rarely appear
+
+273
+00:20:07,726 --> 00:20:12,833
+in an AI keynote This is The Bottleneck Ledger Next
+
+274
+00:20:12,846 --> 00:20:16,335
+time we follow the physical ceiling one step further down
+
+275
+00:20:16,661 --> 00:20:20,283
+into the copper-wound giant nobody can build fast enough why
+
+276
+00:20:20,268 --> 00:20:23,614
+America can't quickly build a cheap transformer for the AI
+
+277
+00:20:23,627 --> 00:20:24,460
+power grid

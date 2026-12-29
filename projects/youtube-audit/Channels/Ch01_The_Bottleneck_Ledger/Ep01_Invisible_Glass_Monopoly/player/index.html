@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bottleneck Ledger — Ep 01 Audio-Locked Player</title>
+<style>
+  :root {
+    --bg: #070b14; --surface: #0f172a; --amber: #f59e0b; --cyan: #38bdf8;
+    --text: #f8fafc; --muted: #7a869a; --border: rgba(148,163,184,0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px;
+  }
+  .shell { width: min(1240px, 100%); display: flex; flex-direction: column; gap: 10px; }
+  .stage {
+    position: relative; width: 100%; aspect-ratio: 16/9; background: #0b1120;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.35s ease; }
+  .caption-bar {
+    min-height: 62px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 18px; font-family: Consolas, monospace;
+    font-size: 15px; line-height: 1.5; color: var(--muted);
+  }
+  .caption-bar .done { color: #f8fafc; }
+  .caption-bar .active { color: var(--amber); font-weight: 700; }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+  }
+  button, select {
+    background: #1e293b; color: #f8fafc; border: 1px solid var(--border);
+    border-radius: 6px; padding: 7px 13px; font-size: 13px; cursor: pointer;
+  }
+  button.primary { background: var(--amber); color: #070b14; border-color: var(--amber); font-weight: 700; }
+  input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--amber); }
+  .meta { font-family: Consolas, monospace; font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="stage"><img id="slide-img" alt="Episode 01 visual slide" src="../assets/slides/s01_a.png"></div>
+  <div class="caption-bar" id="caption-bar">Press Play to start the audio-locked documentary player (serve via HTTP for local sync-manifest loading).</div>
+  <div class="controls">
+    <button id="btn-prev">Prev</button>
+    <button id="btn-play" class="primary">Play</button>
+    <button id="btn-next">Next</button>
+    <select id="scene-select"></select>
+    <input id="scrubber" type="range" min="0" max="1000" value="0">
+    <select id="speed">
+      <option value="0.75">0.75x</option>
+      <option value="1" selected>1.0x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+    </select>
+    <span class="meta" id="time-label">00:00 / 00:00</span>
+  </div>
+</div>
+<audio id="audio-el" preload="auto"></audio>
+<script>
+const SLIDE_MAP = {
+  s01: ["s01_a.png", "s01_b.png"], s02: ["s02_a.png", "s02_b.png"],
+  s03: ["s03_a.png", "s03_b.png"], s04: ["s04_a.png", "s04_b.png"],
+  s05: ["s05_a.png"], s06: ["s06_a.png"], s07: ["s07_a.png"],
+  s08: ["s08_a.png", "s08_b.png"], s09: ["s09_a.png"], s10: ["s10_a.png"]
+};
+const audio = document.getElementById('audio-el');
+const img = document.getElementById('slide-img');
+const cap = document.getElementById('caption-bar');
+const sel = document.getElementById('scene-select');
+const scrub = document.getElementById('scrubber');
+const timeLbl = document.getElementById('time-label');
+const playBtn = document.getElementById('btn-play');
+let manifest = null, idx = 0, rafId = null;
+
+const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+
+function renderCaption(words, ms) {
+  if (!words.length) return;
+  let active = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (words[i].startMs <= ms) active = i; else break;
+  }
+  const winStart = Math.max(0, active - 8);
+  const winEnd = Math.min(words.length, winStart + 18);
+  cap.innerHTML = words.slice(winStart, winEnd).map((w, j) => {
+    const k = winStart + j;
+    const cls = k < active ? 'done' : (k === active ? 'active' : '');
+    return `<span class="${cls}">${w.text}</span>`;
+  }).join(' ');
+}
+
+function tick() {
+  if (!manifest) return;
+  const sc = manifest.scenes[idx];
+  const ms = audio.currentTime * 1000;
+  const dur = audio.duration || (sc.durationMs / 1000) || 1;
+  scrub.value = Math.min(1000, Math.round((audio.currentTime / dur) * 1000));
+  timeLbl.textContent = `${fmt(audio.currentTime)} / ${fmt(dur)}`;
+  const slides = SLIDE_MAP[sc.id] || ['s01_a.png'];
+  const sIdx = Math.min(slides.length - 1, Math.floor((audio.currentTime / dur) * slides.length));
+  const targetSrc = `../assets/slides/${slides[sIdx]}`;
+  if (!img.src.endsWith(slides[sIdx])) img.src = targetSrc;
+  renderCaption(sc.words || [], ms);
+  if (!audio.paused) rafId = requestAnimationFrame(tick);
+}
+
+function loadScene(i, autoPlay = false) {
+  idx = Math.max(0, Math.min(manifest.scenes.length - 1, i));
+  sel.value = String(idx);
+  const sc = manifest.scenes[idx];
+  audio.src = `../audio/${sc.audioFile}`;
+  audio.playbackRate = Number(document.getElementById('speed').value);
+  img.src = `../assets/slides/${(SLIDE_MAP[sc.id] || ['s01_a.png'])[0]}`;
+  cap.textContent = `Ch ${sc.chapter} — ${sc.title}`;
+  if (autoPlay) { audio.play(); playBtn.textContent = 'Pause'; cancelAnimationFrame(rafId); rafId = requestAnimationFrame(tick); }
+}
+
+playBtn.onclick = () => {
+  if (audio.paused) { audio.play(); playBtn.textContent = 'Pause'; rafId = requestAnimationFrame(tick); }
+  else { audio.pause(); playBtn.textContent = 'Play'; cancelAnimationFrame(rafId); }
+};
+document.getElementById('btn-prev').onclick = () => loadScene(idx - 1, !audio.paused);
+document.getElementById('btn-next').onclick = () => loadScene(idx + 1, !audio.paused);
+document.getElementById('speed').onchange = e => audio.playbackRate = Number(e.target.value);
+sel.onchange = e => loadScene(Number(e.target.value), !audio.paused);
+scrub.oninput = e => { if (audio.duration) audio.currentTime = (Number(e.target.value)/1000) * audio.duration; tick(); };
+audio.onended = () => { if (idx + 1 < manifest.scenes.length) loadScene(idx + 1, true); else playBtn.textContent = 'Play'; };
+
+(async () => {
+  try {
+    const r = await fetch('../audio/sync-manifest.json');
+    manifest = await r.json();
+    sel.innerHTML = manifest.scenes.map((s, i) => `<option value="${i}">Ch ${s.chapter}: ${s.title}</option>`).join('');
+    loadScene(0, false);
+  } catch (err) {
+    cap.textContent = 'Open via local HTTP server (e.g., python -m http.server) so fetch("../audio/sync-manifest.json") is permitted.';
+  }
+})();
+</script>
+</body>
+</html>

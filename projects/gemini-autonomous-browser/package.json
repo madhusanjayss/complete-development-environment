@@ -1,0 +1,27 @@
+{
+  "name": "gemini-autonomous-browser",
+  "version": "1.0.0",
+  "description": "Dedicated AI-first Chromium browser and autonomous Gemini Web multimodal analysis agent",
+  "main": "dist/main/electron.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/tests/*.test.js",
+    "test:build": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.14",
+    "electron": "^35.0.0",
+    "typescript": "^5.7.0"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}

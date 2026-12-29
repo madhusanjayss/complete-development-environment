@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inter-Process Communication (IPC): Shared Memory vs. Message Passing</title>
+  <style>
+    :root {
+      /* Permanent Visual Design System Tokens */
+      --bg-canvas: #000000;
+      --bg-shell: #0a0a0a;
+      --bg-surface: #1d1d1d;
+      --bg-surface-border: #ffffff;
+      --divider-muted: #555555;
+
+      --text-primary: #ffffff;
+      --text-secondary: #cfcfcf;
+      --text-muted: #8a8a8a;
+
+      /* Locked Semantic Color Roles */
+      --role-primary-stroke: #d93838;
+      --role-primary-fill: rgba(185, 28, 28, 0.24);
+
+      --role-secondary-stroke: #6e8fb8;
+      --role-secondary-fill: rgba(74, 120, 180, 0.22);
+
+      --role-system-stroke: #e2a829;
+      --role-system-fill: rgba(175, 125, 15, 0.28);
+      --role-title-gold: #f5a623;
+
+      --role-tertiary-stroke: #8dc63f;
+      --role-tertiary-fill: rgba(110, 165, 45, 0.20);
+
+      --role-blend-a: #3e3bb8;
+      --role-blend-b: #a4249c;
+      --role-blend-overlap: #5d2ea6;
+
+      --role-accent-orange: #d96b27;
+      --role-accent-orange-fill: rgba(217, 107, 39, 0.26);
+
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Courier New', monospace;
+      --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-shell);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .studio-shell {
+      width: min(100%, 1200px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .brand-tag {
+      color: var(--role-title-gold);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .scene-meta {
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-perspective {
+      width: 100%;
+      perspective: 1400px;
+    }
+
+    .stage-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-canvas);
+      border: 1px solid #2b2b2b;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 350ms ease-in-out, opacity 300ms ease-out;
+    }
+
+    .stage-frame.flip-out {
+      transform: rotateY(90deg);
+    }
+
+    .stage-frame.flip-in-start {
+      transform: rotateY(-90deg);
+      transition: none;
+    }
+
+    .stage-frame.fade-out {
+      opacity: 0;
+    }
+
+    #stage-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    /* 4-Tier SVG Typography Hierarchy */
+    .text-l1 {
+      font-family: var(--font-mono);
+      font-size: 50px;
+      font-weight: 700;
+      fill: var(--role-title-gold);
+      text-anchor: middle;
+      dominant-baseline: central;
+      letter-spacing: 0.04em;
+    }
+
+    .text-l2 {
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 600;
+      fill: var(--text-primary);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .text-l3 {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      fill: var(--text-primary);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .text-l4 {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 400;
+      fill: var(--text-secondary);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .divider-dashed {
+      stroke: var(--divider-muted);
+      stroke-width: 1.5;
+      stroke-dasharray: 8 8;
+    }
+
+    /* Dedicated Narration Caption Bar (Below Stage) */
+    .caption-bar {
+      background: #111111;
+      border: 1px solid #262626;
+      padding: 12px 18px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #caption-text {
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    /* Playback HUD Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: #111111;
+      border: 1px solid #262626;
+      padding: 10px 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button,
+    select {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid #3c3c3c;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover,
+    select:hover {
+      border-color: var(--text-primary);
+    }
+
+    .btn-accent {
+      border-color: var(--role-system-stroke);
+      background: var(--role-system-fill);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: #262626;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--role-system-stroke);
+    }
+
+    #time-readout {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      min-width: 112px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main class="studio-shell">
+    <header class="top-bar">
+      <div class="brand-tag">INTER-PROCESS COMMUNICATION</div>
+      <div class="scene-meta">
+        <span id="scene-counter">Scene 1 / 6</span>
+        <span>•</span>
+        <span id="scene-title-label">1. Process Isolation (Why IPC Exists)</span>
+      </div>
+    </header>
+
+    <section class="stage-perspective" id="stage-perspective">
+      <div class="stage-frame" id="stage-frame">
+        <svg id="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-label="IPC educational animation stage">
+          <defs>
+            <!-- Reusable Vector Arrow Markers -->
+            <marker id="arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ffffff" />
+            </marker>
+            <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e2a829" />
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d93838" />
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6e8fb8" />
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8dc63f" />
+            </marker>
+
+            <!-- Directional Ownership Swimlane Gradients -->
+            <linearGradient id="swim-primary" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(185, 28, 28, 0.24)" />
+              <stop offset="100%" stop-color="rgba(185, 28, 28, 0.02)" />
+            </linearGradient>
+            <linearGradient id="swim-secondary" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(74, 120, 180, 0.22)" />
+              <stop offset="100%" stop-color="rgba(74, 120, 180, 0.02)" />
+            </linearGradient>
+            <linearGradient id="swim-system" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(175, 125, 15, 0.28)" />
+              <stop offset="100%" stop-color="rgba(175, 125, 15, 0.02)" />
+            </linearGradient>
+          </defs>
+
+          <!-- 4 Ordered Scene Layers -->
+          <g id="layer-bg"></g>
+          <g id="layer-main"></g>
+          <g id="layer-fx"></g>
+          <g id="layer-ui"></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="caption-bar" aria-live="polite">
+      <p id="caption-text">Press Play (or Space) to start the animation.</p>
+    </section>
+
+    <footer class="controls-bar">
+      <div class="btn-group">
+        <button id="btn-prev" type="button" title="Previous Scene (Left Arrow)">◀ Prev</button>
+        <button id="btn-play" type="button" class="btn-accent" title="Play / Pause (Space)">▶ Play</button>
+        <button id="btn-restart" type="button" title="Restart Scene (R)">↺ Restart</button>
+        <button id="btn-next" type="button" title="Next Scene (Right Arrow)">Next ▶</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span id="time-readout">00.0s / 09.5s</span>
+      </div>
+
+      <select id="scene-select" aria-label="Jump to scene"></select>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      const ROLES = {
+        primary:   { stroke: '#d93838', fill: 'rgba(185, 28, 28, 0.24)' },
+        secondary: { stroke: '#6e8fb8', fill: 'rgba(74, 120, 180, 0.22)' },
+        system:    { stroke: '#e2a829', fill: 'rgba(175, 125, 15, 0.28)' },
+        tertiary:  { stroke: '#8dc63f', fill: 'rgba(110, 165, 45, 0.20)' },
+        blendA:    { stroke: '#ffffff', fill: '#3e3bb8' },
+        blendB:    { stroke: '#ffffff', fill: '#a4249c' },
+        overlap:   { stroke: '#ffffff', fill: '#5d2ea6' },
+        orange:    { stroke: '#d96b27', fill: 'rgba(217, 107, 39, 0.26)' },
+        surface:   { stroke: '#ffffff', fill: '#1d1d1d' },
+        free:      { stroke: '#555555', fill: '#141414' }
+      };
+
+      /* =================================================================
+         1. EASING CURVES
+         ================================================================= */
+      const EASING = {
+        linear: (t) => t,
+        enter:  (t) => 1 - Math.pow(1 - t, 3.2),
+        camera: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+      };
+
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      /* =================================================================
+         2. REUSABLE SVG COMPONENT FACTORY (DiagramKit)
+         ================================================================= */
+      function el(tag, attrs = {}, parent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      const DiagramKit = {
+        createText(parent, { x, y, text, cls = 'text-l4', fill, anchor, opacity = 1 }) {
+          const t = el('text', { x, y, class: cls, opacity }, parent);
+          if (fill) t.style.fill = fill;
+          if (anchor) t.style.textAnchor = anchor;
+          t.textContent = text;
+          return t;
+        },
+
+        createLine(parent, { x1, y1, x2, y2, cls, stroke, strokeWidth = 2, dash, opacity = 1 }) {
+          return el('line', {
+            x1, y1, x2, y2, class: cls, stroke,
+            'stroke-width': cls ? undefined : strokeWidth,
+            'stroke-dasharray': dash, opacity
+          }, parent);
+        },
+
+        createPath(parent, { d, stroke = '#ffffff', strokeWidth = 2, fill = 'none', dash, markerEnd, opacity = 1 }) {
+          return el('path', {
+            d, stroke, 'stroke-width': strokeWidth, fill,
+            'stroke-dasharray': dash, 'marker-end': markerEnd, opacity
+          }, parent);
+        },
+
+        createNodeCircle(parent, { cx, cy, r = 46, label, role = 'primary', opacity = 1 }) {
+          const style = ROLES[role];
+          const g = el('g', { opacity }, parent);
+          el('circle', {
+            cx, cy, r, fill: style.fill, stroke: style.stroke, 'stroke-width': 2
+          }, g);
+          if (label) {
+            this.createText(g, { x: cx, y: cy, text: label, cls: r < 34 ? 'text-l4' : 'text-l3' });
+          }
+          return g;
+        },
+
+        createRectBox(parent, { x, y, w, h, label = '', sublabel = '', role = 'surface', rx = 0, strokeWidth = 2, opacity = 1 }) {
+          const style = ROLES[role];
+          const g = el('g', { opacity }, parent);
+          const rect = el('rect', {
+            x, y, width: w, height: h, rx, ry: rx,
+            fill: style.fill, stroke: style.stroke, 'stroke-width': strokeWidth
+          }, g);
+          let textEl = null;
+          if (label) {
+            textEl = this.createText(g, {
+              x: x + w / 2, y: sublabel ? y + h / 2 - 11 : y + h / 2,
+              text: label, cls: h < 42 ? 'text-l4' : 'text-l3'
+            });
+          }
+          if (sublabel) {
+            this.createText(g, { x: x + w / 2, y: y + h / 2 + 13, text: sublabel, cls: 'text-l4' });
+          }
+          return { group: g, rect, textEl };
+        },
+
+        createMemoryColumn(parent, { x, y, w, title, segments, opacity = 1 }) {
+          const g = el('g', { opacity }, parent);
+          if (title) {
+            this.createText(g, { x: x + w / 2, y: y - 24, text: title, cls: 'text-l3' });
+          }
+          let curY = y;
+          const segRefs = [];
+          for (const seg of segments) {
+            const box = this.createRectBox(g, {
+              x, y: curY, w, h: seg.h, label: seg.label, sublabel: seg.sublabel || '',
+              role: seg.role || 'surface', rx: 0, strokeWidth: 2
+            });
+            segRefs.push({ ...box, y: curY, h: seg.h, midY: curY + seg.h / 2 });
+            curY += seg.h;
+          }
+          return { group: g, segments: segRefs, bottomY: curY };
+        },
+
+        createBrace(parent, { x, y1, y2, label = '', side = 'right', color = '#ffffff', opacity = 1 }) {
+          const g = el('g', { opacity }, parent);
+          const dir = side === 'right' ? 1 : -1;
+          const buildD = (a, b) => {
+            const mid = (a + b) / 2;
+            const w = 14 * dir;
+            return `M ${x} ${a} C ${x + w} ${a}, ${x + w * 0.4} ${mid}, ${x + w} ${mid} ` +
+                   `C ${x + w * 0.4} ${mid}, ${x + w} ${b}, ${x} ${b}`;
+          };
+          const path = el('path', { d: buildD(y1, y2), fill: 'none', stroke: color, 'stroke-width': 1.5 }, g);
+          const text = label ? this.createText(g, {
+            x: x + (side === 'right' ? 24 : -24), y: (y1 + y2) / 2, text: label,
+            cls: 'text-l4', fill: color, anchor: side === 'right' ? 'start' : 'end'
+          }) : null;
+          return {
+            group: g, path, text,
+            update(newY1, newY2) {
+              path.setAttribute('d', buildD(newY1, newY2));
+              if (text) text.setAttribute('y', String((newY1 + newY2) / 2));
+            }
+          };
+        },
+
+        createSwimlane(parent, { x1, x2, y, h, role = 'primary', opacity = 1 }) {
+          return el('rect', {
+            x: x1, y, width: x2 - x1, height: h,
+            fill: `url(#swim-${role})`, opacity
+          }, parent);
+        },
+
+        createThoughtBubble(parent, { x, y, w = 320, h = 50, text, role = 'primary', opacity = 1 }) {
+          const style = ROLES[role];
+          const g = el('g', { opacity }, parent);
+          el('rect', {
+            x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 18, ry: 18,
+            fill: style.fill, stroke: style.stroke, 'stroke-width': 1.5
+          }, g);
+          this.createText(g, { x, y, text, cls: 'text-l4', fill: '#ffffff' });
+          return g;
+        },
+
+        createSequenceDiagram(parent, { actors, x, y, w, h, opacity = 1 }) {
+          const g = el('g', { opacity }, parent);
+          const colSpan = w / actors.length;
+          const xs = actors.map((_, i) => x + colSpan * (i + 0.5));
+          actors.forEach((act, i) => {
+            this.createRectBox(g, {
+              x: xs[i] - 72, y, w: 144, h: 48, label: act.label, role: act.role, rx: 8
+            });
+            this.createLine(g, {
+              x1: xs[i], y1: y + 48, x2: xs[i], y2: y + h,
+              stroke: '#ffffff', strokeWidth: 1.5, dash: '6 6', opacity: 0.72
+            });
+          });
+          return { group: g, xs };
+        }
+      };
+
+      /* =================================================================
+         3. REUSABLE ANIMATION PRIMITIVES (AnimOps)
+         ================================================================= */
+      const AnimOps = {
+        fadeElement(target, from, to, at, duration = 350, easing = EASING.enter) {
+          return {
+            at, duration, easing,
+            onStart: () => target.setAttribute('opacity', String(from)),
+            onUpdate: (t) => target.setAttribute('opacity', String(lerp(from, to, t))),
+            onComplete: () => target.setAttribute('opacity', String(to))
+          };
+        },
+
+        crossFadeText(oldEl, newEl, at, duration = 350) {
+          return {
+            at, duration, easing: EASING.enter,
+            onUpdate: (t) => {
+              oldEl.setAttribute('opacity', String(1 - t));
+              newEl.setAttribute('opacity', String(t));
+            },
+            onComplete: () => {
+              oldEl.setAttribute('opacity', '0');
+              newEl.setAttribute('opacity', '1');
+            }
+          };
+        },
+
+        drawLine(pathEl, at, duration = 600, opts = {}) {
+          let totalLen = 0;
+          const { labelEl, keepDash } = opts;
+          return {
+            at, duration, easing: EASING.enter,
+            onStart: () => {
+              totalLen = pathEl.getTotalLength();
+              pathEl.setAttribute('opacity', '1');
+              pathEl.style.strokeDasharray = `${totalLen} ${totalLen}`;
+              pathEl.style.strokeDashoffset = `${totalLen}`;
+              if (labelEl) {
+                labelEl.setAttribute('opacity', '1');
+                labelEl.style.clipPath = 'inset(0 100% 0 0)';
+              }
+            },
+            onUpdate: (t) => {
+              pathEl.style.strokeDashoffset = `${totalLen * (1 - t)}`;
+              if (labelEl) labelEl.style.clipPath = `inset(0 ${(1 - t) * 100}% 0 0)`;
+            },
+            onComplete: () => {
+              pathEl.style.strokeDashoffset = '0';
+              pathEl.style.strokeDasharray = keepDash ? keepDash : 'none';
+              if (labelEl) labelEl.style.clipPath = 'inset(0 0% 0 0)';
+            }
+          };
+        },
+
+        moveObject(target, from, to, at, duration = 750, easing = EASING.camera) {
+          return {
+            at, duration, easing,
+            onUpdate: (t) => {
+              const x = lerp(from.x, to.x, t);
+              const y = lerp(from.y, to.y, t);
+              target.setAttribute('transform', `translate(${x}, ${y})`);
+            }
+          };
+        },
+
+        moveAlongPath(tokenEl, pathEl, at, duration = 750, opts = {}) {
+          let totalLen = 0;
+          return {
+            at, duration, easing: EASING.camera,
+            onStart: () => {
+              totalLen = pathEl.getTotalLength();
+              tokenEl.setAttribute('opacity', '1');
+            },
+            onUpdate: (t) => {
+              const pt = pathEl.getPointAtLength(t * totalLen);
+              tokenEl.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+            },
+            onComplete: () => {
+              if (opts.onArrive) opts.onArrive();
+            }
+          };
+        }
+      };
+
+      /* =================================================================
+         4. THE 6 SCENES: IPC (SHARED MEMORY VS. MESSAGE PASSING)
+         ================================================================= */
+      const SCENES = [
+        /* ---------------------------------------------------------------
+           SCENE 1: PROCESS ISOLATION (CONCRETE HOOK)
+           --------------------------------------------------------------- */
+        {
+          id: 's01-hook',
+          title: '1. Process Isolation (Why IPC Exists)',
+          duration: 9500,
+          transition: 'fade',
+          setup({ layers, setCaption }) {
+            const title = DiagramKit.createText(layers.ui, {
+              x: 640, y: 66, text: 'INTER-PROCESS COMMUNICATION', cls: 'text-l1', opacity: 0
+            });
+
+            const p1 = DiagramKit.createNodeCircle(layers.main, {
+              cx: 270, cy: 380, r: 52, label: 'P1', role: 'primary', opacity: 0
+            });
+            const p2 = DiagramKit.createNodeCircle(layers.main, {
+              cx: 1010, cy: 380, r: 52, label: 'P2', role: 'secondary', opacity: 0
+            });
+
+            const col1 = DiagramKit.createMemoryColumn(layers.main, {
+              x: 390, y: 205, w: 190, title: 'P1 Private Space',
+              segments: [
+                { label: 'TEXT', h: 74, role: 'orange' },
+                { label: 'HEAP', h: 90, role: 'primary' },
+                { label: 'FREE', h: 96, role: 'free' },
+                { label: 'STACK', h: 74, role: 'primary' }
+              ],
+              opacity: 0
+            });
+
+            const col2 = DiagramKit.createMemoryColumn(layers.main, {
+              x: 700, y: 205, w: 190, title: 'P2 Private Space',
+              segments: [
+                { label: 'TEXT', h: 74, role: 'orange' },
+                { label: 'HEAP', h: 90, role: 'secondary' },
+                { label: 'FREE', h: 96, role: 'free' },
+                { label: 'STACK', h: 74, role: 'secondary' }
+              ],
+              opacity: 0
+            });
+
+            const focus = DiagramKit.createPath(layers.fx, {
+              d: 'M 378 164 L 902 164 L 902 552 L 378 552 Z',
+              stroke: '#e2a829', strokeWidth: 2.5, opacity: 0
+            });
+            const note = DiagramKit.createText(layers.fx, {
+              x: 640, y: 608,
+              text: 'Isolated private address spaces — no direct reads or writes across processes',
+              cls: 'text-l4', fill: '#f5a623', opacity: 0
+            });
+
+            return {
+              cues: [
+                { at: 0, duration: 0, onStart: () => setCaption('By default, the operating system isolates every running process inside its own private address space.') },
+                AnimOps.fadeElement(title, 0, 1, 0, 400),
+                AnimOps.fadeElement(p1, 0, 1, 500, 350),
+                AnimOps.fadeElement(col1.group, 0, 1, 900, 450),
+                { at: 2300, duration: 0, onStart: () => setCaption('Process P2 receives its own separate TEXT, HEAP, and STACK memory segments.') },
+                AnimOps.fadeElement(p2, 0, 1, 2300, 350),
+                AnimOps.fadeElement(col2.group, 0, 1, 2700, 450),
+                { at: 4400, duration: 0, onStart: () => setCaption('Because their memory is isolated, P1 and P2 cannot read each other’s variables without IPC.') },
+                AnimOps.drawLine(focus, 4400, 650),
+                AnimOps.fadeElement(note, 0, 1, 5150, 400)
+                // Hold 5550ms -> 9500ms (3.95s stillness)
+              ]
+            };
+          }
+        },
+
+        /* ---------------------------------------------------------------
+           SCENE 2: FAILURE-FIRST — UNAUTHORIZED ACCESS
+           --------------------------------------------------------------- */
+        {
+          id: 's02-failure-access',
+          title: '2. Failure-First: Unauthorized Access',
+          duration: 11000,
+          transition: 'fade',
+          setup({ layers, setCaption }) {
+            const title = DiagramKit.createText(layers.ui, {
+              x: 640, y: 60, text: 'Why Direct Access Fails', cls: 'text-l2', opacity: 0
+            });
+
+            const swim1 = DiagramKit.createSwimlane(layers.bg, {
+              x1: 150, x2: 780, y: 270, h: 160, role: 'primary', opacity: 0
+            });
+            const p1 = DiagramKit.createNodeCircle(layers.main, {
+              cx: 150, cy: 350, r: 52, label: 'P1', role: 'primary', opacity: 0
+            });
+
+            const barrier = DiagramKit.createRectBox(layers.main, {
+              x: 495, y: 175, w: 120, h: 365, label: 'OS', sublabel: 'BARRIER', role: 'orange', rx: 8, opacity: 0
+            });
+
+            const p2Col = DiagramKit.createMemoryColumn(layers.main, {
+              x: 800, y: 205, w: 230, title: 'P2 Memory Column',
+              segments: [
+                { label: 'TEXT', h: 72, role: 'orange' },
+                { label: 'DATA: secret', h: 98, role: 'secondary' },
+                { label: 'STACK', h: 115, role: 'secondary' }
+              ],
+              opacity: 0
+            });
+
+            const badArrow = DiagramKit.createPath(layers.fx, {
+              d: 'M 206 350 L 490 350',
+              stroke: '#d93838', strokeWidth: 2.5, markerEnd: 'url(#arrow-red)', opacity: 0
+            });
+            const badLbl = DiagramKit.createText(layers.fx, {
+              x: 348, y: 328, text: 'read(P2.secret)', cls: 'text-l4', fill: '#d93838', opacity: 0
+            });
+
+            const deniedBubble = DiagramKit.createThoughtBubble(layers.fx, {
+              x: 555, y: 605, w: 470, h: 52,
+              text: 'SIGSEGV / Access Denied! Isolated Memory', role: 'primary', opacity: 0
+            });
+
+            return {
+              cues: [
+                { at: 0, duration: 0, onStart: () => setCaption('What happens if P1 tries to reach straight into P2’s private memory column?') },
+                AnimOps.fadeElement(title, 0, 1, 0, 350),
+                AnimOps.fadeElement(swim1, 0, 1, 250, 400),
+                AnimOps.fadeElement(p1, 0, 1, 400, 350),
+                AnimOps.fadeElement(p2Col.group, 0, 1, 700, 400),
+                AnimOps.fadeElement(barrier.group, 0, 1, 1100, 400),
+                { at: 2600, duration: 0, onStart: () => setCaption('P1 fires a raw memory read aimed at P2’s data segment.') },
+                AnimOps.drawLine(badArrow, 2600, 600, { labelEl: badLbl }),
+                { at: 3900, duration: 0, onStart: () => setCaption('The OS barrier immediately intercepts the violation and terminates P1 with SIGSEGV.') },
+                AnimOps.fadeElement(deniedBubble, 0, 1, 3900, 400),
+                AnimOps.fadeElement(p1, 1, 0.25, 4600, 450),
+                { at: 6400, duration: 0, onStart: () => setCaption('To cooperate safely, processes need an OS-approved Inter-Process Communication mechanism.') }
+              ]
+            };
+          }
+        },
+
+        /* ---------------------------------------------------------------
+           SCENE 3: TWO IPC MODELS (50/50 COMPARATIVE SPLIT)
+           --------------------------------------------------------------- */
+        {
+          id: 's03-taxonomy',
+          title: '3. Two IPC Models',
+          duration: 10000,
+          transition: 'fade',
+          setup({ layers, setCaption }) {
+            const title = DiagramKit.createText(layers.ui, {
+              x: 640, y: 60, text: 'Two Fundamental IPC Models', cls: 'text-l2', opacity: 0
+            });
+            const divider = DiagramKit.createLine(layers.bg, {
+              x1: 640, y1: 120, x2: 640, y2: 650, cls: 'divider-dashed', opacity: 0
+            });
+
+            // LEFT COLUMN: Shared Memory (Overlapping Venn Glyph)
+            const leftHdr = DiagramKit.createText(layers.main, {
+              x: 340, y: 158, text: 'Shared Memory', cls: 'text-l2', fill: '#8dc63f', opacity: 0
+            });
+            const venn = el('g', { opacity: 0 }, layers.main);
+            el('circle', { cx: 292, cy: 320, r: 78, fill: ROLES.primary.fill, stroke: ROLES.primary.stroke, 'stroke-width': 2 }, venn);
+            el('circle', { cx: 388, cy: 320, r: 78, fill: ROLES.secondary.fill, stroke: ROLES.secondary.stroke, 'stroke-width': 2 }, venn);
+            el('circle', { cx: 340, cy: 320, r: 34, fill: '#5d2ea6', stroke: '#ffffff', 'stroke-width': 2 }, venn);
+            DiagramKit.createText(venn, { x: 256, y: 320, text: 'P1', cls: 'text-l3' });
+            DiagramKit.createText(venn, { x: 424, y: 320, text: 'P2', cls: 'text-l3' });
+
+            const leftBullets = [
+              DiagramKit.createText(layers.fx, { x: 340, y: 472, text: '• Common RAM segment mapped to both', cls: 'text-l4', opacity: 0 }),
+              DiagramKit.createText(layers.fx, { x: 340, y: 512, text: '• Kernel steps out after setup', cls: 'text-l4', opacity: 0 }),
+              DiagramKit.createText(layers.fx, { x: 340, y: 552, text: '• Fastest (RAM speed, manual sync)', cls: 'text-l4', fill: '#8dc63f', opacity: 0 })
+            ];
+
+            // RIGHT COLUMN: Message Passing (Separated Nodes + OS Pill)
+            const rightHdr = DiagramKit.createText(layers.main, {
+              x: 940, y: 158, text: 'Message Passing', cls: 'text-l2', fill: '#f5a623', opacity: 0
+            });
+            const mpGroup = el('g', { opacity: 0 }, layers.main);
+            DiagramKit.createNodeCircle(mpGroup, { cx: 770, cy: 320, r: 44, label: 'P1', role: 'primary' });
+            DiagramKit.createRectBox(mpGroup, { x: 878, y: 288, w: 124, h: 64, label: 'OS Kernel', role: 'system', rx: 8 });
+            DiagramKit.createNodeCircle(mpGroup, { cx: 1110, cy: 320, r: 44, label: 'P2', role: 'secondary' });
+            DiagramKit.createPath(mpGroup, { d: 'M 818 320 L 874 320', stroke: '#e2a829', strokeWidth: 2, markerEnd: 'url(#arrow-gold)' });
+            DiagramKit.createPath(mpGroup, { d: 'M 1004 320 L 1062 320', stroke: '#e2a829', strokeWidth: 2, markerEnd: 'url(#arrow-gold)' });
+
+            const rightBullets = [
+              DiagramKit.createText(layers.fx, { x: 940, y: 472, text: '• Explicit send() & receive() calls', cls: 'text-l4', opacity: 0 }),
+              DiagramKit.createText(layers.fx, { x: 940, y: 512, text: '• Every message routes via OS Kernel', cls: 'text-l4', opacity: 0 }),
+              DiagramKit.createText(layers.fx, { x: 940, y: 552, text: '• Built-in sync, works across network', cls: 'text-l4', fill: '#f5a623', opacity: 0 })
+            ];
+
+            return {
+              cues: [
+                { at: 0, duration: 0, onStart: () => setCaption('Operating systems solve this using two fundamental IPC models: Shared Memory and Message Passing.') },
+                AnimOps.fadeElement(title, 0, 1, 0, 350),
+                AnimOps.fadeElement(divider, 0, 1, 200, 350),
+                AnimOps.fadeElement(leftHdr, 0, 1, 500, 350),
+                AnimOps.fadeElement(venn, 0, 1, 800, 450),
+                ...leftBullets.map((b, i) => AnimOps.fadeElement(b, 0, 1, 1400 + i * 250, 350)),
+                { at: 3200, duration: 0, onStart: () => setCaption('In Shared Memory, processes share a mapped region of RAM. In Message Passing, the OS relays messages.') },
+                AnimOps.fadeElement(rightHdr, 0, 1, 3200, 350),
+                AnimOps.fadeElement(mpGroup, 0, 1, 3500, 450),
+                ...rightBullets.map((b, i) => AnimOps.fadeElement(b, 0, 1, 4100 + i * 250, 350))
+                // Hold 5000ms -> 10000ms
+              ]
+            };
+          }
+        },
+
+        /* ---------------------------------------------------------------
+           SCENE 4: SHARED MEMORY (38/62 DUAL-VIEW MENTAL MODEL)
+           --------------------------------------------------------------- */
+        {
+          id: 's04-shared-memory-dual',
+          title: '4. Shared Memory: Logical vs. Physical',
+          duration: 14000,
+          transition: 'fade',
+          setup({ layers, setCaption }) {
+            const title = DiagramKit.createText(layers.ui, {
+              x: 640, y: 58, text: 'Shared Memory: Logical vs. Physical RAM', cls: 'text-l2', opacity: 0
+            });
+            const divider = DiagramKit.createLine(layers.bg, {
+              x1: 486, y1: 112, x2: 486, y2: 660, cls: 'divider-dashed', opacity: 0
+            });
+
+            // LEFT 38%: Logical Attachment
+            const logHdr = DiagramKit.createText(layers.main, {
+              x: 260, y: 150, text: 'Logical View', cls: 'text-l3', opacity: 0
+            });
+            const p1 = DiagramKit.createNodeCircle(layers.main, { cx: 140, cy: 365, r: 46, label: 'P1', role: 'primary', opacity: 0 });
+            const p2 = DiagramKit.createNodeCircle(layers.main, { cx: 380, cy: 365, r: 46, label: 'P2', role: 'secondary', opacity: 0 });
+            const shmNode = DiagramKit.createNodeCircle(layers.main, { cx: 260, cy: 365, r: 34, label: 'SHM', role: 'overlap', opacity: 0 });
+
+            const directWrite = DiagramKit.createPath(layers.fx, {
+              d: 'M 186 365 L 224 365', stroke: '#8dc63f', strokeWidth: 2.5, markerEnd: 'url(#arrow-green)', opacity: 0
+            });
+            const noKernelNote = DiagramKit.createText(layers.fx, {
+              x: 260, y: 460, text: 'Direct R/W • No kernel copy!', cls: 'text-l4', fill: '#8dc63f', opacity: 0
+            });
+
+            // RIGHT 62%: Physical RAM Column
+            const ramCol = DiagramKit.createMemoryColumn(layers.main, {
+              x: 615, y: 190, w: 230, title: 'Physical RAM',
+              segments: [
+                { label: 'P1 Private', h: 112, role: 'blendA' },
+                { label: 'Shared Segment', h: 112, role: 'overlap' },
+                { label: 'P2 Private', h: 112, role: 'blendB' }
+              ],
+              opacity: 0
+            });
+
+            const shmBrace = DiagramKit.createBrace(layers.fx, {
+              x: 862, y1: 302, y2: 414, label: 'shmget / mmap', color: '#e2a829', opacity: 0
+            });
+
+            // Failure-First: Race Condition Thought Bubble
+            const raceBubble = DiagramKit.createThoughtBubble(layers.fx, {
+              x: 860, y: 588, w: 410, h: 50,
+              text: 'Race Condition! Unsynchronized write', role: 'primary', opacity: 0
+            });
+
+            // Resolution: Olive-Green Mutex / Semaphore Lock Pill
+            const mutexPill = DiagramKit.createRectBox(layers.fx, {
+              x: 615, y: 560, w: 260, h: 52, label: 'MUTEX / SEMAPHORE', role: 'tertiary', rx: 8, opacity: 0
+            });
+            const lockLbl = DiagramKit.createText(layers.fx, {
+              x: 1030, y: 586, text: 'Safe exclusive access', cls: 'text-l4', fill: '#8dc63f', opacity: 0
+            });
+
+            return {
+              cues: [
+                { at: 0, duration: 0, onStart: () => setCaption('Both processes attach the exact same physical RAM segment into their own virtual address spaces.') },
+                AnimOps.fadeElement(title, 0, 1, 0, 350),
+                AnimOps.fadeElement(divider, 0, 1, 200, 350),
+                AnimOps.fadeElement(logHdr, 0, 1, 350, 350),
+                AnimOps.fadeElement(p1, 0, 1, 500, 350),
+                AnimOps.fadeElement(p2, 0, 1, 700, 350),
+                AnimOps.fadeElement(shmNode, 0, 1, 950, 350),
+                AnimOps.fadeElement(ramCol.group, 0, 1, 1400, 450),
+                AnimOps.fadeElement(shmBrace.group, 0, 1, 2000, 450),
+                { at: 3200, duration: 0, onStart: () => setCaption('Once mapped, P1 writes straight to shared memory—the OS kernel steps completely out of the path.') },
+                AnimOps.drawLine(directWrite, 3200, 500),
+                AnimOps.fadeElement(noKernelNote, 0, 1, 3800, 400),
+                { at: 6000, duration: 0, onStart: () => setCaption('Danger: if P1 and P2 write simultaneously without coordination, a race condition corrupts the data.') },
+                AnimOps.fadeElement(raceBubble, 0, 1, 6000, 400),
+                { at: 8800, duration: 0, onStart: () => setCaption('Adding a Mutex or Semaphore forces mutual exclusion so only one process modifies shared data at a time.') },
+                AnimOps.fadeElement(raceBubble, 1, 0, 8800, 300),
+                AnimOps.fadeElement(mutexPill.group, 0, 1, 9200, 400),
+                AnimOps.fadeElement(lockLbl, 0, 1, 9600, 350)
+                // Hold 9950ms -> 14000ms
+              ]
+            };
+          }
+        },
+
+        /* ---------------------------------------------------------------
+           SCENE 5: MESSAGE PASSING (SWIMLANE + 3D FLIP-Y ENTRY)
+           --------------------------------------------------------------- */
+        {
+          id: 's05-message-passing',
+          title: '5. Message Passing: Kernel Copy Path',
+          duration: 13000,
+          transition: 'flipY',
+          setup({ layers, setCaption }) {
+            const title = DiagramKit.createText(layers.ui, {
+              x: 640, y: 58, text: 'Message Passing: Kernel Copy Path', cls: 'text-l2', opacity: 0
+            });
+
+            const swim1 = DiagramKit.createSwimlane(layers.bg, {
+              x1: 150, x2: 530, y: 205, h: 120, role: 'primary', opacity: 0
+            });
+            const swim2 = DiagramKit.createSwimlane(layers.bg, {
+              x1: 150, x2: 530, y: 425, h: 120, role: 'secondary', opacity: 0
+            });
+
+            const p1 = DiagramKit.createNodeCircle(layers.main, { cx: 150, cy: 265, r: 48, label: 'P1', role: 'primary', opacity: 0 });
+            const p2 = DiagramKit.createNodeCircle(layers.main, { cx: 150, cy: 485, r: 48, label: 'P2', role: 'secondary', opacity: 0 });
+
+            const kBuf = DiagramKit.createRectBox(layers.main, {
+              x: 530, y: 225, w: 300, h: 300, label: 'OS Kernel Buffer', sublabel: 'Mailbox / Queue', role: 'orange', rx: 12, opacity: 0
+            });
+
+            const sendPath = DiagramKit.createPath(layers.fx, {
+              d: 'M 200 265 L 525 265', stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0
+            });
+            const sendLbl = DiagramKit.createText(layers.fx, {
+              x: 362, y: 244, text: 'send(P2, msg)  [Copy #1]', cls: 'text-l4', fill: '#f5a623', opacity: 0
+            });
+
+            const recvPath = DiagramKit.createPath(layers.fx, {
+              d: 'M 525 485 L 204 485', stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0
+            });
+            const recvLbl = DiagramKit.createText(layers.fx, {
+              x: 362, y: 464, text: 'receive()  [Copy #2]', cls: 'text-l4', fill: '#f5a623', opacity: 0
+            });
+
+            const tok = DiagramKit.createRectBox(layers.fx, {
+              x: -36, y: -16, w: 72, h: 32, label: 'MSG', role: 'system', rx: 6, opacity: 0
+            });
+
+            const kBrace = DiagramKit.createBrace(layers.fx, {
+              x: 848, y1: 225, y2: 525, label: 'Auto Kernel Sync', color: '#8dc63f', opacity: 0
+            });
+            const mechText = DiagramKit.createText(layers.fx, {
+              x: 874, y: 410, text: 'Pipes • Queues • Sockets', cls: 'text-l4', fill: '#cfcfcf', anchor: 'start', opacity: 0
+            });
+
+            return {
+              cues: [
+                { at: 0, duration: 0, onStart: () => setCaption('With Message Passing, processes never share RAM. Every transfer passes through the OS kernel.') },
+                AnimOps.fadeElement(title, 0, 1, 0, 350),
+                AnimOps.fadeElement(swim1, 0, 1, 250, 350),
+                AnimOps.fadeElement(swim2, 0, 1, 250, 350),
+                AnimOps.fadeElement(p1, 0, 1, 450, 350),
+                AnimOps.fadeElement(p2, 0, 1, 650, 350),
+                AnimOps.fadeElement(kBuf.group, 0, 1, 900, 400),
+                { at: 2400, duration: 0, onStart: () => setCaption('P1 calls send(P2, msg). The CPU enters Kernel Mode and copies the message into the buffer (Copy #1).') },
+                AnimOps.drawLine(sendPath, 2400, 550, { labelEl: sendLbl }),
+                AnimOps.moveAlongPath(tok.group, sendPath, 3050, 800),
+                { at: 5400, duration: 0, onStart: () => setCaption('P2 calls receive(). The OS copies the message out of the kernel buffer into P2 (Copy #2).') },
+                AnimOps.drawLine(recvPath, 5400, 550, { labelEl: recvLbl }),
+                AnimOps.moveAlongPath(tok.group, recvPath, 6050, 800),
+                { at: 8000, duration: 0, onStart: () => setCaption('The OS handles synchronization automatically—powering Pipes, Message Queues, and network Sockets.') },
+                AnimOps.fadeElement(kBrace.group, 0, 1, 8000, 450),
+                AnimOps.fadeElement(mechText, 0, 1, 8450, 400)
+                // Hold 8850ms -> 13000ms
+              ]
+            };
+          }
+        },
+
+        /* ---------------------------------------------------------------
+           SCENE 6: 33/67 ICON + UML SEQUENCE COMPARISON PROOF
+           --------------------------------------------------------------- */
+        {
+          id: 's06-comparison-proof',
+          title: '6. Proof: Shared Memory vs. Message Passing',
+          duration: 13500,
+          transition: 'fade',
+          setup({ layers, setCaption }) {
+            const title = DiagramKit.createText(layers.ui, {
+              x: 640, y: 54, text: 'PERFORMANCE PROOF', cls: 'text-l1', opacity: 0
+            });
+            const divider = DiagramKit.createLine(layers.bg, {
+              x1: 425, y1: 112, x2: 425, y2: 660, cls: 'divider-dashed', opacity: 0
+            });
+
+            // LEFT 33%: Mode Badges swapping Shared Memory -> Message Passing
+            const badgeShm = el('g', { opacity: 0 }, layers.main);
+            DiagramKit.createText(badgeShm, { x: 225, y: 205, text: 'Shared Memory', cls: 'text-l2', fill: '#8dc63f' });
+            el('circle', { cx: 196, cy: 295, r: 36, fill: ROLES.primary.fill, stroke: ROLES.primary.stroke, 'stroke-width': 2 }, badgeShm);
+            el('circle', { cx: 254, cy: 295, r: 36, fill: ROLES.secondary.fill, stroke: ROLES.secondary.stroke, 'stroke-width': 2 }, badgeShm);
+            el('circle', { cx: 225, cy: 295, r: 16, fill: '#5d2ea6', stroke: '#ffffff', 'stroke-width': 2 }, badgeShm);
+            DiagramKit.createRectBox(badgeShm, { x: 92, y: 372, w: 266, h: 74, label: 'Fastest Transfer', sublabel: 'Setup once • Manual sync', role: 'tertiary', rx: 10 });
+
+            const badgeMsg = el('g', { opacity: 0 }, layers.main);
+            DiagramKit.createText(badgeMsg, { x: 225, y: 205, text: 'Message Passing', cls: 'text-l2', fill: '#f5a623' });
+            DiagramKit.createNodeCircle(badgeMsg, { cx: 132, cy: 295, r: 26, label: 'P1', role: 'primary' });
+            DiagramKit.createRectBox(badgeMsg, { x: 185, y: 271, w: 80, h: 48, label: 'OS', role: 'system', rx: 8 });
+            DiagramKit.createNodeCircle(badgeMsg, { cx: 318, cy: 295, r: 26, label: 'P2', role: 'secondary' });
+            DiagramKit.createRectBox(badgeMsg, { x: 92, y: 372, w: 266, h: 74, label: 'Double Copy', sublabel: 'Every msg hits OS • Auto sync', role: 'system', rx: 10 });
+
+            // RIGHT 67%: 3-Column UML Sequence Diagram (P1, OS Kernel, P2)
+            const seq = DiagramKit.createSequenceDiagram(layers.main, {
+              actors: [
+                { label: 'P1', role: 'primary' },
+                { label: 'OS Kernel', role: 'system' },
+                { label: 'P2', role: 'secondary' }
+              ],
+              x: 455, y: 128, w: 785, h: 522, opacity: 0
+            });
+            const [xP1, xOS, xP2] = seq.xs;
+
+            // Shared Memory UML Group
+            const gShm = el('g', { opacity: 1 }, layers.fx);
+            const shmSetup = DiagramKit.createPath(gShm, { d: `M ${xP1} 230 L ${xOS - 6} 230`, stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+            const shmSetupL = DiagramKit.createText(gShm, { x: (xP1 + xOS) / 2, y: 213, text: 'shmget / mmap setup', cls: 'text-l4', fill: '#f5a623', opacity: 0 });
+            const shmRW1 = DiagramKit.createPath(gShm, { d: `M ${xP1} 335 L ${xP2 - 6} 335`, stroke: '#8dc63f', strokeWidth: 2.5, markerEnd: 'url(#arrow-green)', opacity: 0 });
+            const shmRW1L = DiagramKit.createText(gShm, { x: (xP1 + xP2) / 2, y: 318, text: 'Direct RAM Write (0 syscalls)', cls: 'text-l4', fill: '#8dc63f', opacity: 0 });
+            const shmRW2 = DiagramKit.createPath(gShm, { d: `M ${xP2} 425 L ${xP1 + 6} 425`, stroke: '#8dc63f', strokeWidth: 2.5, markerEnd: 'url(#arrow-green)', opacity: 0 });
+            const shmRW2L = DiagramKit.createText(gShm, { x: (xP1 + xP2) / 2, y: 408, text: 'Direct RAM Read (0 syscalls)', cls: 'text-l4', fill: '#8dc63f', opacity: 0 });
+
+            // Message Passing UML Group
+            const gMsg = el('g', { opacity: 1 }, layers.fx);
+            const m1 = DiagramKit.createPath(gMsg, { d: `M ${xP1} 235 L ${xOS - 6} 235`, stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+            const m1L = DiagramKit.createText(gMsg, { x: (xP1 + xOS) / 2, y: 218, text: 'send(msg 1)', cls: 'text-l4', fill: '#f5a623', opacity: 0 });
+            const m2 = DiagramKit.createPath(gMsg, { d: `M ${xOS} 305 L ${xP2 - 6} 305`, stroke: '#e2a829', strokeWidth: 2.5, markerEnd: 'url(#arrow-gold)', opacity: 0 });
+            const m2L = DiagramKit.createText(gMsg, { x: (xOS + xP2) / 2, y: 288, text: 'receive(msg 1)', cls: 'text-l4', fill: '#f5a623', opacity: 0 });
+            const m3 = DiagramKit.createPath(gMsg, { d: `M ${xP1} 395 L ${xOS - 6} 395`, stroke: '#d93838', strokeWidth: 2.5, markerEnd: 'url(#arrow-red)', opacity: 0 });
+            const m3L = DiagramKit.createText(gMsg, { x: (xP1 + xOS) / 2, y: 378, text: 'send(msg 2)', cls: 'text-l4', fill: '#d93838', opacity: 0 });
+            const m4 = DiagramKit.createPath(gMsg, { d: `M ${xOS} 465 L ${xP2 - 6} 465`, stroke: '#d93838', strokeWidth: 2.5, markerEnd: 'url(#arrow-red)', opacity: 0 });
+            const m4L = DiagramKit.createText(gMsg, { x: (xOS + xP2) / 2, y: 448, text: 'receive(msg 2)', cls: 'text-l4', fill: '#d93838', opacity: 0 });
+
+            return {
+              cues: [
+                { at: 0, duration: 0, onStart: () => setCaption('Shared Memory pays kernel setup cost once, then lets P1 and P2 exchange data directly at RAM speed.') },
+                AnimOps.fadeElement(title, 0, 1, 0, 350),
+                AnimOps.fadeElement(divider, 0, 1, 200, 350),
+                AnimOps.fadeElement(seq.group, 0, 1, 350, 400),
+                AnimOps.fadeElement(badgeShm, 0, 1, 500, 350),
+                AnimOps.drawLine(shmSetup, 1100, 550, { labelEl: shmSetupL }),
+                AnimOps.drawLine(shmRW1, 2100, 600, { labelEl: shmRW1L }),
+                AnimOps.drawLine(shmRW2, 3100, 600, { labelEl: shmRW2L }),
+
+                { at: 6200, duration: 0, onStart: () => setCaption('Message Passing routes every single message through the OS kernel—trading speed for safety and simplicity.') },
+                AnimOps.fadeElement(gShm, 1, 0, 6200, 350),
+                AnimOps.crossFadeText(badgeShm, badgeMsg, 6200, 350),
+                AnimOps.drawLine(m1, 6900, 480, { labelEl: m1L }),
+                AnimOps.drawLine(m2, 7550, 480, { labelEl: m2L }),
+                AnimOps.drawLine(m3, 8350, 480, { labelEl: m3L }),
+                AnimOps.drawLine(m4, 9000, 480, { labelEl: m4L }),
+
+                { at: 10300, duration: 0, onStart: () => setCaption('IPC bridges isolated processes: choose Shared Memory for local bulk speed, or Message Passing for safe, distributed messaging.') }
+              ]
+            };
+          }
+        }
+      ];
+
+      /* =================================================================
+         5. CENTRALIZED TIMELINE ENGINE
+         ================================================================= */
+      class TimelineEngine {
+        constructor(scenes) {
+          this.scenes = scenes;
+          this.svg = document.getElementById('stage-svg');
+          this.frame = document.getElementById('stage-frame');
+          this.layers = {
+            bg:   document.getElementById('layer-bg'),
+            main: document.getElementById('layer-main'),
+            fx:   document.getElementById('layer-fx'),
+            ui:   document.getElementById('layer-ui')
+          };
+          this.captionEl = document.getElementById('caption-text');
+          this.counterEl = document.getElementById('scene-counter');
+          this.titleEl = document.getElementById('scene-title-label');
+          this.progressEl = document.getElementById('progress-fill');
+          this.timeEl = document.getElementById('time-readout');
+          this.playBtn = document.getElementById('btn-play');
+          this.selectEl = document.getElementById('scene-select');
+
+          this.currentIndex = 0;
+          this.elapsed = 0;
+          this.playing = false;
+          this.lastTs = 0;
+          this.rafId = null;
+          this.runId = 0;
+          this.activeCues = [];
+
+          this._initUI();
+          this.loadScene(0, false);
+        }
+
+        _initUI() {
+          this.scenes.forEach((s, idx) => {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = s.title;
+            this.selectEl.appendChild(opt);
+          });
+
+          this.playBtn.addEventListener('click', () => (this.playing ? this.pause() : this.play()));
+          document.getElementById('btn-restart').addEventListener('click', () => this.loadScene(this.currentIndex, true));
+          document.getElementById('btn-prev').addEventListener('click', () => this.goToScene(this.currentIndex - 1));
+          document.getElementById('btn-next').addEventListener('click', () => this.goToScene(this.currentIndex + 1));
+          this.selectEl.addEventListener('change', (e) => this.goToScene(Number(e.target.value)));
+
+          window.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'SELECT') return;
+            if (e.code === 'Space') { e.preventDefault(); this.playing ? this.pause() : this.play(); }
+            if (e.code === 'ArrowRight') this.goToScene(this.currentIndex + 1);
+            if (e.code === 'ArrowLeft') this.goToScene(this.currentIndex - 1);
+            if (e.key === 'r' || e.key === 'R') this.loadScene(this.currentIndex, true);
+          });
+        }
+
+        _clearStage() {
+          Object.values(this.layers).forEach((g) => { g.innerHTML = ''; });
+          this.svg.setAttribute('viewBox', '0 0 1280 720');
+          this.activeCues = [];
+        }
+
+        loadScene(index, autoPlay = false) {
+          this.runId++;
+          this.pause();
+          this._clearStage();
+
+          this.currentIndex = Math.max(0, Math.min(index, this.scenes.length - 1));
+          const scene = this.scenes[this.currentIndex];
+          this.elapsed = 0;
+
+          this.counterEl.textContent = `Scene ${this.currentIndex + 1} / ${this.scenes.length}`;
+          this.titleEl.textContent = scene.title;
+          this.selectEl.value = String(this.currentIndex);
+
+          const built = scene.setup({
+            svg: this.svg,
+            layers: this.layers,
+            setCaption: (txt) => { this.captionEl.textContent = txt; }
+          });
+
+          this.activeCues = (built.cues || []).map((c) => ({ ...c, started: false, done: false }));
+          this._stepCues();
+          this._updateHUD();
+          if (autoPlay) this.play();
+        }
+
+        goToScene(targetIndex) {
+          if (targetIndex < 0 || targetIndex >= this.scenes.length) return;
+          const nextScene = this.scenes[targetIndex];
+          const mode = nextScene ? nextScene.transition : 'fade';
+          const token = ++this.runId;
+          this.pause();
+
+          if (mode === 'flipY') {
+            this.frame.classList.add('flip-out');
+            window.setTimeout(() => {
+              if (token !== this.runId) return;
+              this.loadScene(targetIndex, false);
+              this.frame.classList.remove('flip-out');
+              this.frame.classList.add('flip-in-start');
+              void this.frame.offsetWidth;
+              this.frame.classList.remove('flip-in-start');
+              this.play();
+            }, 350);
+          } else {
+            this.frame.classList.add('fade-out');
+            window.setTimeout(() => {
+              if (token !== this.runId) return;
+              this.loadScene(targetIndex, true);
+              this.frame.classList.remove('fade-out');
+            }, 300);
+          }
+        }
+
+        play() {
+          if (this.playing) return;
+          const scene = this.scenes[this.currentIndex];
+          if (this.elapsed >= scene.duration) {
+            this.loadScene(this.currentIndex, true);
+            return;
+          }
+          this.playing = true;
+          this.playBtn.textContent = '⏸ Pause';
+          this.lastTs = performance.now();
+
+          const tick = (now) => {
+            if (!this.playing) return;
+            const dt = Math.min(now - this.lastTs, 50);
+            this.lastTs = now;
+            this.elapsed += dt;
+            this._stepCues();
+            this._updateHUD();
+
+            if (this.elapsed >= scene.duration) {
+              if (this.currentIndex < this.scenes.length - 1) {
+                this.goToScene(this.currentIndex + 1);
+              } else {
+                this.pause();
+              }
+              return;
+            }
+            this.rafId = requestAnimationFrame(tick);
+          };
+          this.rafId = requestAnimationFrame(tick);
+        }
+
+        pause() {
+          this.playing = false;
+          this.playBtn.textContent = '▶ Play';
+          if (this.rafId) cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+
+        _stepCues() {
+          for (const cue of this.activeCues) {
+            if (this.elapsed < cue.at || cue.done) continue;
+            if (!cue.started) {
+              cue.started = true;
+              if (cue.onStart) cue.onStart();
+            }
+            if (cue.duration <= 0) {
+              if (cue.onComplete) cue.onComplete();
+              cue.done = true;
+              continue;
+            }
+            const raw = Math.min(1, (this.elapsed - cue.at) / cue.duration);
+            const eased = (cue.easing || EASING.enter)(raw);
+            if (cue.onUpdate) cue.onUpdate(eased);
+            if (raw >= 1) {
+              if (cue.onComplete) cue.onComplete();
+              cue.done = true;
+            }
+          }
+        }
+
+        _updateHUD() {
+          const dur = this.scenes[this.currentIndex].duration;
+          const pct = Math.min(100, (this.elapsed / dur) * 100);
+          this.progressEl.style.width = `${pct}%`;
+          this.timeEl.textContent = `${(this.elapsed / 1000).toFixed(1).padStart(4, '0')}s / ${(dur / 1000).toFixed(1).padStart(4, '0')}s`;
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        new TimelineEngine(SCENES);
+      });
+    })();
+  </script>
+</body>
+</html>

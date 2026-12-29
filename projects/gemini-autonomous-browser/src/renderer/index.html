@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Autonomous Browser</title>
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Gemini AI Browser</div>
+    <div class="nav-controls">
+      <button id="btn-back" title="Back">&#8592;</button>
+      <button id="btn-forward" title="Forward">&#8594;</button>
+      <button id="btn-reload" title="Reload">&#8635;</button>
+      <button id="btn-open-aistudio" title="Open Google AI Studio">AI Studio</button>
+      <button id="btn-open-gemini" title="Open Gemini Web">Gemini</button>
+      <button id="btn-open-flow" title="Open Google Flow (Create Images &amp; Videos)">Flow</button>
+      <button id="btn-open-notebooklm" title="Open Google NotebookLM">NotebookLM</button>
+    </div>
+    <form id="address-form" class="address-bar">
+      <input id="address-input" type="text" value="https://gemini.google.com/" aria-label="Address bar" />
+      <button type="submit">Go</button>
+    </form>
+    <div class="status-pills">
+      <span id="pill-cdp" class="pill warn">CDP: Connecting</span>
+      <span id="pill-pool" class="pill ok">Pool: 0/4</span>
+      <span id="pill-gemini" class="pill warn">Gemini: Checking</span>
+      <button id="btn-theme" title="Toggle theme">Theme</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="section-header">
+        <span>Sessions</span>
+        <button id="btn-new-session" class="primary small">+ New</button>
+      </div>
+      <ul id="session-list" class="item-list"></ul>
+
+      <div class="section-header">
+        <span>Recent Tasks</span>
+      </div>
+      <ul id="task-list" class="item-list"></ul>
+    </aside>
+
+    <section class="browser-placeholder">
+      <div class="placeholder-text">Live Gemini WebView renders here</div>
+    </section>
+
+    <aside class="automation-panel">
+      <div class="panel-block">
+        <h3>Agent API</h3>
+        <div class="kv"><span>Endpoint</span><code id="api-endpoint">http://127.0.0.1:47891</code></div>
+        <div class="kv"><span>Auth</span><span class="ok">Bearer Token (Local)</span></div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Run Analysis Task</h3>
+        <select id="task-provider">
+          <option value="auto">Auto (AI Studio → Gemini Fallback)</option>
+          <option value="ai_studio">Google AI Studio Only</option>
+          <option value="gemini_web">Gemini Web Only</option>
+        </select>
+        <select id="task-type">
+          <option value="video">Video Analysis</option>
+          <option value="flow_image">Flow: Create Image</option>
+          <option value="flow_video">Flow: Create Video</option>
+          <option value="notebooklm">NotebookLM: Upload &amp; Ask</option>
+          <option value="audio">Audio Analysis</option>
+          <option value="image">Image Analysis</option>
+          <option value="pdf">PDF Analysis</option>
+          <option value="multifile">Multiple Files</option>
+          <option value="text">Text Prompt</option>
+        </select>
+        <select id="task-mode">
+          <option value="comprehensive">Comprehensive</option>
+          <option value="educational">Educational</option>
+          <option value="technical">Technical</option>
+          <option value="timeline">Timeline</option>
+          <option value="tutorial">Tutorial</option>
+          <option value="critical">Critical</option>
+          <option value="qa">Q&amp;A</option>
+          <option value="transcription">Transcription</option>
+        </select>
+        <textarea id="task-instructions" rows="3" placeholder="Explain everything in this video, identify components, timestamps..."></textarea>
+        <label class="row" style="margin-bottom:6px;font-size:11px;cursor:pointer;">
+          <input id="chk-synthesize" type="checkbox" checked />
+          <span>Feed AI Studio output to Gemini Web (story/guidance)</span>
+        </label>
+        <div class="row">
+          <button id="btn-pick-files" type="button">Attach Files (up to 4+ parallel)</button>
+          <span id="selected-files-label" class="muted">0 files</span>
+        </div>
+        <button id="btn-run-task" class="primary full">Launch Task</button>
+      </div>
+
+      <div class="panel-block logs-block">
+        <h3>Execution Logs</h3>
+        <pre id="logs" class="logs"></pre>
+      </div>
+    </aside>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

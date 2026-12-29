@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Topper ke 16 Ghante — Motion Graphics Engine & Video Exporter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ui-bg: #0b0b0d;
+    --ui-panel: #141418;
+    --ui-border: #26262e;
+    --ui-text: #f2f2f5;
+    --ui-muted: #8b8b99;
+    --ui-accent: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    gap: 14px;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 12px rgba(255,255,255,0.65);
+  }
+
+  .brand h1 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .brand span {
+    font-size: 12px;
+    color: var(--ui-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Stage Container */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  canvas#stage {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #000;
+  }
+
+  /* Export Overlay HUD */
+  .export-hud {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 10;
+    pointer-events: auto;
+  }
+
+  .export-hud.active { display: flex; }
+
+  .export-card {
+    background: #111116;
+    border: 1px solid #2e2e38;
+    border-radius: 14px;
+    padding: 22px 28px;
+    width: min(440px, 90%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .export-title {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff3b3b;
+    animation: pulseRec 1s infinite;
+  }
+
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #23232c;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #ffffff;
+    transition: width 0.1s linear;
+  }
+
+  .export-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ui-muted);
+  }
+
+  /* Controls Panel */
+  .controls-panel {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .time-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ui-text);
+    min-width: 112px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrubber-wrap {
+    position: relative;
+    flex: 1;
+    height: 28px;
+    display: flex;
+    align-items: center;
+  }
+
+  input[type="range"]#scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #272732;
+    border-radius: 99px;
+    outline: none;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  input[type="range"]#scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #000;
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+    cursor: pointer;
+  }
+
+  .scene-ticks {
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    transform: translateY(-50%);
+    height: 12px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .scene-tick {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 12px;
+    background: rgba(255,255,255,0.18);
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button, select, label.file-btn {
+    background: #1d1d24;
+    color: var(--ui-text);
+    border: 1px solid #2e2e3a;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button:hover, select:hover, label.file-btn:hover {
+    background: #272732;
+    border-color: #444456;
+  }
+
+  button:active { transform: scale(0.97); }
+
+  button.primary {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  button.primary:hover {
+    background: #e4e4ec;
+  }
+
+  button.danger {
+    background: #2a1418;
+    color: #ff8a93;
+    border-color: #55232a;
+  }
+
+  button.active-toggle {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  select {
+    max-width: 260px;
+    text-overflow: ellipsis;
+  }
+
+  input[type="file"] { display: none; }
+
+  .scene-info-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #202028;
+    font-size: 12px;
+    color: var(--ui-muted);
+  }
+
+  .scene-badge {
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+    background: #22222c;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+
+  .status-msg {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #a5f3c0;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>Topper ke 16 Ghante</h1>
+      <span>47 Scenes · 1920×1080 · 02:57.7</span>
+    </div>
+
+    <div class="top-actions">
+      <label class="file-btn" title="Optional: Load original .mp4 / .mp3 / .wav narration to sync playback and mux into exported video">
+        ♫ Load Audio
+        <input type="file" id="audioInput" accept="audio/*,video/*" />
+      </label>
+
+      <label class="file-btn" title="Optional: Load custom circular portrait image for Pratham scenes (02:45–02:51)">
+        ☺ Avatar
+        <input type="file" id="avatarInput" accept="image/*" />
+      </label>
+
+      <select id="exportRes" title="Export Resolution">
+        <option value="1920x1080" selected>1080p (1920×1080)</option>
+        <option value="1280x720">720p (1280×720)</option>
+      </select>
+
+      <select id="exportFps" title="Export Frame Rate">
+        <option value="60" selected>60 FPS</option>
+        <option value="30">30 FPS</option>
+      </select>
+
+      <button id="exportSceneBtn" title="Quickly record and download only the currently selected scene">
+        ● Export Scene
+      </button>
+
+      <button id="exportFullBtn" class="primary" title="Record full 00:00 → 02:57.7 animation and download video file">
+        ⬇ Export Full Video
+      </button>
+    </div>
+  </div>
+
+  <!-- 16:9 Canvas Stage -->
+  <div class="stage-wrap">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+
+    <div class="export-hud" id="exportHud">
+      <div class="export-card">
+        <div class="export-title"><span class="rec-dot"></span><span id="exportHudTitle">Recording Video...</span></div>
+        <div class="progress-track"><div class="progress-fill" id="exportProgress"></div></div>
+        <div class="export-meta" id="exportMeta">00:00.0 / 02:57.7 · 0% · Keep tab visible</div>
+        <div style="display:flex; justify-content:center; gap:8px; margin-top:4px;">
+          <button id="cancelExportBtn" class="danger">Cancel Export</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Playback & Scene Controls -->
+  <div class="controls-panel">
+    <div class="timeline-row">
+      <div class="time-readout" id="timeReadout">00:00.0 / 02:57.7</div>
+      <div class="scrubber-wrap">
+        <div class="scene-ticks" id="sceneTicks"></div>
+        <input type="range" id="scrubber" min="0" max="177.7" step="0.05" value="0" />
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="btn-group">
+        <button id="playBtn" class="primary">▶ Play</button>
+        <button id="restartBtn" title="Restart (R)">↺</button>
+        <button id="prevBtn" title="Previous Scene (←)">⏮</button>
+        <button id="nextBtn" title="Next Scene (→)">⏭</button>
+        <select id="speedSelect" title="Playback Speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2.0×</option>
+        </select>
+        <button id="captionsBtn" title="Toggle synced Hindi/Hinglish narration captions on canvas">CC Captions</button>
+      </div>
+
+      <div class="btn-group">
+        <select id="sceneSelect" title="Jump to any of the 47 scenes"></select>
+        <button id="fullscreenBtn" title="Fullscreen Stage (F)">⛶</button>
+      </div>
+    </div>
+
+    <div class="scene-info-strip">
+      <div>
+        <span class="scene-badge" id="sceneBadge">SCENE 01 / 47</span>
+        <span id="narrationPreview" style="margin-left:8px;"></span>
+      </div>
+      <div class="status-msg" id="statusMsg">Ready · Press Space to Play or click Export Full Video</div>
+    </div>
+  </div>
+</div>
+
+<audio id="bgAudio" crossorigin="anonymous"></audio>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. CONSTANTS & LOGICAL COORDINATE SPACE (1920 x 1080)
+  // =========================================================================
+  const W = 1920;
+  const H = 1080;
+  const TOTAL_DURATION = 177.7;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  // Font definitions
+  const FONT_SANS = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  const FONT_MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+
+  // =========================================================================
+  // 2. MATH & EASING HELPERS
+  // =========================================================================
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const invLerp = (a, b, v) => clamp((v - a) / (b - a || 1e-6));
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInCubic = t => Math.pow(clamp(t), 3);
+  const easeInOutCubic = t => {
+    t = clamp(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+  const easeOutQuart = t => 1 - Math.pow(1 - clamp(t), 4);
+  const easeOutBack = t => {
+    t = clamp(t);
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
+  const hash = n => {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  };
+  const noise2D = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const n00 = hash(xi * 57 + yi * 131);
+    const n10 = hash((xi + 1) * 57 + yi * 131);
+    const n01 = hash(xi * 57 + (yi + 1) * 131);
+    const n11 = hash((xi + 1) * 57 + (yi + 1) * 131);
+    return lerp(lerp(n00, n10, u), lerp(n01, n11, u), v);
+  };
+
+  function formatTime(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const rem = s - m * 60;
+    return `${String(m).padStart(2, '0')}:${rem < 10 ? '0' : ''}${rem.toFixed(1)}`;
+  }
+
+  // =========================================================================
+  // 3. ALL 47 SCENES TIMELINE SPECIFICATION
+  // =========================================================================
+  const SCENES = [
+    // ACT 1: The 16-Hour Illusion (00:00 - 00:31)
+    { id: 1,  start: 0.0,   end: 3.5,   act: 1, headline: 'Topper ke [16 ghante]', narration: 'Har topper interview mein bolta hai ki woh 16 ghante padhta tha...' },
+    { id: 2,  start: 3.5,   end: 8.0,   act: 1, headline: '[Plan] nahi kiye the', narration: '...lekin ek cheez woh kabhi nahi batata. Ki unhone woh 16 ghante kabhi plan nahi kiye the...' },
+    { id: 3,  start: 8.0,   end: 10.0,  act: 1, headline: 'Toh phir [kaise]?', narration: '...toh phir woh hue kaise?' },
+    { id: 4,  start: 10.0,  end: 13.0,  act: 1, headline: 'Kiye nahi, [ho jaate] hain', narration: 'Actually 16 ghante koi karta nahi hai, woh bas ho jaate hain.' },
+    { id: 5,  start: 13.0,  end: 17.5,  act: 1, headline: '[8 ghante] plan ho sakte hain', narration: '8 ghante tum plan kar sakte ho. Ek time table banao, thoda discipline rakho aur ho jayega.' },
+    { id: 6,  start: 17.5,  end: 24.5,  act: 1, headline: '[Force] karoge toh?', narration: 'Lekin agar 16 ghante force karne gaye na toh do-teen din chaloge, phir guilt aayega aur wapas wahi 4 ghante pe aa jaoge.' },
+    { id: 7,  start: 24.5,  end: 31.0,  act: 1, headline: 'Unke andar [kya] hai?', narration: 'Toh sawaal yeh hai ki jo log 16 ghante tak pahunch jaate hain, unke andar aisa kya hai jo tumhare andar nahi hai?' },
+
+    // ACT 2: Flow State, Dopamine & Noise (00:31 - 01:25.5)
+    { id: 8,  start: 31.0,  end: 34.0,  act: 2, headline: 'Ek state: [flow]', narration: 'Unke paas ek state hoti hai jisko flow bolte hain.' },
+    { id: 9,  start: 34.0,  end: 39.0,  act: 2, headline: 'Baaki sab [effort]', narration: 'Flow mein hota yeh hai ki padhai ke alawa baaki sab kuch effort lagne lagta hai. Phone uthana tak bhaari lagta hai.' },
+    { id: 10, start: 39.0,  end: 43.0,  act: 2, headline: '[Normally]?', narration: 'Normally kya hota hai reels dekhna easy lagta hai aur padhai mushkil.' },
+    { id: 11, start: 43.0,  end: 45.5,  act: 2, headline: 'Flow mein sab [ulta]', narration: 'Flow mein yeh poora ulta ho jaata hai.' },
+    { id: 12, start: 45.5,  end: 51.5,  act: 2, headline: 'Dopamine ka [source]', narration: 'Ab yeh ulta hota kyun hai? Kyunki jo dopamine tumhe reels se milta hai na, flow mein wahi dopamine tumhe padhai se milne lagta hai.' },
+    { id: 13, start: 51.5,  end: 55.5,  act: 2, headline: 'Source: [improvement]', narration: 'Aur iska source bas ek hi hai, apna improvement dekhna. Tum padhte ho, tumhe dikhta hai ki haan, main pehle se better ho gaya hoon.' },
+    { id: 14, start: 55.5,  end: 60.0,  act: 2, headline: 'Dikha, toh [aur padho]', narration: 'Accha lagta hai toh tum aur padho.' },
+    { id: 15, start: 60.0,  end: 64.0,  act: 2, headline: 'Yahi [loop] flow hai', narration: 'Padho, improve karo, phir padho—bas yahi loop flow hai.' },
+    { id: 16, start: 64.0,  end: 67.5,  act: 2, headline: 'Sab flow mein [kyun nahi]?', narration: 'Lekin agar yeh itna simple hai toh har koi flow mein kyun nahi hai?' },
+    { id: 17, start: 67.5,  end: 73.0,  act: 2, headline: 'Improvement [chupchaap]', narration: 'Kyunki padhai se jo improvement hota hai na woh bahut chupchaap hota hai. Chhota sa aur dheere-dheere.' },
+    { id: 18, start: 73.0,  end: 79.0,  act: 2, headline: 'Shor bahut [loud]', narration: 'Aur tumhare aaspaas ka shor bahut loud hai. Har notification, har reel us chhote se signal ko daba deti hai.' },
+    { id: 19, start: 79.0,  end: 82.0,  act: 2, headline: 'Improve [ho raha hai]', narration: 'Toh tum improve kar bhi rahe ho lekin tumhe dikhta hi nahi.' },
+    { id: 20, start: 82.0,  end: 85.5,  act: 2, headline: 'Loop [start] hi nahi hota', narration: 'Aur isliye woh loop kabhi start hi nahi hota.' },
+
+    // ACT 3: Strategy #1 — Rewiring Intention (01:25.5 - 01:57.5)
+    { id: 21, start: 85.5,  end: 90.0,  act: 3, headline: 'Start [kaise] karein?', narration: 'Toh ab sawaal yeh hai ki isko start kaise karein?' },
+    { id: 22, start: 90.0,  end: 91.5,  act: 3, headline: '[Do] tareeke', narration: 'Iske do tareeke hain aur pehla wala tumhe thoda ulta lagega.' },
+    { id: 23, start: 91.5,  end: 93.5,  act: 3, headline: 'Sirf [answer] ke liye?', narration: 'Questions ko answer ke liye solve mat karo.' },
+    { id: 24, start: 93.5,  end: 101.0, act: 3, headline: 'Nahi bana = [failure]?', narration: 'Jab tum sirf answer nikaalne ke liye solve karte ho toh jo question nahi banta woh failure jaisa lagta hai. Aur loop wahin toot jaata hai.' },
+    { id: 25, start: 101.0, end: 106.5, act: 3, headline: '[Intention] badlo', narration: 'Isliye apna intention badlo. Question isliye solve karo taaki tumhe pata chale ki tumhe kya nahi aata.' },
+    { id: 26, start: 106.5, end: 110.5, act: 3, headline: 'Failure [nahi]', narration: 'Ab agar koi question nahi bana toh woh failure nahi hai...' },
+    { id: 27, start: 110.5, end: 112.5, act: 3, headline: 'Nayi cheez [mili]', narration: '...balki tumhe seekhne ke liye ek nayi cheez mil gayi hai.', invertWindow: [110.7, 112.0] },
+    { id: 28, start: 112.5, end: 115.5, act: 3, headline: 'Unsolved bhi [dopamine]', narration: 'Is perspective se unsolved question bhi tumhe dopamine deta hai.' },
+    { id: 29, start: 115.5, end: 117.5, act: 3, headline: 'Itna [kaafi] nahi', narration: 'Lekin sirf itna kaafi nahi hai.' },
+
+    // ACT 4: Strategy #2 — The Break Trap (01:57.5 - 02:31.5)
+    { id: 30, start: 117.5, end: 120.5, act: 4, headline: 'Roz flow [todti] hai', narration: 'Ek aur cheez hai jo roz tumhara flow todti hai.' },
+    { id: 31, start: 120.5, end: 122.5, act: 4, headline: 'Woh phone [nahi] hai', narration: 'Aur woh tumhara phone nahi hai.' },
+    { id: 32, start: 122.5, end: 124.0, act: 4, headline: 'Woh hai tumhara [break]', narration: 'Woh hai tumhara break.' },
+    { id: 33, start: 124.0, end: 129.5, act: 4, headline: 'Break mein [kya] karte ho?', narration: 'Lekin sach batao, break mein tum karte kya ho? Anime dekhte ho, Instagram kholte ho, ya shorts scroll karte ho?' },
+    { id: 34, start: 129.5, end: 133.5, act: 4, headline: 'Rest nahi, [loop]', narration: 'Yeh cheezein tumhe rest nahi deti, ulta loop mein phansa deti hain.' },
+    { id: 35, start: 133.5, end: 137.5, act: 4, headline: '5 minute → [40 minute]', narration: '5 minute ka break kab 40 minute ka ban jaata hai pata hi nahi chalta.' },
+    { id: 36, start: 137.5, end: 139.5, act: 4, headline: 'Padhai [boring]', narration: 'Aur jab wapas desk pe aate ho toh padhai aur boring lagti hai.' },
+    { id: 37, start: 139.5, end: 147.0, act: 4, headline: 'Break = [sukoon]', narration: 'Isliye break mein woh karo jo sach mein tumhe sukoon de. Thoda walk kar lo, paani pee lo, ya bas thodi der chupchaap baith jao.' },
+    { id: 38, start: 147.0, end: 151.5, act: 4, headline: 'Achha vs [bura] break', narration: 'Achha break tumhe wapas desk par bhejta hai aur bura break tumse aur break maangta hai.' },
+
+    // ACT 5: Action Plan, Payoff & Outro (02:31.5 - 02:57.7)
+    { id: 39, start: 151.5, end: 153.5, act: 5, headline: 'Target [chhodo]', narration: 'Toh 16 ghante ka target chhodo...' },
+    { id: 40, start: 153.5, end: 158.5, act: 5, headline: 'Bas [teen] cheezein', narration: '...8 ghante plan karo, har unsolved question ko ek nayi cheez ki tarah lo aur break mein sukoon dhoondho.' },
+    { id: 41, start: 158.5, end: 160.5, act: 5, headline: 'Ek din [ghadi] dekhoge', narration: 'Phir ek din tum ghadi dekhoge...' },
+    { id: 42, start: 160.5, end: 163.5, act: 5, headline: '[12 ghante] ho gaye', narration: '...toh 12 ghante ho chuke honge aur tumhe pata bhi nahi chalega ki kab ho gaye.', invertWindow: [160.55, 163.5] },
+    { id: 43, start: 163.5, end: 165.5, act: 5, headline: '[Follow] zaroor karna', narration: 'Agar yeh video pasand aaya toh follow zaroor karna.' },
+    { id: 44, start: 165.5, end: 167.5, act: 5, headline: 'Mera naam [Pratham]', narration: 'Mera naam Pratham hai...' },
+    { id: 45, start: 167.5, end: 169.5, act: 5, headline: '[1000+] students', narration: '...aur maine 1000 se zyada students ko maths padhaya hai...' },
+    { id: 46, start: 169.5, end: 171.5, act: 5, headline: 'Aaj [IIT] mein', narration: '...jo aaj IIT mein hain.' },
+    { id: 47, start: 171.5, end: 177.7, act: 5, headline: 'Community se [judo]', narration: 'Aur agar tum hamari community se judna chahte ho toh Telegram channel ka link bio mein hai, use join kar lo.' }
+  ];
+
+  // =========================================================================
+  // 4. AMBIENT STARFIELD (Deterministic by time `t` for scrub consistency)
+  // =========================================================================
+  const STARS = Array.from({ length: 130 }, (_, i) => ({
+    x: hash(i * 3.1 + 1) * W,
+    y: hash(i * 7.3 + 2) * H,
+    r: 1 + hash(i * 11.7 + 3) * 1.4,
+    a: 0.07 + hash(i * 17.9 + 4) * 0.16,
+    vx: (hash(i * 23.1 + 5) - 0.5) * 9,
+    vy: (hash(i * 29.3 + 6) - 0.5) * 7,
+    phase: hash(i * 37.7 + 7) * Math.PI * 2
+  }));
+
+  function drawStarfield(t, inverted) {
+    if (inverted) return;
+    // Fade out as solid vector style begins around 02:02.5 (122.5s)
+    const masterAlpha = 1 - invLerp(121.5, 123.0, t);
+    if (masterAlpha <= 0.005) return;
+
+    ctx.save();
+    for (let i = 0; i < STARS.length; i++) {
+      const s = STARS[i];
+      const x = ((s.x + s.vx * t) % W + W) % W;
+      const y = ((s.y + s.vy * t) % H + H) % H;
+      const twinkle = 0.72 + 0.28 * Math.sin(t * 1.6 + s.phase);
+      ctx.fillStyle = `rgba(255,255,255,${(s.a * twinkle * masterAlpha).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 5. DRAWING PRIMITIVES (DOTTED GEOMETRY, TEXT, PILLS, GLOWS)
+  // =========================================================================
+  function getTheme(inverted) {
+    return inverted ? {
+      bg: '#FFFFFF',
+      fg: '#000000',
+      fgRGB: '0,0,0',
+      dim: 'rgba(0,0,0,0.22)',
+      mid: 'rgba(0,0,0,0.52)',
+      label: '#444444',
+      pillBg: '#000000',
+      pillFg: '#FFFFFF'
+    } : {
+      bg: '#000000',
+      fg: '#FFFFFF',
+      fgRGB: '255,255,255',
+      dim: 'rgba(255,255,255,0.20)',
+      mid: 'rgba(255,255,255,0.48)',
+      label: '#8A8A94',
+      pillBg: '#FFFFFF',
+      pillFg: '#000000'
+    };
+  }
+
+  function dot(x, y, r, color, glow = 0) {
+    ctx.save();
+    if (glow > 0) {
+      ctx.shadowColor = color;
+      ctx.shadowBlur = glow;
+    }
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDottedLine(x1, y1, x2, y2, spacing = 9, r = 2, color = '#fff', progress = 1) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 1) return;
+    const steps = Math.max(1, Math.floor(dist / spacing));
+    const maxStep = Math.floor(steps * clamp(progress));
+    ctx.fillStyle = color;
+    for (let i = 0; i <= maxStep; i++) {
+      const f = i / steps;
+      ctx.beginPath();
+      ctx.arc(x1 + dx * f, y1 + dy * f, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawDottedCircle(cx, cy, radius, count, r = 2.2, color = '#fff', startAngle = -Math.PI / 2, span = Math.PI * 2) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < count; i++) {
+      const a = startAngle + (i / count) * span;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawDottedRoundedRect(x, y, w, h, rad = 18, spacing = 10, dotR = 2, color = '#fff', alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.fillStyle = color;
+    // Build perimeter points
+    const pts = [];
+    const addLine = (ax, ay, bx, by) => {
+      const d = Math.hypot(bx - ax, by - ay);
+      const n = Math.max(1, Math.round(d / spacing));
+      for (let i = 0; i < n; i++) pts.push([lerp(ax, bx, i / n), lerp(ay, by, i / n)]);
+    };
+    const addArc = (cx, cy, a0, a1) => {
+      const arcLen = rad * Math.abs(a1 - a0);
+      const n = Math.max(2, Math.round(arcLen / spacing));
+      for (let i = 0; i < n; i++) {
+        const a = lerp(a0, a1, i / n);
+        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
+      }
+    };
+    addLine(x + rad, y, x + w - rad, y);
+    addArc(x + w - rad, y + rad, -Math.PI / 2, 0);
+    addLine(x + w, y + rad, x + w, y + h - rad);
+    addArc(x + w - rad, y + h - rad, 0, Math.PI / 2);
+    addLine(x + w - rad, y + h, x + rad, y + h);
+    addArc(x + rad, y + h - rad, Math.PI / 2, Math.PI);
+    addLine(x, y + h - rad, x, y + rad);
+    addArc(x + rad, y + rad, Math.PI, Math.PI * 1.5);
+
+    for (let i = 0; i < pts.length; i++) {
+      ctx.beginPath();
+      ctx.arc(pts[i][0], pts[i][1], dotR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawTrackedText(text, x, y, size, color, opts = {}) {
+    const {
+      weight = 600,
+      font = FONT_MONO,
+      align = 'center',
+      tracking = 2.4,
+      alpha = 1
+    } = opts;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.font = `${weight} ${size}px ${font}`;
+    ctx.fillStyle = color;
+    ctx.textBaseline = 'middle';
+    if (tracking <= 0.2) {
+      ctx.textAlign = align;
+      ctx.fillText(text, x, y);
+      ctx.restore();
+      return;
+    }
+    const chars = [...text];
+    const widths = chars.map(c => ctx.measureText(c).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + tracking * Math.max(0, chars.length - 1);
+    let cursor = align === 'center' ? x - totalW / 2 : (align === 'right' ? x - totalW : x);
+    ctx.textAlign = 'left';
+    for (let i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], cursor, y);
+      cursor += widths[i] + tracking;
+    }
+    ctx.restore();
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // =========================================================================
+  // 6. HERO HEADLINE WITH HIGHLIGHT PILL + VERTICAL SWAP TRANSITION
+  // =========================================================================
+  function parseHeadline(str) {
+    const parts = [];
+    const regex = /\[([^\]]+)\]/g;
+    let last = 0, m;
+    while ((m = regex.exec(str)) !== null) {
+      if (m.index > last) parts.push({ text: str.slice(last, m.index), pill: false });
+      parts.push({ text: m[1], pill: true });
+      last = regex.lastIndex;
+    }
+    if (last < str.length) parts.push({ text: str.slice(last), pill: false });
+    return parts;
+  }
+
+  function renderHeadlineBlock(headlineStr, yCenter, alpha, theme) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    const fontSize = 44;
+    ctx.font = `700 ${fontSize}px ${FONT_SANS}`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+
+    const parts = parseHeadline(headlineStr);
+    const padX = 14, pillH = 56, pillR = 8;
+    const segments = parts.map(p => {
+      const tw = ctx.measureText(p.text).width;
+      return { ...p, tw, w: p.pill ? tw + padX * 2 : tw };
+    });
+
+    const totalW = segments.reduce((sum, s) => sum + s.w, 0);
+    let cx = W / 2 - totalW / 2;
+
+    for (const seg of segments) {
+      if (seg.pill) {
+        ctx.fillStyle = theme.pillBg;
+        roundRectPath(cx, yCenter - pillH / 2, seg.w, pillH, pillR);
+        ctx.fill();
+        ctx.fillStyle = theme.pillFg;
+        ctx.fillText(seg.text, cx + padX, yCenter + 1);
+      } else {
+        ctx.fillStyle = theme.fg;
+        ctx.fillText(seg.text, cx, yCenter + 1);
+      }
+      cx += seg.w;
+    }
+    ctx.restore();
+  }
+
+  function drawAnimatedHeadline(sceneIdx, t, theme) {
+    const scene = SCENES[sceneIdx];
+    const dt = t - scene.start;
+    const yBase = H * 0.125;
+
+    // Outgoing previous headline for first 0.35s
+    if (sceneIdx > 0 && dt < 0.35) {
+      const prev = SCENES[sceneIdx - 1];
+      const p = easeOutCubic(dt / 0.35);
+      renderHeadlineBlock(prev.headline, yBase - 14 * p, 1 - p, theme);
+    }
+
+    // Incoming current headline
+    const enterP = easeOutCubic(clamp(dt / 0.42));
+    const exitFade = (sceneIdx === SCENES.length - 1) ? (1 - invLerp(176.6, 177.6, t)) : 1;
+    renderHeadlineBlock(scene.headline, yBase + 14 * (1 - enterP), enterP * exitFade, theme);
+  }
+
+  // =========================================================================
+  // 7. PARTICLE MORPH TRANSITION ENGINE (Deterministic Curl-Swirl Morphs)
+  // =========================================================================
+  function sampleCirclePoints(cx, cy, r, n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+    return pts;
+  }
+
+  function sampleSplitPoints(n) {
+    const pts = [];
+    const half = Math.floor(n / 2);
+    // Left box 4x4 + border
+    for (let i = 0; i < half; i++) {
+      const col = i % 10, row = Math.floor(i / 10) % 10;
+      pts.push([450 + col * 32, 410 + row * 32]);
+    }
+    // Right circle
+    for (let i = half; i < n; i++) {
+      const a = ((i - half) / (n - half)) * Math.PI * 2;
+      pts.push([1310 + Math.cos(a) * 185, 560 + Math.sin(a) * 185]);
+    }
+    return pts;
+  }
+
+  function sampleSilhouettesPoints(n) {
+    const pts = [];
+    const half = Math.floor(n / 2);
+    for (let side = 0; side < 2; side++) {
+      const cx = side === 0 ? 660 : 1260;
+      const count = side === 0 ? half : n - half;
+      const headN = Math.floor(count * 0.45);
+      for (let i = 0; i < headN; i++) {
+        const a = (i / headN) * Math.PI * 2;
+        pts.push([cx + Math.cos(a) * 58, 450 + Math.sin(a) * 58]);
+      }
+      for (let i = headN; i < count; i++) {
+        const f = (i - headN) / (count - headN);
+        const a = Math.PI + f * Math.PI;
+        pts.push([cx + Math.cos(a) * 125, 670 + Math.sin(a) * 110]);
+      }
+    }
+    return pts;
+  }
+
+  function sampleGridPoints(cols, rows, x0, y0, w, h, n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const idx = i % (cols * rows);
+      const c = idx % cols, r = Math.floor(idx / cols);
+      pts.push([x0 + (c / (cols - 1)) * w, y0 + (r / (rows - 1)) * h]);
+    }
+    return pts;
+  }
+
+  function sampleValleyPoints(n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      const x = lerp(340, 1580, u);
+      const z = (u - 0.5) * 2;
+      const y = 410 + 300 * Math.exp(-z * z * 4.5);
+      pts.push([x, y]);
+    }
+    return pts;
+  }
+
+  function sampleTenCirclesPoints(n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const k = i % 10;
+      const col = k % 5, row = Math.floor(k / 5);
+      const cx = 480 + col * 240, cy = 445 + row * 230;
+      const a = (Math.floor(i / 10) / (n / 10)) * Math.PI * 2;
+      pts.push([cx + Math.cos(a) * 52, cy + Math.sin(a) * 52]);
+    }
+    return pts;
+  }
+
+  function sampleSevenCirclesPoints(n) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const k = i % 7;
+      const cx = 360 + k * 200, cy = 560;
+      const a = (Math.floor(i / 7) / (n / 7)) * Math.PI * 2;
+      pts.push([cx + Math.cos(a) * 54, cy + Math.sin(a) * 54]);
+    }
+    return pts;
+  }
+
+  function drawParticleMorph(fromPts, toPts, progress, swirlAmp = 140, color = '#fff') {
+    const p = easeInOutCubic(progress);
+    const bell = Math.sin(p * Math.PI);
+    const n = Math.min(fromPts.length, toPts.length);
+    ctx.save();
+    for (let i = 0; i < n; i++) {
+      const fx = fromPts[i][0], fy = fromPts[i][1];
+      const tx = toPts[i][0], ty = toPts[i][1];
+      const angle = hash(i * 19.3) * Math.PI * 2 + p * 3.8;
+      const swirl = swirlAmp * bell * (0.4 + 0.6 * hash(i * 7.7));
+      const x = lerp(fx, tx, p) + Math.cos(angle) * swirl;
+      const y = lerp(fy, ty, p) + Math.sin(angle) * swirl;
+      const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(i));
+      const rad = 1.8 + 1.4 * bell;
+      ctx.fillStyle = color === '#fff' ? `rgba(255,255,255,${alpha.toFixed(2)})` : color;
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Precomputed morph sample clouds (320 particles)
+  const N_MORPH = 320;
+  const CLOUD_RING = sampleCirclePoints(960, 560, 185, N_MORPH);
+  const CLOUD_SPLIT = sampleSplitPoints(N_MORPH);
+  const CLOUD_GRAPH = sampleGridPoints(16, 20, 340, 330, 1240, 460, N_MORPH);
+  const CLOUD_SILH = sampleSilhouettesPoints(N_MORPH);
+  const CLOUD_FLOWGRID = sampleGridPoints(20, 16, 420, 320, 1080, 480, N_MORPH);
+  const CLOUD_VALLEY = sampleValleyPoints(N_MORPH);
+  const CLOUD_3NODES = [
+    ...sampleCirclePoints(520, 520, 74, 106),
+    ...sampleCirclePoints(960, 520, 74, 107),
+    ...sampleCirclePoints(1400, 520, 74, 107)
+  ];
+  const CLOUD_TEN = sampleTenCirclesPoints(N_MORPH);
+  const CLOUD_SEVEN = sampleSevenCirclesPoints(N_MORPH);
+
+  // =========================================================================
+  // 8. SHARED COMPONENT RENDERERS (REUSED ACROSS SCENES)
+  // =========================================================================
+  function draw24HourRing(cx, cy, radius, litCount, opts = {}) {
+    const {
+      centerNum = '16',
+      centerSub = '',
+      bottomLabel = '',
+      alpha = 1,
+      outerRing = true,
+      litProgress = 1,
+      theme = getTheme(false)
+    } = opts;
+
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+
+    if (outerRing) {
+      drawDottedCircle(cx, cy, radius + 34, 96, 1.5, `rgba(${theme.fgRGB},0.16)`);
+    }
+
+    const activeDots = litCount * clamp(litProgress);
+    for (let i = 0; i < 24; i++) {
+      const a = -Math.PI / 2 + (i / 24) * Math.PI * 2;
+      const x = cx + Math.cos(a) * radius;
+      const y = cy + Math.sin(a) * radius;
+      const isLit = i < activeDots;
+      const partial = clamp(activeDots - i);
+      if (isLit) {
+        dot(x, y, lerp(5.5, 8.2, partial), theme.fg, 10 * partial);
+      } else {
+        dot(x, y, 5.2, `rgba(${theme.fgRGB},0.22)`);
+      }
+    }
+
+    if (centerNum) {
+      ctx.font = `800 74px ${FONT_SANS}`;
+      ctx.fillStyle = theme.fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(centerNum, cx, centerSub ? cy - 12 : cy);
+    }
+    if (centerSub) {
+      drawTrackedText(centerSub, cx, cy + 40, 15, theme.label, { tracking: 2.8 });
+    }
+    if (bottomLabel) {
+      drawTrackedText(bottomLabel, cx, cy + radius + 82, 16, theme.label, { tracking: 3.2 });
+    }
+    ctx.restore();
+  }
+
+  function drawTimeTableBox(cx, cy, filledCells = 0, bottomLabel = '0 PLANNED', alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    const boxW = 330, boxH = 340;
+    const x0 = cx - boxW / 2, y0 = cy - boxH / 2;
+
+    drawDottedRoundedRect(x0, y0, boxW, boxH, 22, 10, 2, 'rgba(255,255,255,0.45)');
+    drawTrackedText('TIME TABLE', cx, y0 + 34, 15, '#9A9AA6', { tracking: 3.2 });
+
+    const gridX = x0 + 34, gridY = y0 + 64;
+    const cellW = 56, cellH = 54, gap = 12;
+
+    for (let i = 0; i < 16; i++) {
+      const r = Math.floor(i / 4), c = i % 4;
+      const bx = gridX + c * (cellW + gap);
+      const by = gridY + r * (cellH + gap);
+      const fillAmt = clamp(filledCells - i);
+      const borderCol = fillAmt > 0.1 ? `rgba(255,255,255,${lerp(0.25, 0.85, fillAmt)})` : 'rgba(255,255,255,0.22)';
+      drawDottedRoundedRect(bx, by, cellW, cellH, 8, 8, 1.5, borderCol);
+
+      if (fillAmt > 0.05) {
+        // 3x3 bright white dot cluster inside filled cell
+        const s = easeOutBack(fillAmt);
+        for (let dr = 0; dr < 3; dr++) {
+          for (let dc = 0; dc < 3; dc++) {
+            const dx = bx + 14 + dc * 14;
+            const dy = by + 13 + dr * 14;
+            dot(dx, dy, 2.5 * s, '#FFFFFF', 4 * fillAmt);
+          }
+        }
+      }
+    }
+
+    if (bottomLabel) {
+      drawTrackedText(bottomLabel, cx, y0 + boxH + 46, 16, '#8A8A94', { tracking: 3.2 });
+    }
+    ctx.restore();
+  }
+
+  function draw3DWavePlane(t, mode, alpha = 1) {
+    // mode: 'calm' (01:07.5-01:13), 'loud' (01:13-01:19), 'zoom' (01:19-01:22)
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    const cols = 38, rows = 18;
+    const isZoom = mode === 'zoom';
+    const zoomP = isZoom ? easeInOutCubic(invLerp(79.0, 80.8, t)) : 0;
+    const hillGrow = mode === 'calm' ? easeOutCubic(invLerp(68.2, 71.8, t)) : 1;
+    const noiseAmp = mode === 'calm' ? 0 : (mode === 'loud' ? easeOutCubic(invLerp(73.0, 74.8, t)) : 0.85);
+
+    const fov = lerp(740, 1020, zoomP);
+    const camY = lerp(-240, -165, zoomP);
+    const camZ = lerp(640, 410, zoomP);
+    const centerY = lerp(590, 625, zoomP);
+
+    for (let r = rows - 1; r >= 0; r--) {
+      const v = (r / (rows - 1)) * 2 - 1; // -1..1
+      for (let c = 0; c < cols; c++) {
+        const u = (c / (cols - 1)) * 2 - 1; // -1..1
+        const wx = u * 660;
+        const wz = v * 360;
+
+        // Calm central Gaussian hill (improvement)
+        const dist2 = u * u * 5.2 + v * v * 7.5;
+        const hillY = Math.exp(-dist2) * 86 * hillGrow;
+
+        // Loud chaotic jagged multi-octave noise
+        let loudY = 0;
+        if (noiseAmp > 0.01) {
+          const n1 = Math.sin(u * 14 + t * 6.2) * Math.cos(v * 10 - t * 4.5);
+          const n2 = Math.sin((u * 23 - v * 17) + t * 9.5) * 0.55;
+          const n3 = (noise2D(c * 0.45 + t * 3.1, r * 0.45 - t * 2.2) - 0.5) * 2.2;
+          // In zoom mode, soften noise slightly right around center so hill shines through
+          const centerMask = isZoom ? (0.32 + 0.68 * clamp(dist2 * 0.9)) : 1;
+          loudY = (n1 * 62 + n2 * 48 + n3 * 52) * noiseAmp * centerMask;
+        }
+
+        const wy = -(hillY + loudY);
+        const depth = wz + camZ;
+        if (depth <= 60) continue;
+
+        const scale = fov / depth;
+        const sx = W / 2 + wx * scale;
+        const sy = centerY + (wy - camY) * scale * 0.62 + (wz * 0.36) * scale;
+
+        const hillHighlight = Math.exp(-dist2 * 1.1) * hillGrow;
+        const dotR = clamp((2.1 + hillHighlight * 1.8) * scale * 0.85, 1.0, 6.5);
+        const depthFade = clamp(1.15 - (depth / 1050), 0.16, 1);
+        const bright = clamp(0.28 + hillHighlight * 0.72 + Math.abs(loudY) * 0.004, 0.2, 1) * depthFade;
+
+        ctx.fillStyle = `rgba(255,255,255,${bright.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    if (mode === 'calm') {
+      const lblA = easeOutCubic(invLerp(68.6, 70.0, t));
+      drawTrackedText('IMPROVEMENT', W / 2, 430, 17, '#FFFFFF', { tracking: 3.8, alpha: lblA });
+    } else if (mode === 'zoom') {
+      const lblA = easeOutCubic(invLerp(79.6, 80.8, t)) * 0.65;
+      drawTrackedText('IMPROVEMENT', W / 2, 415, 17, '#CFCFD8', { tracking: 3.8, alpha: lblA });
+    }
+    ctx.restore();
+  }
+
+  // Constellation geometry shared by scenes 26, 27, 28, 29
+  const CONST_NODES = [
+    [0, -145], [115, -105], [190, -18], [135, 95], [22, 140],
+    [-110, 118], [-195, 25], [-145, -90], [-32, -25], [72, 18]
+  ];
+  const CONST_EDGES = [
+    [1, 0], [1, 2], [1, 9], [0, 8], [0, 7], [9, 2], [9, 3], [9, 8],
+    [2, 3], [3, 4], [4, 5], [4, 8], [5, 6], [6, 7], [7, 8], [5, 8]
+  ];
+
+  function drawConstellation(cx, cy, scale, edgeProgress, theme, label = 'SEEKHA', edgesFade = 1) {
+    ctx.save();
+    // Draw edges
+    const totalE = CONST_EDGES.length;
+    const activeE = totalE * clamp(edgeProgress);
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < totalE; i++) {
+      const ep = clamp(activeE - i);
+      if (ep <= 0) continue;
+      // Optional sequential vanish for scene 29
+      const keep = clamp(edgesFade * totalE - (totalE - 1 - i));
+      if (keep <= 0.01) continue;
+      const [a, b] = CONST_EDGES[i];
+      const ax = cx + CONST_NODES[a][0] * scale, ay = cy + CONST_NODES[a][1] * scale;
+      const bx = cx + CONST_NODES[b][0] * scale, by = cy + CONST_NODES[b][1] * scale;
+      ctx.strokeStyle = `rgba(${theme.fgRGB},${(0.45 * keep).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(lerp(ax, bx, ep), lerp(ay, by, ep));
+      ctx.stroke();
+    }
+
+    // Draw nodes
+    for (let i = 0; i < CONST_NODES.length; i++) {
+      const np = clamp(edgeProgress * 1.4 - i * 0.06);
+      if (np <= 0) continue;
+      const nx = cx + CONST_NODES[i][0] * scale;
+      const ny = cy + CONST_NODES[i][1] * scale;
+      const r = (i === 1 || i === 8 ? 6.5 : 4.8) * easeOutBack(np);
+      dot(nx, ny, r, theme.fg, theme.bg === '#000000' ? 10 : 0);
+    }
+
+    if (label) {
+      drawTrackedText(label, cx, cy + 205 * scale, 17, theme.label, { tracking: 3.6 });
+    }
+    ctx.restore();
+  }
+
+  // Avatar & Testimonial Cards for scenes 44-46
+  let customAvatarImg = null;
+  function drawPrathamAvatar(cx, cy, r, alpha = 1) {
+    if (r <= 1 || alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    if (customAvatarImg) {
+      ctx.filter = 'grayscale(100%) contrast(1.08)';
+      const aspect = customAvatarImg.width / customAvatarImg.height;
+      let dw = r * 2, dh = r * 2;
+      if (aspect > 1) dw = dh * aspect; else dh = dw / aspect;
+      ctx.drawImage(customAvatarImg, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.filter = 'none';
+    } else {
+      // Crisp grayscale minimalist studio portrait illustration
+      const grad = ctx.createRadialGradient(cx, cy - r * 0.25, r * 0.1, cx, cy, r);
+      grad.addColorStop(0, '#3a3a42');
+      grad.addColorStop(1, '#121216');
+      ctx.fillStyle = grad;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+      // Shoulders / hoodie silhouette
+      ctx.fillStyle = '#c8c8d0';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + r * 0.92, r * 0.68, r * 0.52, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Neck
+      ctx.fillStyle = '#a8a8b2';
+      ctx.fillRect(cx - r * 0.16, cy + r * 0.15, r * 0.32, r * 0.35);
+
+      // Head
+      ctx.fillStyle = '#dcdce2';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - r * 0.12, r * 0.34, r * 0.41, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair
+      ctx.fillStyle = '#18181d';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - r * 0.34, r * 0.36, r * 0.24, -0.06, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Minimalist glasses
+      ctx.strokeStyle = '#1e1e24';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(cx - r * 0.26, cy - r * 0.18, r * 0.21, r * 0.13);
+      ctx.strokeRect(cx + r * 0.05, cy - r * 0.18, r * 0.21, r * 0.13);
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.05, cy - r * 0.12);
+      ctx.lineTo(cx + r * 0.05, cy - r * 0.12);
+      ctx.stroke();
+
+      // Subtle smile
+      ctx.beginPath();
+      ctx.arc(cx, cy + r * 0.04, r * 0.11, 0.18 * Math.PI, 0.82 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Crisp white ring
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const IIT_CARDS = [
+    { row: 0, col: 0, inst: 'IIT Delhi',      quote: 'Calculus & flow strategy changed my mocks completely.' },
+    { row: 0, col: 1, inst: 'IIT Kanpur',     quote: 'Stopped forcing 16h; 8h deep work got me under AIR 400.' },
+    { row: 0, col: 2, inst: 'IIT Delhi',      quote: 'Unsolved = Nayi Cheez removed all exam fear.' },
+    { row: 0, col: 3, inst: 'IIT BHU',        quote: 'Best maths mentorship & honest study mindset.' },
+    { row: 1, col: 0, inst: 'IIT Kharagpur',  quote: 'Real breaks fixed my burnout during JEE prep.' },
+    { row: 1, col: 1, inst: 'BITS Pilani',    quote: 'Went from 45%ile maths to 99.4%ile in 6 months.' },
+    { row: 1, col: 2, inst: 'MNNIT Allahabad',quote: 'Consistent improvement loop actually works daily.' }
+  ];
+
+  function drawReviewCard(x, y, w, h, card, alpha) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+
+    // Dark card body
+    ctx.fillStyle = '#111115';
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1.5;
+    roundRectPath(x, y, w, h, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    // Header @iitexpress
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.fillStyle = '#8A8A96';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('@iitexpress', x + 14, y + 22);
+
+    // Grayscale campus thumbnail silhouette box
+    ctx.fillStyle = '#1d1d24';
+    roundRectPath(x + 14, y + 36, w - 28, 66, 7);
+    ctx.fill();
+    // Stylized building dome / pillars inside thumbnail
+    ctx.fillStyle = '#383842';
+    ctx.fillRect(x + 32, y + 72, w - 64, 24);
+    ctx.fillStyle = '#4e4e5a';
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y + 72, 22, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = '#9a9aa6';
+    ctx.font = `700 13px ${FONT_SANS}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(card.inst, x + w / 2, y + 86);
+
+    // 5 Stars
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `700 14px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.fillText('★★★★★', x + 14, y + 122);
+
+    // Institution Bold Title
+    ctx.font = `700 15px ${FONT_SANS}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(card.inst, x + 14, y + 144);
+
+    // Quote wrapped
+    ctx.font = `400 12px ${FONT_SANS}`;
+    ctx.fillStyle = '#9e9ea8';
+    const words = card.quote.split(' ');
+    let line = '', ly = y + 166;
+    for (const word of words) {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width > w - 28) {
+        ctx.fillText(line, x + 14, ly);
+        line = word;
+        ly += 16;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, x + 14, ly);
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 9. ALL 47 SCENE RENDERERS
+  // =========================================================================
+  function renderSceneContent(sceneIdx, t, theme) {
+    const s = SCENES[sceneIdx];
+    const dt = t - s.start;
+    const dur = s.end - s.start;
+    const u = clamp(dt / dur);
+
+    switch (s.id) {
+      // --- SCENE 1: 00:00.0 - 00:03.5 | Topper ke [16 ghante]
+      case 1: {
+        const slideP = easeInOutCubic(invLerp(2.75, 3.5, dt));
+        const cx = lerp(W / 2, 1310, slideP);
+        const litP = easeOutCubic(invLerp(0.1, 1.4, dt));
+        const textFade = 1 - easeOutCubic(invLerp(2.6, 3.1, dt));
+        const botFade = easeOutCubic(invLerp(0.7, 1.3, dt)) * textFade;
+        draw24HourRing(cx, 560, 185, 16, {
+          centerNum: textFade > 0.05 ? '16' : '',
+          centerSub: textFade > 0.05 ? 'GHANTE / DIN' : '',
+          bottomLabel: botFade > 0.05 ? '24 GHANTE KA DIN' : '',
+          litProgress: litP,
+          theme
+        });
+        break;
+      }
+
+      // --- SCENE 2: 00:03.5 - 00:08.0 | [Plan] nahi kiye the
+      case 2: {
+        const leftIn = easeOutCubic(invLerp(0.0, 0.9, dt));
+        const numIn = easeOutCubic(invLerp(0.25, 0.95, dt));
+        drawTimeTableBox(600, 560, 0, '0 PLANNED', leftIn);
+        drawDottedLine(795, 560, 1085, 560, 12, 2, 'rgba(255,255,255,0.22)', leftIn);
+        draw24HourRing(1310, 560, 185, 16, {
+          centerNum: numIn > 0.05 ? '16' : '',
+          bottomLabel: numIn > 0.05 ? 'HO GAYE' : '',
+          theme
+        });
+        break;
+      }
+
+      // --- SCENE 3: 00:08.0 - 00:10.0 | Toh phir [kaise]?
+      case 3: {
+        drawTimeTableBox(600, 560, 0, '0 PLANNED', 1);
+        drawDottedLine(795, 560, 1085, 560, 12, 2, 'rgba(255,255,255,0.22)', 1);
+        draw24HourRing(1310, 560, 185, 16, {
+          centerNum: '16',
+          bottomLabel: 'HO GAYE',
+          theme
+        });
+        break;
+      }
+
+      // --- SCENE 4: 00:10.0 - 00:13.0 | Kiye nahi, [ho jaate] hain
+      case 4: {
+        if (dt < 0.85) {
+          drawParticleMorph(CLOUD_SPLIT, CLOUD_RING, dt / 0.85, 110);
+        } else {
+          const litP = easeOutCubic(invLerp(0.8, 1.8, dt));
+          const lblA = easeOutCubic(invLerp(1.0, 1.6, dt));
+          draw24HourRing(W / 2, 560, 185, 16, {
+            centerNum: '16',
+            bottomLabel: lblA > 0.05 ? 'APNE AAP' : '',
+            litProgress: litP,
+            theme
+          });
+        }
+        break;
+      }
+
+      // --- SCENE 5: 00:13.0 - 00:17.5 | [8 ghante] plan ho sakte hain
+      case 5: {
+        if (dt < 0.8) {
+          drawParticleMorph(CLOUD_RING, CLOUD_SPLIT, dt / 0.8, 110);
+        } else {
+          const fillP = invLerp(0.85, 2.7, dt);
+          const lit8 = easeOutCubic(fillP);
+          drawTimeTableBox(600, 560, lit8 * 8, '8 PLANNED', 1);
+          drawDottedLine(795, 560, 1085, 560, 11, 2.2, 'rgba(255,255,255,0.75)', easeOutCubic(invLerp(0.8, 1.5, dt)));
+          draw24HourRing(1310, 560, 185, 8, {
+            centerNum: '8',
+            bottomLabel: 'DISCIPLINE SE',
+            litProgress: lit8,
+            theme
+          });
+        }
+        break;
+      }
+
+      // --- SCENE 6: 00:17.5 - 00:24.5 | [Force] karoge toh?
+      case 6: {
+        const axIn = easeOutCubic(invLerp(0, 0.7, dt));
+        const x0 = 360, x1 = 1560, yTop = 340, yBot = 810;
+        const valToY = v => lerp(yBot, yTop, v / 18);
+
+        // Axes
+        drawDottedLine(x0, yBot, x0, yTop - 30, 10, 1.8, 'rgba(255,255,255,0.45)', axIn);
+        drawDottedLine(x0, yBot, x1, yBot, 10, 1.8, 'rgba(255,255,255,0.45)', axIn);
+        drawTrackedText('GHANTE / DIN', x0, yTop - 58, 14, '#8A8A94', { tracking: 2.6, alpha: axIn });
+
+        // Horizontal ticks: 16, 8, 4
+        for (const v of [16, 8, 4]) {
+          const gy = valToY(v);
+          drawDottedLine(x0 + 8, gy, x1, gy, 16, 1.4, 'rgba(255,255,255,0.14)', axIn);
+          drawTrackedText(String(v), x0 - 34, gy, 15, '#8A8A94', { tracking: 1, alpha: axIn });
+        }
+
+        const data = [16, 16, 15, 6, 4, 4, 4];
+        const pts = data.map((v, i) => [lerp(x0 + 60, x1 - 40, i / 6), valToY(v)]);
+
+        // X Labels
+        for (let i = 0; i < 7; i++) {
+          drawTrackedText(`DIN ${i + 1}`, pts[i][0], yBot + 36, 14, '#8A8A94', { tracking: 2, alpha: axIn });
+        }
+
+        // Dotted polyline draw-on
+        const drawP = easeInOutCubic(invLerp(0.5, 4.6, dt)) * 6;
+        for (let i = 0; i < 6; i++) {
+          const segP = clamp(drawP - i);
+          if (segP > 0) {
+            drawDottedLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 9, 2.4, '#FFFFFF', segP);
+          }
+        }
+        for (let i = 0; i < 7; i++) {
+          const np = easeOutBack(clamp((drawP + 0.15) - i));
+          if (np > 0.05) {
+            const pulse = i === 6 ? (1 + 0.18 * Math.sin(t * 5)) : 1;
+            dot(pts[i][0], pts[i][1], (i === 6 ? 8.5 : 6.2) * np * pulse, '#FFFFFF', i === 6 ? 16 : 6);
+          }
+        }
+
+        // GUILT label near drop
+        const guiltA = easeOutCubic(invLerp(2.4, 3.1, dt));
+        drawTrackedText('GUILT', (pts[2][0] + pts[3][0]) / 2 + 52, (pts[2][1] + pts[3][1]) / 2 - 14, 17, '#FFFFFF', { tracking: 3.4, alpha: guiltA });
+        break;
+      }
+
+      // --- SCENE 7: 00:24.5 - 00:31.0 | Unke andar [kya] hai?
+      case 7: {
+        if (dt < 1.0) {
+          drawParticleMorph(CLOUD_GRAPH, CLOUD_SILH, dt / 1.0, 145);
+        } else {
+          const fIn = easeOutCubic(invLerp(0.9, 1.6, dt));
+          const drawPerson = (cx, bright, label, litCount, numStr) => {
+            const col = bright ? '#FFFFFF' : 'rgba(255,255,255,0.28)';
+            drawDottedCircle(cx, 450, 58, 36, 2.4, col);
+            drawDottedCircle(cx, 665, 118, 42, 2.4, col, Math.PI * 1.05, Math.PI * 0.9);
+            if (bright) {
+              const pulse = 1 + 0.14 * Math.sin(t * 4.5);
+              dot(cx, 450, 11 * pulse, '#FFFFFF', 24);
+            }
+            drawTrackedText(label, cx, 715, 18, bright ? '#FFFFFF' : '#7A7A86', { tracking: 3.5, alpha: fIn });
+            // Row of 16 dots
+            const rowW = 240;
+            for (let i = 0; i < 16; i++) {
+              const dx = cx - rowW / 2 + (i / 15) * rowW;
+              const isLit = i < litCount;
+              dot(dx, 760, isLit ? 4.2 : 3.2, isLit ? '#FFFFFF' : 'rgba(255,255,255,0.2)', isLit ? 6 : 0);
+            }
+            ctx.font = `800 32px ${FONT_SANS}`;
+            ctx.fillStyle = bright ? '#FFFFFF' : '#7A7A86';
+            ctx.textAlign = 'center';
+            ctx.fillText(numStr, cx, 814);
+          };
+          drawPerson(660, true, 'WO', 16, '16');
+          drawPerson(1260, false, 'TUM', 4, '4');
+        }
+        break;
+      }
+
+      // --- SCENE 8: 00:31.0 - 00:34.0 | Ek state: [flow]
+      case 8: {
+        if (dt < 0.75) {
+          drawParticleMorph(CLOUD_SILH, CLOUD_FLOWGRID, dt / 0.75, 120);
+        } else {
+          const cols = 28, rows = 13;
+          const x0 = 400, y0 = 320, gw = 1120, gh = 480;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = x0 + (c / (cols - 1)) * gw;
+              const y = y0 + (r / (rows - 1)) * gh;
+              const d = Math.hypot((x - W / 2) / 1.15, y - 560);
+              const wave = Math.sin(d * 0.032 - (t - 31) * 5.2);
+              const norm = 0.5 + 0.5 * wave;
+              const rad = 1.6 + norm * 3.8;
+              const a = 0.16 + norm * 0.84;
+              ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, rad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        break;
+      }
+
+      // --- SCENE 9: 00:34.0 - 00:39.0 | Baaki sab [effort]
+      case 9: {
+        if (dt < 0.85) {
+          drawParticleMorph(CLOUD_FLOWGRID, CLOUD_VALLEY, dt / 0.85, 110);
+        } else {
+          const curveY = u => 410 + 300 * Math.exp(-Math.pow((u - 0.5) * 2, 2) * 4.5);
+          const N = 130;
+          for (let i = 0; i < N; i++) {
+            const u = i / (N - 1);
+            dot(lerp(340, 1580, u), curveY(u), 2.3, 'rgba(255,255,255,0.65)');
+          }
+          // Left crest PHONE
+          dot(440, curveY(0.08), 8, 'rgba(255,255,255,0.35)');
+          drawTrackedText('PHONE', 440, curveY(0.08) - 34, 15, '#7E7E8A', { tracking: 3 });
+          // Right crest REELS
+          dot(1480, curveY(0.92), 8, 'rgba(255,255,255,0.35)');
+          drawTrackedText('REELS', 1480, curveY(0.92) - 34, 15, '#7E7E8A', { tracking: 3 });
+          // Center trough PADHAI
+          const bob = Math.sin(t * 3) * 3;
+          dot(W / 2, curveY(0.5) - 12 + bob, 14, '#FFFFFF', 24);
+          drawTrackedText('PADHAI', W / 2, curveY(0.5) + 46, 17, '#FFFFFF', { tracking: 3.4 });
+          // EFFORT on left slope
+          const effA = easeOutCubic(invLerp(1.8, 2.6, dt));
+          drawTrackedText('EFFORT', 715, 535, 15, '#7A7A86', { tracking: 3, alpha: effA });
+        }
+        break;
+      }
+
+      // --- SCENE 10: 00:39.0 - 00:43.0 | [Normally]?
+      case 10: {
+        const shift = easeInOutCubic(invLerp(0, 0.9, dt));
+        const xStart = lerp(340, 220, shift), xEnd = lerp(1580, 880, shift);
+        const normalY = u => 430 + 250 * Math.exp(-Math.pow((u - 0.28) * 3.1, 2));
+        for (let i = 0; i < 95; i++) {
+          const u = i / 94;
+          dot(lerp(xStart, xEnd, u), normalY(u), 2.2, 'rgba(255,255,255,0.62)');
+        }
+        const rx = lerp(xStart, xEnd, 0.28), ry = normalY(0.28);
+        const px = lerp(xStart, xEnd, 0.82), py = normalY(0.82);
+        dot(rx, ry - 12, 13, '#FFFFFF', 22);
+        drawTrackedText('REELS', rx, ry + 42, 15, '#FFFFFF', { tracking: 3 });
+        dot(px, py - 10, 8, 'rgba(255,255,255,0.34)');
+        drawTrackedText('PADHAI', px, py - 38, 15, '#7A7A86', { tracking: 3 });
+        drawTrackedText('NORMAL', (xStart + xEnd) / 2, 790, 17, '#8A8A94', { tracking: 3.6 });
+        break;
+      }
+
+      // --- SCENE 11: 00:43.0 - 00:45.5 | Flow mein sab [ulta]
+      case 11: {
+        const rightIn = easeOutCubic(invLerp(0, 0.8, dt));
+        // Left: NORMAL
+        const normalY = u => 430 + 250 * Math.exp(-Math.pow((u - 0.28) * 3.1, 2));
+        for (let i = 0; i < 85; i++) {
+          const u = i / 84;
+          dot(lerp(220, 880, u), normalY(u), 2.1, 'rgba(255,255,255,0.35)');
+        }
+        dot(lerp(220, 880, 0.28), normalY(0.28) - 12, 11, 'rgba(255,255,255,0.65)');
+        drawTrackedText('REELS', lerp(220, 880, 0.28), normalY(0.28) + 42, 14, '#8A8A94', { tracking: 3 });
+        dot(lerp(220, 880, 0.82), normalY(0.82) - 10, 7, 'rgba(255,255,255,0.28)');
+        drawTrackedText('PADHAI', lerp(220, 880, 0.82), normalY(0.82) - 36, 14, '#7A7A86', { tracking: 3 });
+        drawTrackedText('NORMAL', 550, 790, 16, '#7A7A86', { tracking: 3.4 });
+
+        // Center divider
+        drawDottedLine(W / 2, 330, W / 2, 815, 12, 1.5, 'rgba(255,255,255,0.2)', rightIn);
+
+        // Right: FLOW
+        ctx.save();
+        ctx.globalAlpha *= rightIn;
+        const flowY = u => 430 + 250 * Math.exp(-Math.pow((u - 0.5) * 2.5, 2));
+        for (let i = 0; i < 85; i++) {
+          const u = i / 84;
+          dot(lerp(1040, 1700, u), flowY(u), 2.3, 'rgba(255,255,255,0.85)');
+        }
+        dot(1370, flowY(0.5) - 12, 14, '#FFFFFF', 24);
+        drawTrackedText('PADHAI', 1370, flowY(0.5) + 44, 16, '#FFFFFF', { tracking: 3.4 });
+        dot(lerp(1040, 1700, 0.88), flowY(0.88) - 10, 8, 'rgba(255,255,255,0.35)');
+        drawTrackedText('REELS', lerp(1040, 1700, 0.88), flowY(0.88) - 36, 14, '#7A7A86', { tracking: 3 });
+        drawTrackedText('FLOW', 1370, 790, 17, '#FFFFFF', { tracking: 3.8 });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 12: 00:45.5 - 00:51.5 | Dopamine ka [source]
+      case 12: {
+        const flip = easeInOutCubic(invLerp(3.2, 4.1, dt)); // 0 = REELS->TUM, 1 = PADHAI->TUM
+        const reelsA = lerp(1.0, 0.24, flip);
+        const padhaiA = lerp(0.24, 1.0, flip);
+
+        drawDottedRoundedRect(320, 495, 220, 110, 18, 9, 2.2, '#FFFFFF', reelsA);
+        drawTrackedText('REELS', 430, 550, 19, '#FFFFFF', { tracking: 3.6, alpha: reelsA });
+
+        drawDottedRoundedRect(1380, 495, 220, 110, 18, 9, 2.2, '#FFFFFF', padhaiA);
+        drawTrackedText('PADHAI', 1490, 550, 19, '#FFFFFF', { tracking: 3.6, alpha: padhaiA });
+
+        // Center TUM
+        const pulse = 1 + 0.1 * Math.sin(t * 5);
+        dot(W / 2, 550, 22 * pulse, '#FFFFFF', 26);
+        drawTrackedText('TUM', W / 2, 608, 17, '#FFFFFF', { tracking: 3.4 });
+        drawTrackedText('DOPAMINE', W / 2, 468, 14, '#8A8A94', { tracking: 3.4 });
+
+        // Sinusoidal particle stream
+        const drawStream = (xFrom, xTo, strength) => {
+          if (strength <= 0.02) return;
+          for (let i = 0; i < 24; i++) {
+            const p = ((i / 24) + t * 0.72) % 1;
+            const x = lerp(xFrom, xTo, p);
+            const y = 550 + Math.sin(p * Math.PI * 4 - t * 6) * 20 * Math.sin(p * Math.PI);
+            const r = 2 + 2.5 * Math.sin(p * Math.PI);
+            dot(x, y, r, `rgba(255,255,255,${(strength * Math.sin(p * Math.PI)).toFixed(2)})`, 6);
+          }
+        };
+        drawStream(550, 930, 1 - flip);
+        drawStream(1370, 990, flip);
+        break;
+      }
+
+      // --- SCENE 13: 00:51.5 - 00:55.5 | Source: [improvement]
+      case 13: {
+        const x0 = 400, x1 = 1500, yTop = 340, yBot = 780;
+        drawDottedLine(x0, yBot, x0, yTop, 10, 1.8, 'rgba(255,255,255,0.45)');
+        drawDottedLine(x0, yBot, x1, yBot, 10, 1.8, 'rgba(255,255,255,0.45)');
+        drawTrackedText('SCORE', x0, yTop - 36, 15, '#8A8A94', { tracking: 3 });
+        drawTrackedText('HAFTE', x1 + 65, yBot, 14, '#8A8A94', { tracking: 2.6 });
+
+        const vals = [0.14, 0.22, 0.34, 0.48, 0.62, 0.78, 0.94];
+        const pts = vals.map((v, i) => [lerp(x0 + 60, x1 - 40, i / 6), lerp(yBot - 25, yTop + 30, v)]);
+        for (let i = 0; i < 7; i++) {
+          drawTrackedText(`W${i + 1}`, pts[i][0], yBot + 36, 14, '#8A8A94', { tracking: 2 });
+        }
+
+        const prog = easeInOutCubic(invLerp(0.3, 2.6, dt)) * 6;
+        for (let i = 0; i < 6; i++) {
+          const sp = clamp(prog - i);
+          if (sp > 0) drawDottedLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 9, 2.3, '#FFFFFF', sp);
+        }
+        for (let i = 0; i < 7; i++) {
+          const np = easeOutBack(clamp(prog + 0.15 - i));
+          if (np > 0.05) dot(pts[i][0], pts[i][1], (i === 6 ? 9.5 : 5.5) * np, '#FFFFFF', i === 6 ? 18 : 5);
+        }
+        const haloP = easeOutCubic(invLerp(2.4, 3.2, dt));
+        if (haloP > 0.02) {
+          drawDottedCircle(pts[6][0], pts[6][1], 34 * haloP, 24, 1.8, `rgba(255,255,255,${haloP * 0.7})`);
+          drawTrackedText('DIKHA', pts[6][0] + 92, pts[6][1], 18, '#FFFFFF', { tracking: 3.4, alpha: haloP });
+        }
+        break;
+      }
+
+      // --- SCENE 14: 00:55.5 - 01:00.0 | Dikha, toh [aur padho]
+      case 14: {
+        const nodes = [
+          { x: 520, y: 510, lbl: 'PADHO' },
+          { x: 960, y: 510, lbl: 'DIKHA' },
+          { x: 1400, y: 510, lbl: 'ACHHA LAGA' }
+        ];
+        // Connecting horizontal dotted lines
+        drawDottedLine(606, 510, 874, 510, 10, 2, 'rgba(255,255,255,0.35)');
+        drawDottedLine(1046, 510, 1314, 510, 10, 2, 'rgba(255,255,255,0.35)');
+
+        // Sweeping dotted lower return arc from ACHHA LAGA -> PADHO
+        const arcPts = 72;
+        for (let i = 0; i <= arcPts; i++) {
+          const f = i / arcPts;
+          const x = lerp(1400, 520, f);
+          const y = 595 + Math.sin(f * Math.PI) * 165;
+          dot(x, y, 1.9, 'rgba(255,255,255,0.3)');
+        }
+
+        // Traveling orb phase along loop
+        const phase = (dt / 4.2) % 1; // 0..0.33 seg1, 0.33..0.66 seg2, 0.66..1 return arc
+        let ox, oy;
+        if (phase < 0.33) {
+          const p = easeInOutCubic(phase / 0.33);
+          ox = lerp(520, 960, p); oy = 510;
+        } else if (phase < 0.66) {
+          const p = easeInOutCubic((phase - 0.33) / 0.33);
+          ox = lerp(960, 1400, p); oy = 510;
+        } else {
+          const p = easeInOutCubic((phase - 0.66) / 0.34);
+          ox = lerp(1400, 520, p);
+          oy = 595 + Math.sin(p * Math.PI) * 165;
+        }
+
+        for (const n of nodes) {
+          const dist = Math.hypot(ox - n.x, oy - n.y);
+          const glow = clamp(1 - dist / 150);
+          drawDottedCircle(n.x, n.y, 76, 42, 2.2, `rgba(255,255,255,${(0.32 + 0.68 * glow).toFixed(2)})`);
+          drawTrackedText(n.lbl, n.x, n.y, 15, `rgba(255,255,255,${(0.55 + 0.45 * glow).toFixed(2)})`, { tracking: 2.2 });
+        }
+        dot(ox, oy, 10, '#FFFFFF', 22);
+        break;
+      }
+
+      // --- SCENE 15: 01:00.0 - 01:04.0 | Yahi [loop] flow hai
+      case 15: {
+        if (dt < 0.75) {
+          drawParticleMorph(CLOUD_3NODES, CLOUD_RING, dt / 0.75, 110);
+        } else {
+          const cx = W / 2, cy = 560, r = 175;
+          drawDottedCircle(cx, cy, r, 76, 2.3, 'rgba(255,255,255,0.58)');
+
+          // 4 clockwise directional chevrons
+          for (const deg of [45, 135, 225, 315]) {
+            const a = (deg * Math.PI) / 180;
+            ctx.save();
+            ctx.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            ctx.rotate(a + Math.PI / 2);
+            ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(-7, -7); ctx.lineTo(3, 0); ctx.lineTo(-7, 7);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Left PADHO & Right IMPROVE nodes
+          dot(cx - r, cy, 9, '#FFFFFF', 14);
+          drawTrackedText('PADHO', cx - r - 86, cy, 17, '#FFFFFF', { tracking: 3.2 });
+          dot(cx + r, cy, 9, '#FFFFFF', 14);
+          drawTrackedText('IMPROVE', cx + r + 104, cy, 17, '#FFFFFF', { tracking: 3.2 });
+
+          // Orbiting comet orb + 5-dot tail
+          const headA = -Math.PI / 2 + (dt - 0.75) * 2.4;
+          for (let k = 5; k >= 0; k--) {
+            const a = headA - k * 0.13;
+            const alpha = k === 0 ? 1 : (1 - k / 6) * 0.7;
+            const rad = k === 0 ? 11 : 7 - k * 0.9;
+            dot(cx + Math.cos(a) * r, cy + Math.sin(a) * r, rad, `rgba(255,255,255,${alpha.toFixed(2)})`, k === 0 ? 22 : 6);
+          }
+        }
+        break;
+      }
+
+      // --- SCENE 16: 01:04.0 - 01:07.5 | Sab flow mein [kyun nahi]?
+      case 16: {
+        if (dt < 0.85) {
+          drawParticleMorph(CLOUD_RING, CLOUD_TEN, dt / 0.85, 130);
+        } else {
+          for (let k = 0; k < 10; k++) {
+            const col = k % 5, row = Math.floor(k / 5);
+            const cx = 480 + col * 240, cy = 450 + row * 230;
+            const isFlow = (k === 7); // bottom row, 3rd from left
+            if (isFlow) {
+              drawDottedCircle(cx, cy, 56, 36, 2.2, '#FFFFFF');
+              const oa = t * 3.2;
+              dot(cx + Math.cos(oa) * 56, cy + Math.sin(oa) * 56, 6.5, '#FFFFFF', 14);
+            } else {
+              // Broken open at top-right (-65 deg to -5 deg omitted)
+              drawDottedCircle(cx, cy, 56, 28, 1.9, 'rgba(255,255,255,0.22)', 0.05, Math.PI * 1.62);
+            }
+          }
+          drawTrackedText('LOOP TOOTA', W / 2, 815, 17, '#8A8A94', { tracking: 3.6 });
+        }
+        break;
+      }
+
+      // --- SCENE 17: 01:07.5 - 01:13.0 | Improvement [chupchaap]
+      case 17: {
+        draw3DWavePlane(t, 'calm', easeOutCubic(invLerp(0, 0.7, dt)));
+        break;
+      }
+
+      // --- SCENE 18: 01:13.0 - 01:19.0 | Shor bahut [loud]
+      case 18: {
+        draw3DWavePlane(t, 'loud', 1);
+        break;
+      }
+
+      // --- SCENE 19: 01:19.0 - 01:22.0 | Improve [ho raha hai]
+      case 19: {
+        draw3DWavePlane(t, 'zoom', 1);
+        break;
+      }
+
+      // --- SCENE 20: 01:22.0 - 01:25.5 | Loop [start] hi nahi hota
+      case 20: {
+        if (dt < 0.85) {
+          drawParticleMorph(CLOUD_FLOWGRID, CLOUD_RING, dt / 0.85, 130);
+        } else {
+          const cx = W / 2, cy = 570, r = 170;
+          // Draw circle with top ~60° arc broken
+          const gapHalf = 0.52;
+          drawDottedCircle(cx, cy, r, 64, 2.3, 'rgba(255,255,255,0.52)', -Math.PI / 2 + gapHalf, Math.PI * 2 - gapHalf * 2);
+
+          // Scattered floating particles in the broken top gap
+          for (let i = 0; i < 20; i++) {
+            const baseA = -Math.PI / 2 + lerp(-gapHalf, gapHalf, i / 19);
+            const drift = 14 + 34 * hash(i * 13.7) + Math.sin(t * 2.1 + i) * 10;
+            const px = cx + Math.cos(baseA) * (r + drift) + Math.cos(t + i * 2) * 8;
+            const py = cy + Math.sin(baseA) * (r + drift) - 10 + Math.sin(t * 1.4 + i) * 6;
+            dot(px, py, 2.2, `rgba(255,255,255,${(0.25 + 0.45 * hash(i)).toFixed(2)})`);
+          }
+
+          dot(cx - r, cy, 8, '#FFFFFF', 10);
+          drawTrackedText('PADHO', cx - r - 84, cy, 16, '#FFFFFF', { tracking: 3.2 });
+          dot(cx + r, cy, 8, 'rgba(255,255,255,0.45)');
+          drawTrackedText('IMPROVE', cx + r + 102, cy, 16, '#8A8A94', { tracking: 3.2 });
+          drawTrackedText('DIKHA NAHI', cx, 325, 17, '#8A8A94', { tracking: 3.6 });
+        }
+        break;
+      }
+
+      // --- SCENE 21: 01:25.5 - 01:30.0 | Start [kaise] karein?
+      case 21: {
+        const boxIn = easeOutCubic(invLerp(0, 0.9, dt));
+        const numIn = easeOutCubic(invLerp(1.6, 2.4, dt));
+        drawDottedRoundedRect(650, 445, 230, 230, 24, 10, 2.2, '#FFFFFF', boxIn * 0.55);
+        drawDottedRoundedRect(1040, 445, 230, 230, 24, 10, 2.2, '#FFFFFF', boxIn * 0.55);
+
+        ctx.save();
+        ctx.globalAlpha = numIn * 0.55;
+        ctx.font = `800 84px ${FONT_SANS}`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('1', 765, 562);
+        ctx.fillText('2', 1155, 562);
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 22: 01:30.0 - 01:31.5 | [Do] tareeke
+      case 22: {
+        const focus = easeOutCubic(invLerp(0, 0.55, dt));
+        drawDottedRoundedRect(650, 445, 230, 230, 24, 10, 2.4, '#FFFFFF', lerp(0.55, 1.0, focus));
+        drawDottedRoundedRect(1040, 445, 230, 230, 24, 10, 2.0, '#FFFFFF', lerp(0.55, 0.16, focus));
+
+        ctx.font = `800 84px ${FONT_SANS}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('1', 765, 562);
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fillText('2', 1155, 562);
+
+        drawTrackedText('ULTA LAGEGA', 765, 725, 16, '#FFFFFF', { tracking: 3.4, alpha: focus });
+        break;
+      }
+
+      // --- SCENE 23: 01:31.5 - 01:33.5 | Sirf [answer] ke liye?
+      case 23: {
+        drawDottedRoundedRect(460, 460, 210, 210, 22, 10, 2.2, '#FFFFFF', 0.85);
+        ctx.font = `800 86px ${FONT_SANS}`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('?', 565, 568);
+        drawTrackedText('QUESTION', 565, 718, 16, '#8A8A94', { tracking: 3.4 });
+
+        drawDottedRoundedRect(1230, 505, 250, 120, 20, 10, 2.2, '#FFFFFF', 0.85);
+        drawTrackedText('ANSWER', 1355, 565, 20, '#FFFFFF', { tracking: 3.6 });
+
+        // Converging dotted funnel lines
+        drawDottedLine(675, 472, 1222, 520, 11, 1.8, 'rgba(255,255,255,0.35)');
+        drawDottedLine(675, 658, 1222, 610, 11, 1.8, 'rgba(255,255,255,0.35)');
+
+        // Traveling bright white dot along center axis
+        const p = (dt / 1.45) % 1;
+        dot(lerp(680, 1220, easeInOutCubic(p)), 565, 9, '#FFFFFF', 18);
+        break;
+      }
+
+      // --- SCENE 24: 01:33.5 - 01:41.0 | Nahi bana = [failure]?
+      case 24: {
+        const stemX0 = 360, splitX = 780, branchX = 1130, midY = 560;
+        const upY = 420, downY = 700;
+
+        drawTrackedText('QUESTION', stemX0 - 20, midY - 36, 15, '#8A8A94', { tracking: 3, align: 'left' });
+        drawDottedLine(stemX0, midY, splitX, midY, 10, 2.1, 'rgba(255,255,255,0.55)');
+        drawDottedLine(splitX, midY, branchX, upY, 10, 1.9, 'rgba(255,255,255,0.28)');
+        drawDottedLine(splitX, midY, branchX, downY, 10, 2.1, 'rgba(255,255,255,0.65)');
+
+        dot(branchX, upY, 7, 'rgba(255,255,255,0.3)');
+        drawTrackedText('RIGHT', branchX + 26, upY, 16, '#6E6E7A', { tracking: 3, align: 'left' });
+
+        // Flip WRONG -> FAILURE at 01:38.0 (dt = 4.5s)
+        const isFailure = dt >= 4.4;
+        dot(branchX, downY, isFailure ? 9.5 : 7, isFailure ? '#FFFFFF' : 'rgba(255,255,255,0.65)', isFailure ? 18 : 0);
+        drawTrackedText(isFailure ? 'FAILURE' : 'WRONG', branchX + 26, downY, 17, isFailure ? '#FFFFFF' : '#9A9AA6', { tracking: 3.2, align: 'left' });
+
+        // Traveling dot along stem -> lower branch
+        if (dt < 4.5) {
+          let dx, dy;
+          if (dt < 2.2) {
+            const p = easeInOutCubic(dt / 2.2);
+            dx = lerp(stemX0, splitX, p); dy = midY;
+          } else {
+            const p = easeInOutCubic((dt - 2.2) / 2.2);
+            dx = lerp(splitX, branchX, p); dy = lerp(midY, downY, p);
+          }
+          dot(dx, dy, 9, '#FFFFFF', 18);
+        }
+
+        // Bottom-right loop circle snaps open at 01:39.5 (dt = 6.0s)
+        const loopCx = 1480, loopCy = 665, loopR = 72;
+        const breakP = easeOutCubic(invLerp(5.8, 6.4, dt));
+        if (breakP < 0.05) {
+          drawDottedCircle(loopCx, loopCy, loopR, 36, 2.1, 'rgba(255,255,255,0.55)');
+        } else {
+          drawDottedCircle(loopCx, loopCy, loopR, 30, 2.1, 'rgba(255,255,255,0.35)', -Math.PI / 2 + 0.55 * breakP, Math.PI * 2 - 1.1 * breakP);
+          drawTrackedText('LOOP TOOTA', loopCx, loopCy + 114, 15, '#FFFFFF', { tracking: 3.2, alpha: breakP });
+        }
+        break;
+      }
+
+      // --- SCENE 25: 01:41.0 - 01:46.5 | [Intention] badlo
+      case 25: {
+        if (dt < 0.75) {
+          drawParticleMorph(CLOUD_GRAPH, CLOUD_RING, dt / 0.75, 120);
+        } else {
+          const cx = W / 2, cy = 560, r = 155;
+          drawDottedCircle(cx, cy, r, 72, 2.2, 'rgba(255,255,255,0.65)');
+          // Subtle compass tick ring
+          for (let i = 0; i < 36; i++) {
+            const a = (i / 36) * Math.PI * 2;
+            const len = i % 9 === 0 ? 14 : 7;
+            ctx.strokeStyle = i % 9 === 0 ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(a) * (r - 12), cy + Math.sin(a) * (r - 12));
+            ctx.lineTo(cx + Math.cos(a) * (r - 12 - len), cy + Math.sin(a) * (r - 12 - len));
+            ctx.stroke();
+          }
+
+          // Needle rotates 180° clockwise from LEFT (PI) to RIGHT (2*PI) between dt=1.5..3.0
+          const rotP = easeInOutCubic(invLerp(1.5, 3.0, dt));
+          const angle = lerp(Math.PI, Math.PI * 2, rotP);
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle);
+          // Bright pointer half
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.moveTo(110, 0); ctx.lineTo(0, -13); ctx.lineTo(0, 13); ctx.closePath();
+          ctx.fill();
+          // Dim tail half
+          ctx.fillStyle = 'rgba(255,255,255,0.26)';
+          ctx.beginPath();
+          ctx.moveTo(-110, 0); ctx.lineTo(0, -13); ctx.lineTo(0, 13); ctx.closePath();
+          ctx.fill();
+          dot(0, 0, 8, '#FFFFFF');
+          ctx.restore();
+
+          // Left & Right labels
+          const leftA = lerp(0.95, 0.22, rotP);
+          const rightA = lerp(0.25, 1.0, rotP);
+          drawTrackedText('ANSWER', cx - r - 140, cy - 16, 18, '#FFFFFF', { tracking: 3.4, alpha: leftA });
+          drawTrackedText('SAHI / GALAT', cx - r - 140, cy + 16, 13, '#8A8A94', { tracking: 2.4, alpha: leftA });
+
+          drawTrackedText('KYA NAHI AATA?', cx + r + 185, cy, 18, '#FFFFFF', { tracking: 3.4, alpha: rightA });
+          drawTrackedText('QUESTION', cx, cy + r + 62, 16, '#8A8A94', { tracking: 3.6 });
+        }
+        break;
+      }
+
+      // --- SCENE 26: 01:46.5 - 01:50.5 | Failure [nahi]
+      case 26: {
+        if (dt < 0.8) {
+          drawParticleMorph(CLOUD_RING, CLOUD_VALLEY, dt / 0.8, 120);
+        } else {
+          const growP = easeOutCubic(invLerp(0.7, 3.2, dt));
+          const lblA = easeOutCubic(invLerp(2.1, 2.8, dt));
+          drawConstellation(W / 2, 555, 1.18, growP, theme, lblA > 0.05 ? 'SEEKHA' : '');
+        }
+        break;
+      }
+
+      // --- SCENE 27: 01:50.5 - 01:52.5 | Nayi cheez [mili] (HARD INVERT 110.7..112.0)
+      case 27: {
+        drawConstellation(W / 2, 555, 1.18, 1, theme, 'SEEKHA');
+        break;
+      }
+
+      // --- SCENE 28: 01:52.5 - 01:55.5 | Unsolved bhi [dopamine]
+      case 28: {
+        const shift = easeInOutCubic(invLerp(0, 0.8, dt));
+        const cx = lerp(W / 2, 620, shift);
+        const sc = lerp(1.18, 0.92, shift);
+        drawConstellation(cx, 575, sc, 1, theme, 'SEEKHA');
+
+        const tumA = easeOutCubic(invLerp(0.3, 0.9, dt));
+        const tumX = 1410, tumY = 575;
+        dot(tumX, tumY, 20 * (1 + 0.08 * Math.sin(t * 5)), `rgba(255,255,255,${tumA})`, 24);
+        drawTrackedText('TUM', tumX, tumY + 54, 17, '#FFFFFF', { tracking: 3.4, alpha: tumA });
+
+        // Upward-arched dotted parabola from rightmost star to TUM
+        const sx = cx + 190 * sc, sy = 575 - 18 * sc;
+        const arcSteps = 44;
+        for (let i = 0; i <= arcSteps; i++) {
+          const f = i / arcSteps;
+          const x = lerp(sx, tumX - 28, f);
+          const y = lerp(sy, tumY, f) - Math.sin(f * Math.PI) * 165;
+          dot(x, y, 2.0, `rgba(255,255,255,${(0.32 * tumA).toFixed(2)})`);
+        }
+        // Streaming particles along arc
+        for (let i = 0; i < 10; i++) {
+          const f = ((i / 10) + t * 0.65) % 1;
+          const x = lerp(sx, tumX - 28, f);
+          const y = lerp(sy, tumY, f) - Math.sin(f * Math.PI) * 165;
+          dot(x, y, 4.5 * Math.sin(f * Math.PI), `rgba(255,255,255,${tumA})`, 10);
+        }
+        drawTrackedText('DOPAMINE', (sx + tumX) / 2, 375, 16, '#FFFFFF', { tracking: 3.6, alpha: tumA });
+        break;
+      }
+
+      // --- SCENE 29: 01:55.5 - 01:57.5 | Itna [kaafi] nahi
+      case 29: {
+        const edgeKeep = 1 - easeInOutCubic(invLerp(0.4, 1.8, dt));
+        drawConstellation(620, 575, 0.92, 1, theme, '', edgeKeep);
+        break;
+      }
+
+      // --- SCENE 30: 01:57.5 - 02:00.5 | Roz flow [todti] hai
+      case 30: {
+        if (dt < 0.7) {
+          drawParticleMorph(CLOUD_VALLEY, CLOUD_SEVEN, dt / 0.7, 110);
+        } else {
+          const breakCursor = invLerp(0.8, 2.4, dt) * 7;
+          for (let k = 0; k < 7; k++) {
+            const cx = 360 + k * 200, cy = 560, r = 54;
+            const broken = clamp(breakCursor - k);
+            if (broken < 0.1) {
+              drawDottedCircle(cx, cy, r, 34, 2.2, '#FFFFFF');
+            } else {
+              drawDottedCircle(cx, cy, r, 26, 2.0, `rgba(255,255,255,${lerp(0.85, 0.25, broken).toFixed(2)})`, -Math.PI / 2 + 0.55 * broken, Math.PI * 2 - 1.1 * broken);
+            }
+            drawTrackedText(`DIN ${k + 1}`, cx, cy + 92, 14, '#8A8A94', { tracking: 2.2 });
+          }
+          // Dotted vertical rectangle frames DIN 4 at end
+          const frameA = easeOutCubic(invLerp(2.1, 2.8, dt));
+          if (frameA > 0.02) {
+            drawDottedRoundedRect(W / 2 - 115, 345, 230, 430, 34, 10, 2.2, '#FFFFFF', frameA);
+          }
+        }
+        break;
+      }
+
+      // --- SCENE 31: 02:00.5 - 02:02.5 | Woh phone [nahi] hai
+      case 31: {
+        const p = easeOutCubic(invLerp(0, 0.6, dt));
+        const fadeOthers = 1 - p;
+        if (fadeOthers > 0.02) {
+          for (let k = 0; k < 7; k++) {
+            const cx = 360 + k * 200;
+            drawDottedCircle(cx, 560, 54, 26, 1.9, `rgba(255,255,255,${(0.22 * fadeOthers).toFixed(2)})`, -1, 5.2);
+          }
+        }
+        // Centered vertical dotted smartphone outline
+        drawDottedRoundedRect(W / 2 - 115, 345, 230, 430, 34, 10, 2.4, '#FFFFFF', 1);
+        // 5-dot earpiece bar
+        for (let i = -2; i <= 2; i++) {
+          dot(W / 2 + i * 12, 378, 2.6, '#FFFFFF');
+        }
+        drawTrackedText('PHONE', W / 2, 825, 17, '#8A8A94', { tracking: 3.6, alpha: p });
+        break;
+      }
+
+      // === ACT 4 SOLID CRISP VECTOR MODE (02:02.5+) ===
+
+      // --- SCENE 32: 02:02.5 - 02:04.0 | Woh hai tumhara [break]
+      case 32: {
+        const p = easeOutCubic(invLerp(0, 0.75, dt));
+        const y = 560;
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+
+        // Left bar drawing outward
+        const lx1 = lerp(780, 340, p), lx2 = 780;
+        ctx.beginPath();
+        ctx.moveTo(lx1, y); ctx.lineTo(lx2, y);
+        ctx.moveTo(lx1, y - 16); ctx.lineTo(lx1, y + 16);
+        ctx.moveTo(lx2, y - 16); ctx.lineTo(lx2, y + 16);
+        ctx.stroke();
+
+        // Right bar drawing outward
+        const rx1 = 1140, rx2 = lerp(1140, 1580, p);
+        ctx.beginPath();
+        ctx.moveTo(rx1, y); ctx.lineTo(rx2, y);
+        ctx.moveTo(rx1, y - 16); ctx.lineTo(rx1, y + 16);
+        ctx.moveTo(rx2, y - 16); ctx.lineTo(rx2, y + 16);
+        ctx.stroke();
+
+        drawTrackedText('PADHAI', (lx1 + lx2) / 2, y + 48, 16, '#9A9AA6', { tracking: 3.4, alpha: p });
+        drawTrackedText('PADHAI', (rx1 + rx2) / 2, y + 48, 16, '#9A9AA6', { tracking: 3.4, alpha: p });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 33: 02:04.0 - 02:09.5 | Break mein [kya] karte ho?
+      case 33: {
+        const cx = W / 2, cy = 565;
+        const innerP = easeOutCubic(invLerp(0, 1.4, dt));
+        const outerP = easeOutCubic(invLerp(1.6, 2.7, dt));
+
+        ctx.save();
+        // Inner crisp white circle
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 88, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * innerP);
+        ctx.stroke();
+        drawTrackedText('BREAK', cx, cy, 18, '#FFFFFF', { tracking: 3.6, alpha: innerP });
+
+        // Outer faint orbit ring
+        if (outerP > 0.01) {
+          ctx.strokeStyle = `rgba(255,255,255,${(0.22 * outerP).toFixed(2)})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 200 * (0.75 + 0.25 * outerP), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 3 sequential labels: ANIME, INSTAGRAM, SHORTS
+        const a1 = easeOutCubic(invLerp(2.4, 3.0, dt));
+        const a2 = easeOutCubic(invLerp(3.3, 3.9, dt));
+        const a3 = easeOutCubic(invLerp(4.2, 4.8, dt));
+
+        const orbitLabel = (angDeg, text, alpha) => {
+          if (alpha <= 0.01) return;
+          const a = (angDeg * Math.PI) / 180;
+          const ox = cx + Math.cos(a) * 200, oy = cy + Math.sin(a) * 200;
+          dot(ox, oy, 5, `rgba(255,255,255,${alpha})`);
+          const tx = cx + Math.cos(a) * 265, ty = cy + Math.sin(a) * 245;
+          drawTrackedText(text, tx, ty, 17, '#FFFFFF', { tracking: 3.2, alpha });
+        };
+        orbitLabel(-135, 'ANIME', a1);
+        orbitLabel(0, 'INSTAGRAM', a2);
+        orbitLabel(135, 'SHORTS', a3);
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 34: 02:09.5 - 02:13.5 | Rest nahi, [loop]
+      case 34: {
+        const cx = W / 2, cy = 560;
+        const drawP = easeOutCubic(invLerp(0.1, 2.3, dt));
+        const maxTheta = Math.PI * 2 * 3.5;
+        const curMax = maxTheta * drawP;
+        const b = 10.2;
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        const steps = 260;
+        for (let i = 0; i <= steps; i++) {
+          const th = (i / steps) * curMax;
+          const r = b * th;
+          const x = cx + Math.cos(th) * r;
+          const y = cy + Math.sin(th) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Orbiting glowing orb looping along spiral
+        const orbT = (dt * 0.45) % 1;
+        const orbTh = curMax * (0.15 + 0.85 * Math.abs(Math.sin(orbT * Math.PI)));
+        dot(cx + Math.cos(orbTh) * (b * orbTh), cy + Math.sin(orbTh) * (b * orbTh), 9, '#FFFFFF', 22);
+
+        drawTrackedText('REST NAHI', cx, 845, 17, '#8A8A94', { tracking: 3.6, alpha: easeOutCubic(invLerp(0.8, 1.5, dt)) });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 35: 02:13.5 - 02:17.5 | 5 minute → [40 minute]
+      case 35: {
+        const cx = W / 2, cy = 560, r = 152;
+        const sweepP = easeInOutCubic(invLerp(0.7, 2.6, dt));
+        const mins = lerp(5, 40, sweepP);
+        const angleSpan = (mins / 60) * Math.PI * 2;
+
+        drawStopwatch(cx, cy, r, angleSpan, 'SOCHA THA: 5 MIN', sweepP > 0.15 ? `${Math.round(mins)} MIN` : '5 MIN', 1);
+        break;
+      }
+
+      // --- SCENE 36: 02:17.5 - 02:19.5 | Padhai [boring]
+      case 36: {
+        const shift = easeInOutCubic(invLerp(0, 0.65, dt));
+        const swX = lerp(W / 2, 650, shift);
+        drawStopwatch(swX, 560, 145, (40 / 60) * Math.PI * 2, 'SOCHA THA: 5 MIN', '40 MIN', 0.9);
+
+        // Right minimalist desk + laptop icon
+        const deskA = easeOutCubic(invLerp(0.35, 1.1, dt));
+        const dx = 1270, dy = 560;
+        ctx.save();
+        ctx.globalAlpha *= deskA;
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        // Desk top + legs
+        ctx.beginPath();
+        ctx.moveTo(dx - 135, dy + 42); ctx.lineTo(dx + 135, dy + 42);
+        ctx.moveTo(dx - 110, dy + 42); ctx.lineTo(dx - 110, dy + 132);
+        ctx.moveTo(dx + 110, dy + 42); ctx.lineTo(dx + 110, dy + 132);
+        // Laptop screen + base
+        ctx.moveTo(dx - 64, dy + 42); ctx.lineTo(dx + 64, dy + 42);
+        ctx.strokeRect(dx - 54, dy - 38, 108, 74);
+        ctx.stroke();
+
+        drawTrackedText('PADHAI', dx, dy - 84, 16, '#8A8A94', { tracking: 3.4 });
+        drawTrackedText('BORING', dx, dy + 178, 17, '#7A7A86', { tracking: 3.8 });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 37: 02:19.5 - 02:27.0 | Break = [sukoon]
+      case 37: {
+        const calmP = easeInOutCubic(invLerp(1.6, 3.2, dt));
+        const x0 = 300, x1 = 1620, cy = 530;
+
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        const steps = 320;
+        const curX1 = lerp(880, x1, calmP);
+        for (let i = 0; i <= steps; i++) {
+          const f = i / steps;
+          const x = lerp(x0, curX1, f);
+          // Jagged high-frequency wave morphing into serene slow sine
+          const jag = (Math.sin(f * 58 + t * 14) * 0.55 + Math.sin(f * 107 - t * 21) * 0.45) * 68;
+          const serene = Math.sin(f * Math.PI * 3.5 - t * 2.1) * 44 * Math.sin(f * Math.PI);
+          const y = cy + lerp(jag, serene, calmP);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // BECHAINI fades out; SUKOON fades in
+        drawTrackedText('BECHAINI', 590, cy + 118, 17, '#8A8A94', { tracking: 3.6, alpha: 1 - calmP });
+        drawTrackedText('SUKOON', 1510, cy - 82, 18, '#FFFFFF', { tracking: 3.8, alpha: calmP });
+
+        // 3 sequential tick marks + labels: WALK, PAANI, CHUP BAITHO
+        const items = [
+          { x: 560, lbl: 'WALK', start: 4.0 },
+          { x: 960, lbl: 'PAANI', start: 5.0 },
+          { x: 1360, lbl: 'CHUP BAITHO', start: 6.0 }
+        ];
+        for (const it of items) {
+          const ia = easeOutCubic(invLerp(it.start, it.start + 0.65, dt));
+          if (ia <= 0.01) continue;
+          ctx.strokeStyle = `rgba(255,255,255,${(0.55 * ia).toFixed(2)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(it.x, cy + 92); ctx.lineTo(it.x, cy + 126);
+          ctx.stroke();
+          drawTrackedText(it.lbl, it.x, cy + 162, 16, '#FFFFFF', { tracking: 3.2, alpha: ia });
+        }
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 38: 02:27.0 - 02:31.5 | Achha vs [bura] break
+      case 38: {
+        const topP = easeOutCubic(invLerp(0.1, 1.4, dt));
+        const botP = easeOutCubic(invLerp(2.0, 3.6, dt));
+        const x0 = 340, x1 = 1580;
+
+        // Top: ACHHA BREAK
+        const y1 = 445;
+        ctx.save();
+        drawTrackedText('ACHHA BREAK', x0, y1 - 54, 16, '#FFFFFF', { tracking: 3.4, align: 'left', alpha: topP });
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x0, y1); ctx.lineTo(lerp(x0, 560, clamp(topP * 2.5)), y1);
+        ctx.stroke();
+
+        // Single BREAK pill
+        if (topP > 0.35) {
+          const pa = clamp((topP - 0.35) / 0.25);
+          ctx.globalAlpha = pa;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.2;
+          roundRectPath(575, y1 - 24, 150, 48, 24);
+          ctx.stroke();
+          drawTrackedText('BREAK', 650, y1, 14, '#FFFFFF', { tracking: 2.8 });
+          ctx.globalAlpha = 1;
+        }
+        // Long continuous solid line -> WAPAS PADHAI
+        if (topP > 0.55) {
+          const lp = clamp((topP - 0.55) / 0.45);
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(740, y1); ctx.lineTo(lerp(740, x1, lp), y1);
+          ctx.stroke();
+          drawTrackedText('WAPAS PADHAI', (740 + x1) / 2, y1 + 42, 15, '#FFFFFF', { tracking: 3.2, alpha: lp });
+        }
+
+        // Bottom: BURA BREAK
+        const y2 = 675;
+        if (botP > 0.01) {
+          drawTrackedText('BURA BREAK', x0, y2 - 54, 16, '#8A8A94', { tracking: 3.4, align: 'left', alpha: botP });
+          ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x0, y2); ctx.lineTo(520, y2);
+          ctx.stroke();
+
+          const opacities = [1.0, 0.8, 0.6, 0.4, 0.25];
+          for (let i = 0; i < 5; i++) {
+            const pp = clamp(botP * 5 - i);
+            if (pp <= 0.02) continue;
+            const px = 540 + i * 204;
+            const oa = opacities[i] * pp;
+            ctx.save();
+            ctx.globalAlpha = oa;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2;
+            roundRectPath(px, y2 - 24, 156, 48, 24);
+            ctx.stroke();
+            drawTrackedText('BREAK', px + 78, y2, 14, '#FFFFFF', { tracking: 2.8 });
+            if (i < 4) {
+              ctx.beginPath();
+              ctx.moveTo(px + 156, y2); ctx.lineTo(px + 204, y2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+        break;
+      }
+
+      // === ACT 5: ACTION PLAN, PAYOFF & OUTRO ===
+
+      // --- SCENE 39: 02:31.5 - 02:33.5 | Target [chhodo]
+      case 39: {
+        const cx = W / 2, cy = 560;
+        const drawIn = easeOutCubic(invLerp(0, 0.65, dt));
+        const unwind = easeInCubic(invLerp(1.65, 2.0, dt));
+        const arcAmt = clamp(drawIn - unwind);
+        const slashP = easeOutCubic(invLerp(0.85, 1.25, dt)) * (1 - unwind);
+
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 136, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * arcAmt);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 98, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * arcAmt);
+        ctx.stroke();
+
+        ctx.globalAlpha = arcAmt;
+        ctx.font = `800 72px ${FONT_SANS}`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('16', cx, cy + 2);
+        drawTrackedText('TARGET', cx, cy + 186, 16, '#8A8A94', { tracking: 3.6 });
+        ctx.globalAlpha = 1;
+
+        // Crisp diagonal slash bottom-left -> top-right
+        if (slashP > 0.01) {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx - 125, cy + 125);
+          ctx.lineTo(lerp(cx - 125, cx + 125, slashP), lerp(cy + 125, cy - 125, slashP));
+          ctx.stroke();
+        }
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 40: 02:33.5 - 02:38.5 | Bas [teen] cheezein
+      case 40: {
+        const collapse = easeInCubic(invLerp(4.55, 5.0, dt));
+        const items = [
+          { text: '8 GHANTE PLAN',        t0: 0.4 },
+          { text: 'UNSOLVED = NAYI CHEEZ', t0: 1.7 },
+          { text: 'BREAK = SUKOON',       t0: 3.1 }
+        ];
+        const leftX = 655;
+        ctx.save();
+        if (collapse < 0.95) {
+          ctx.globalAlpha = 1 - collapse;
+          items.forEach((it, idx) => {
+            const appear = easeOutCubic(invLerp(it.t0, it.t0 + 0.45, dt));
+            const checkP = easeOutCubic(invLerp(it.t0 + 0.35, it.t0 + 0.75, dt));
+            if (appear <= 0.01) return;
+            const y = 445 + idx * 116 + (1 - appear) * 14;
+
+            ctx.save();
+            ctx.globalAlpha *= appear;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2.6;
+            roundRectPath(leftX, y - 19, 38, 38, 8);
+            ctx.stroke();
+
+            // Animated checkmark stroke
+            if (checkP > 0.01) {
+              ctx.lineWidth = 3.2;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.beginPath();
+              const p1 = clamp(checkP * 2);
+              const p2 = clamp((checkP - 0.5) * 2);
+              ctx.moveTo(leftX + 9, y);
+              ctx.lineTo(lerp(leftX + 9, leftX + 16, p1), lerp(y, y + 8, p1));
+              if (p2 > 0) {
+                ctx.lineTo(lerp(leftX + 16, leftX + 29, p2), lerp(y + 8, y - 9, p2));
+              }
+              ctx.stroke();
+            }
+
+            drawTrackedText(it.text, leftX + 66, y + 1, 24, '#FFFFFF', { weight: 700, align: 'left', tracking: 2.6 });
+            ctx.restore();
+          });
+        }
+        // Collapses to single center dot for Scene 41 clock expansion
+        if (collapse > 0.1) {
+          dot(W / 2, 560, 7 * collapse, '#FFFFFF', 14 * collapse);
+        }
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 41: 02:38.5 - 02:40.5 | Ek din [ghadi] dekhoge
+      case 41: {
+        const cx = W / 2, cy = 560;
+        const expand = easeOutBack(invLerp(0, 0.55, dt));
+        const sweepP = Math.pow(invLerp(0.35, 2.0, dt), 1.35); // accelerating clockwise
+        const hrs = Math.min(11, Math.max(1, Math.floor(1 + sweepP * 10.9)));
+        drawMinimalClock(cx, cy, 158 * clamp(expand, 0.05, 1), sweepP * 0.96, `${hrs} GHANTE`, theme);
+        break;
+      }
+
+      // --- SCENE 42: 02:40.5 - 02:43.5 | [12 ghante] ho gaye (FULL INVERT)
+      case 42: {
+        drawMinimalClock(W / 2, 560, 158, 1.0, '12 GHANTE', theme);
+        break;
+      }
+
+      // --- SCENE 43: 02:43.5 - 02:45.5 | [Follow] zaroor karna
+      case 43: {
+        const cx = W / 2, cy = 560, bw = 280, bh = 80, br = 40;
+        const drawP = easeOutCubic(invLerp(0.1, 1.0, dt));
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.8;
+        const perim = 2 * (bw - 2 * br) + 2 * Math.PI * br;
+        ctx.setLineDash([perim * drawP, perim]);
+        roundRectPath(cx - bw / 2, cy - bh / 2, bw, bh, br);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawTrackedText('FOLLOW', cx, cy + 1, 22, '#FFFFFF', { weight: 700, tracking: 4.5, alpha: easeOutCubic(invLerp(0.45, 1.0, dt)) });
+        ctx.restore();
+        break;
+      }
+
+      // --- SCENE 44: 02:45.5 - 02:47.5 | Mera naam [Pratham]
+      case 44: {
+        const scaleP = easeOutBack(invLerp(0.15, 0.95, dt));
+        const lblA = easeOutCubic(invLerp(0.65, 1.25, dt));
+        drawPrathamAvatar(W / 2, 530, 102 * clamp(scaleP, 0.03, 1.08), 1);
+        drawTrackedText('PRATHAM', W / 2, 682, 24, '#FFFFFF', { weight: 700, tracking: 4.2, alpha: lblA });
+        break;
+      }
+
+      // --- SCENE 45: 02:47.5 - 02:49.5 | [1000+] students
+      case 45: {
+        const slideP = easeInOutCubic(invLerp(0, 0.75, dt));
+        const ax = lerp(W / 2, 320, slideP);
+        const ay = 530;
+        const countP = easeOutQuart(invLerp(0.25, 1.75, dt));
+        const val = Math.round(countP * 1000);
+        const countStr = countP >= 0.98 ? '1000+' : String(val);
+
+        // First 3 cards fade in with radiating connector lines
+        drawAvatarWithCards(ax, ay, countStr, 3, invLerp(0.55, 1.85, dt));
+        break;
+      }
+
+      // --- SCENE 46: 02:49.5 - 02:51.5 | Aaj [IIT] mein
+      case 46: {
+        drawAvatarWithCards(320, 530, '1000+', 7, invLerp(0, 0.9, dt));
+        break;
+      }
+
+      // --- SCENE 47: 02:51.5 - 02:57.7 | Community se [judo]
+      case 47: {
+        const fadeOut = 1 - invLerp(5.3, 6.1, dt);
+        const cx = W / 2, cy = 485, r = 168;
+        ctx.save();
+        ctx.globalAlpha *= fadeOut;
+
+        // 10 spokes & nodes fan out clockwise (0..1.4s)
+        const spokeCursor = easeOutCubic(invLerp(0.15, 1.5, dt)) * 10;
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const a = -Math.PI / 2 + (i / 10) * Math.PI * 2;
+          pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+
+        for (let i = 0; i < 10; i++) {
+          const sp = clamp(spokeCursor - i);
+          if (sp <= 0.01) continue;
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(lerp(cx, pts[i][0], sp), lerp(cy, pts[i][1], sp));
+          ctx.stroke();
+          if (sp > 0.7) {
+            dot(pts[i][0], pts[i][1], 6.5 * easeOutBack((sp - 0.7) / 0.3), '#FFFFFF', 10);
+          }
+        }
+
+        // Outer decagon perimeter links draw on (1.4..2.4s)
+        const perimCursor = easeInOutCubic(invLerp(1.4, 2.5, dt)) * 10;
+        ctx.strokeStyle = 'rgba(255,255,255,0.48)';
+        ctx.lineWidth = 1.8;
+        for (let i = 0; i < 10; i++) {
+          const pp = clamp(perimCursor - i);
+          if (pp <= 0.01) continue;
+          const a = pts[i], b = pts[(i + 1) % 10];
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(lerp(a[0], b[0], pp), lerp(a[1], b[1], pp));
+          ctx.stroke();
+        }
+
+        // Center [ TUM ] pill
+        ctx.fillStyle = '#000000';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.4;
+        roundRectPath(cx - 64, cy - 26, 128, 52, 26);
+        ctx.fill();
+        ctx.stroke();
+        drawTrackedText('TUM', cx, cy + 1, 18, '#FFFFFF', { weight: 700, tracking: 3.6 });
+
+        // [ TELEGRAM CHANNEL ] pill button strokes on (2.5..3.5s)
+        const tgP = easeOutCubic(invLerp(2.5, 3.5, dt));
+        if (tgP > 0.01) {
+          const bw = 340, bh = 62, bx = cx - bw / 2, by = 720;
+          const pLen = 2 * (bw - bh) + Math.PI * bh;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.4;
+          ctx.setLineDash([pLen * tgP, pLen]);
+          roundRectPath(bx, by, bw, bh, bh / 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          drawTrackedText('TELEGRAM CHANNEL', cx, by + bh / 2 + 1, 17, '#FFFFFF', { weight: 700, tracking: 3.4, alpha: tgP });
+        }
+
+        // Downward arrow + LINK BIO MEIN (3.7..4.7s)
+        const arrP = easeOutCubic(invLerp(3.7, 4.5, dt));
+        if (arrP > 0.01) {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, 804);
+          ctx.lineTo(cx, lerp(804, 868, arrP));
+          if (arrP > 0.75) {
+            ctx.moveTo(cx - 9, 858); ctx.lineTo(cx, 868); ctx.lineTo(cx + 9, 858);
+          }
+          ctx.stroke();
+          drawTrackedText('LINK BIO MEIN', cx + 28, 840, 15, '#9A9AA6', { align: 'left', tracking: 3.2, alpha: arrP });
+        }
+        ctx.restore();
+        break;
+      }
+    }
+  }
+
+  function drawStopwatch(cx, cy, r, angleSpan, topLabel, bottomLabel, alpha) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    // Top stem + button cap
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy - r - 22);
+    ctx.moveTo(cx - 22, cy - r - 22); ctx.lineTo(cx + 22, cy - r - 22);
+    ctx.stroke();
+
+    // Dim bezel
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 12 ticks
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.lineWidth = i % 3 === 0 ? 2.4 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * (r - 14), cy + Math.sin(a) * (r - 14));
+      ctx.lineTo(cx + Math.cos(a) * (r - 4), cy + Math.sin(a) * (r - 4));
+      ctx.stroke();
+    }
+
+    // Sweeping crisp white arc
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 22, -Math.PI / 2, -Math.PI / 2 + angleSpan);
+    ctx.stroke();
+
+    // Pointer hand
+    const handA = -Math.PI / 2 + angleSpan;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(handA) * (r - 36), cy + Math.sin(handA) * (r - 36));
+    ctx.stroke();
+    dot(cx, cy, 6, '#FFFFFF');
+
+    drawTrackedText(topLabel, cx, cy - r - 56, 15, '#8A8A94', { tracking: 3.2 });
+    ctx.font = `800 44px ${FONT_SANS}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(bottomLabel, cx, cy + r + 66);
+    ctx.restore();
+  }
+
+  function drawMinimalClock(cx, cy, r, progress, bottomText, theme) {
+    ctx.save();
+    // Outer ring
+    ctx.strokeStyle = `rgba(${theme.fgRGB},0.35)`;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 12 ticks
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      ctx.strokeStyle = `rgba(${theme.fgRGB},0.55)`;
+      ctx.lineWidth = i % 3 === 0 ? 2.8 : 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * (r - 16), cy + Math.sin(a) * (r - 16));
+      ctx.lineTo(cx + Math.cos(a) * (r - 4), cy + Math.sin(a) * (r - 4));
+      ctx.stroke();
+    }
+
+    // Thick inner progress ring
+    ctx.strokeStyle = theme.fg;
+    ctx.lineWidth = 9;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 28, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(progress));
+    ctx.stroke();
+
+    // Hand
+    const ha = -Math.PI / 2 + Math.PI * 2 * clamp(progress);
+    ctx.strokeStyle = theme.fg;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(ha) * (r - 44), cy + Math.sin(ha) * (r - 44));
+    ctx.stroke();
+    dot(cx, cy, 7.5, theme.fg);
+
+    // Counter below
+    ctx.font = `800 50px ${FONT_SANS}`;
+    ctx.fillStyle = theme.fg;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(bottomText, cx, cy + r + 76);
+    ctx.restore();
+  }
+
+  function drawAvatarWithCards(ax, ay, countStr, maxCards, cardRevealP) {
+    const cardW = 248, cardH = 216, gapX = 22, gapY = 26;
+    const gridLeft = 650;
+
+    // Radiating connector lines + cards
+    for (let i = 0; i < maxCards; i++) {
+      const c = IIT_CARDS[i];
+      const isAlreadyShown = (maxCards === 7 && i < 3);
+      const localP = isAlreadyShown ? 1 : easeOutCubic(clamp(cardRevealP * (maxCards === 7 ? 4 : 3) - (maxCards === 7 ? i - 3 : i) * 0.65));
+      if (localP <= 0.01) continue;
+
+      const xOffset = c.row === 1 ? 120 : 0;
+      const cx = gridLeft + xOffset + c.col * (cardW + gapX);
+      const cy = 318 + c.row * (cardH + gapY);
+
+      // Connector line from avatar right edge to card left edge
+      ctx.save();
+      ctx.strokeStyle = `rgba(255,255,255,${(0.24 * localP).toFixed(2)})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(ax + 102, ay);
+      ctx.lineTo(lerp(ax + 102, cx, localP), lerp(ay, cy + cardH / 2, localP));
+      ctx.stroke();
+      ctx.restore();
+
+      drawReviewCard(cx, cy + (1 - localP) * 14, cardW, cardH, c, localP);
+    }
+
+    // Left avatar & counter
+    drawPrathamAvatar(ax, ay, 98, 1);
+    ctx.font = `800 54px ${FONT_SANS}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(countStr, ax, ay + 148);
+    drawTrackedText('STUDENTS', ax, ay + 194, 16, '#8A8A94', { tracking: 3.6 });
+  }
+
+  // =========================================================================
+  // 10. OPTIONAL SYNCED NARRATION CAPTION BAR
+  // =========================================================================
+  let showCaptions = false;
+
+  function drawCaptionBar(scene, theme) {
+    if (!showCaptions) return;
+    ctx.save();
+    const text = scene.narration;
+    ctx.font = `500 22px ${FONT_SANS}`;
+    const maxW = 1320;
+    const tw = Math.min(maxW, ctx.measureText(text).width + 44);
+    const bh = 48, by = H - 74;
+
+    ctx.fillStyle = theme.bg === '#000000' ? 'rgba(20,20,26,0.82)' : 'rgba(0,0,0,0.85)';
+    roundRectPath(W / 2 - tw / 2, by, tw, bh, 10);
+    ctx.fill();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, W / 2, by + bh / 2 + 1, maxW - 24);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 11. MASTER FRAME RENDERER
+  // =========================================================================
+  function getSceneIndex(t) {
+    for (let i = 0; i < SCENES.length; i++) {
+      if (t >= SCENES[i].start && t < SCENES[i].end) return i;
+    }
+    return SCENES.length - 1;
+  }
+
+  function renderFrame(t) {
+    const idx = getSceneIndex(t);
+    const scene = SCENES[idx];
+    const inverted = !!(scene.invertWindow && t >= scene.invertWindow[0] && t <= scene.invertWindow[1]);
+    const theme = getTheme(inverted);
+
+    // Clear with pure theme background
+    ctx.save();
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Ambient starfield (Acts 1–3 only)
+    drawStarfield(t, inverted);
+
+    // Top Hero Headline + Highlight Pill
+    drawAnimatedHeadline(idx, t, theme);
+
+    // Scene Visual Content
+    renderSceneContent(idx, t, theme);
+
+    // Optional synced narration caption
+    drawCaptionBar(scene, theme);
+
+    ctx.restore();
+    return idx;
+  }
+
+  // =========================================================================
+  // 12. PLAYBACK ENGINE, AUDIO SYNC & UI WIRING
+  // =========================================================================
+  let currentTime = 0;
+  let isPlaying = false;
+  let playbackRate = 1.0;
+  let lastPerf = 0;
+  let hasAudio = false;
+
+  const bgAudio = document.getElementById('bgAudio');
+  const playBtn = document.getElementById('playBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const speedSelect = document.getElementById('speedSelect');
+  const captionsBtn = document.getElementById('captionsBtn');
+  const sceneSelect = document.getElementById('sceneSelect');
+  const scrubber = document.getElementById('scrubber');
+  const timeReadout = document.getElementById('timeReadout');
+  const sceneBadge = document.getElementById('sceneBadge');
+  const narrationPreview = document.getElementById('narrationPreview');
+  const statusMsg = document.getElementById('statusMsg');
+  const sceneTicks = document.getElementById('sceneTicks');
+
+  // Populate scene dropdown & scrubber ticks
+  SCENES.forEach((sc, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `${String(sc.id).padStart(2, '0')} · ${formatTime(sc.start)} — ${sc.headline.replace(/\[|\]/g, '')}`;
+    sceneSelect.appendChild(opt);
+
+    const tick = document.createElement('div');
+    tick.className = 'scene-tick';
+    tick.style.left = `${(sc.start / TOTAL_DURATION) * 100}%`;
+    sceneTicks.appendChild(tick);
+  });
+
+  function updateUI(sceneIdx) {
+    const sc = SCENES[sceneIdx];
+    timeReadout.textContent = `${formatTime(currentTime)} / ${formatTime(TOTAL_DURATION)}`;
+    scrubber.value = currentTime.toFixed(2);
+    if (Number(sceneSelect.value) !== sceneIdx) sceneSelect.value = sceneIdx;
+    sceneBadge.textContent = `SCENE ${String(sc.id).padStart(2, '0')} / 47 · ACT ${sc.act}`;
+    narrationPreview.textContent = `"${sc.narration}"`;
+  }
+
+  function setTime(t, syncAudio = true) {
+    currentTime = clamp(t, 0, TOTAL_DURATION);
+    if (syncAudio && hasAudio) {
+      try { bgAudio.currentTime = currentTime; } catch (_) {}
+    }
+    const idx = renderFrame(currentTime);
+    updateUI(idx);
+  }
+
+  function setPlaying(play) {
+    if (isExporting) return;
+    isPlaying = play;
+    playBtn.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+    if (isPlaying) {
+      if (currentTime >= TOTAL_DURATION - 0.05) setTime(0);
+      lastPerf = performance.now();
+      if (hasAudio) {
+        bgAudio.playbackRate = playbackRate;
+        bgAudio.currentTime = currentTime;
+        bgAudio.play().catch(() => {});
+      }
+    } else if (hasAudio) {
+      bgAudio.pause();
+    }
+  }
+
+  function loop(now) {
+    if (isExporting) {
+      // Export engine drives its own timing loop
+      requestAnimationFrame(loop);
+      return;
+    }
+    if (isPlaying) {
+      if (hasAudio && !bgAudio.paused && !bgAudio.ended) {
+        currentTime = bgAudio.currentTime;
+      } else {
+        const dt = Math.min(0.1, (now - lastPerf) / 1000) * playbackRate;
+        currentTime += dt;
+      }
+      lastPerf = now;
+
+      if (currentTime >= TOTAL_DURATION) {
+        currentTime = TOTAL_DURATION;
+        setPlaying(false);
+      }
+      const idx = renderFrame(currentTime);
+      updateUI(idx);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // Controls event handlers
+  playBtn.addEventListener('click', () => setPlaying(!isPlaying));
+  restartBtn.addEventListener('click', () => { setTime(0); setPlaying(true); });
+  prevBtn.addEventListener('click', () => {
+    const idx = getSceneIndex(currentTime);
+    const target = (currentTime - SCENES[idx].start > 0.6) ? idx : Math.max(0, idx - 1);
+    setTime(SCENES[target].start);
+  });
+  nextBtn.addEventListener('click', () => {
+    const idx = getSceneIndex(currentTime);
+    setTime(SCENES[Math.min(SCENES.length - 1, idx + 1)].start);
+  });
+  speedSelect.addEventListener('change', () => {
+    playbackRate = parseFloat(speedSelect.value);
+    if (hasAudio) bgAudio.playbackRate = playbackRate;
+  });
+  captionsBtn.addEventListener('click', () => {
+    showCaptions = !showCaptions;
+    captionsBtn.classList.toggle('active-toggle', showCaptions);
+    renderFrame(currentTime);
+  });
+  sceneSelect.addEventListener('change', () => {
+    const idx = Number(sceneSelect.value);
+    setTime(SCENES[idx].start);
+  });
+  scrubber.addEventListener('input', () => {
+    setTime(parseFloat(scrubber.value));
+  });
+  document.getElementById('fullscreenBtn').addEventListener('click', () => {
+    const wrap = document.querySelector('.stage-wrap');
+    if (!document.fullscreenElement) wrap.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space') { e.preventDefault(); setPlaying(!isPlaying); }
+    else if (e.code === 'ArrowRight') nextBtn.click();
+    else if (e.code === 'ArrowLeft') prevBtn.click();
+    else if (e.key === 'r' || e.key === 'R') restartBtn.click();
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('fullscreenBtn').click();
+  });
+
+  // Optional Audio Loader (with Web Audio API node for video export muxing)
+  let audioCtx = null, audioSource = null, audioDest = null;
+  document.getElementById('audioInput').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    bgAudio.src = url;
+    hasAudio = true;
+    statusMsg.textContent = `Audio loaded: ${file.name} (will sync & mux into exported video)`;
+  });
+
+  // Optional Custom Avatar Loader
+  document.getElementById('avatarInput').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      customAvatarImg = img;
+      renderFrame(currentTime);
+      statusMsg.textContent = `Custom avatar loaded: ${file.name}`;
+    };
+    img.src = URL.createObjectURL(file);
+  });
+
+  // =========================================================================
+  // 13. BUILT-IN HIGH-BITRATE VIDEO EXPORTER (Canvas captureStream + MediaRecorder)
+  // =========================================================================
+  let isExporting = false;
+  let cancelExportFlag = false;
+  let activeRecorder = null;
+
+  const exportHud = document.getElementById('exportHud');
+  const exportHudTitle = document.getElementById('exportHudTitle');
+  const exportProgress = document.getElementById('exportProgress');
+  const exportMeta = document.getElementById('exportMeta');
+  const exportFullBtn = document.getElementById('exportFullBtn');
+  const exportSceneBtn = document.getElementById('exportSceneBtn');
+  const cancelExportBtn = document.getElementById('cancelExportBtn');
+
+  function pickMimeType() {
+    const candidates = [
+      { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4' },
+      { mime: 'video/mp4', ext: 'mp4' },
+      { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+      { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+      { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+      { mime: 'video/webm', ext: 'webm' }
+    ];
+    for (const c of candidates) {
+      if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(c.mime)) {
+        return c;
+      }
+    }
+    return { mime: 'video/webm', ext: 'webm' };
+  }
+
+  async function startVideoExport(startSec, endSec, labelName) {
+    if (isExporting) return;
+    if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+      alert('Your browser does not support MediaRecorder / canvas.captureStream. Please open this file in Chrome, Edge, or Firefox.');
+      return;
+    }
+
+    setPlaying(false);
+    isExporting = true;
+    cancelExportFlag = false;
+
+    const [outW, outH] = document.getElementById('exportRes').value.split('x').map(Number);
+    const fps = Number(document.getElementById('exportFps').value);
+    const { mime, ext } = pickMimeType();
+
+    // Use offscreen canvas if resolution != 1920x1080, otherwise capture main canvas directly
+    let recCanvas = canvas;
+    let recCtx = null;
+    if (outW !== W || outH !== H) {
+      recCanvas = document.createElement('canvas');
+      recCanvas.width = outW;
+      recCanvas.height = outH;
+      recCtx = recCanvas.getContext('2d', { alpha: false });
+    }
+
+    const stream = recCanvas.captureStream(fps);
+
+    // Mux audio track if user loaded an audio/video voiceover
+    if (hasAudio) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          audioSource = audioCtx.createMediaElementSource(bgAudio);
+          audioDest = audioCtx.createMediaStreamDestination();
+          audioSource.connect(audioDest);
+          audioSource.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        audioDest.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+      } catch (err) {
+        console.warn('Audio mux warning:', err);
+      }
+    }
+
+    const chunks = [];
+    const recorder = new MediaRecorder(stream, {
+      mimeType: mime,
+      videoBitsPerSecond: outW >= 1920 ? 12_000_000 : 6_000_000
+    });
+    activeRecorder = recorder;
+
+    recorder.ondataavailable = e => {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+
+    const donePromise = new Promise(resolve => {
+      recorder.onstop = () => resolve();
+    });
+
+    exportHud.classList.add('active');
+    exportHudTitle.textContent = `Exporting ${labelName} (${outW}×${outH} @ ${fps}fps · .${ext.toUpperCase()})`;
+    exportProgress.style.width = '0%';
+
+    // Render initial frame before starting
+    currentTime = startSec;
+    renderFrame(currentTime);
+    if (recCtx) recCtx.drawImage(canvas, 0, 0, outW, outH);
+
+    recorder.start(250);
+
+    if (hasAudio) {
+      bgAudio.playbackRate = 1.0;
+      bgAudio.currentTime = startSec;
+      bgAudio.play().catch(() => {});
+    }
+
+    const startPerf = performance.now();
+    const clipDur = Math.max(0.2, endSec - startSec);
+
+    await new Promise(resolve => {
+      function tick(now) {
+        if (cancelExportFlag) { resolve(); return; }
+        const elapsed = (now - startPerf) / 1000;
+        currentTime = Math.min(endSec, startSec + elapsed);
+
+        const idx = renderFrame(currentTime);
+        if (recCtx) recCtx.drawImage(canvas, 0, 0, outW, outH);
+        updateUI(idx);
+
+        const pct = clamp(elapsed / clipDur) * 100;
+        exportProgress.style.width = `${pct.toFixed(1)}%`;
+        exportMeta.textContent = `${formatTime(currentTime)} / ${formatTime(endSec)} · ${pct.toFixed(0)}% · Keep browser tab active`;
+
+        if (elapsed >= clipDur) {
+          resolve();
+        } else {
+          requestAnimationFrame(tick);
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+
+    if (hasAudio) bgAudio.pause();
+    if (recorder.state !== 'inactive') recorder.stop();
+    await donePromise;
+
+    exportHud.classList.remove('active');
+    isExporting = false;
+    activeRecorder = null;
+
+    if (!cancelExportFlag && chunks.length > 0) {
+      const blob = new Blob(chunks, { type: mime });
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `topper-16-ghante-${labelName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 10000);
+      statusMsg.textContent = `Exported ${(blob.size / (1024 * 1024)).toFixed(1)} MB video (.${ext})`;
+    } else {
+      statusMsg.textContent = 'Export cancelled';
+    }
+  }
+
+  exportFullBtn.addEventListener('click', () => startVideoExport(0, TOTAL_DURATION, 'full-video'));
+  exportSceneBtn.addEventListener('click', () => {
+    const sc = SCENES[getSceneIndex(currentTime)];
+    startVideoExport(sc.start, sc.end, `scene-${String(sc.id).padStart(2, '0')}`);
+  });
+  cancelExportBtn.addEventListener('click', () => {
+    cancelExportFlag = true;
+  });
+
+  // Initial render
+  setTime(0, false);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+﻿{
+    "bot_username":  "@YTAIAnalyzerbot",
+    "total_items":  12,
+    "deliveries":  [
+                       {
+                           "type":  "text",
+                           "item":  "phase1_summary",
+                           "ok":  true,
+                           "message_id":  4
+                       },
+                       {
+                           "type":  "pdf",
+                           "item":  "YouTube_Phase1_Master_Report.pdf",
+                           "ok":  true,
+                           "message_id":  5
+                       },
+                       {
+                           "type":  "pdf",
+                           "item":  "02_Competitor_Audit_15_Channels.pdf",
+                           "ok":  true,
+                           "message_id":  6
+                       },
+                       {
+                           "type":  "pdf",
+                           "item":  "04_Reference_Selection_Top5_Videos.pdf",
+                           "ok":  true,
+                           "message_id":  7
+                       },
+                       {
+                           "type":  "pdf",
+                           "item":  "06_Three_Channel_Strategy_45_Topics.pdf",
+                           "ok":  true,
+                           "message_id":  8
+                       },
+                       {
+                           "type":  "pdf",
+                           "item":  "07_Final_Recommendation_Report.pdf",
+                           "ok":  true,
+                           "message_id":  9
+                       },
+                       {
+                           "type":  "data",
+                           "item":  "channels_15.csv",
+                           "ok":  true,
+                           "message_id":  10
+                       },
+                       {
+                           "type":  "data",
+                           "item":  "channels_15.json",
+                           "ok":  true,
+                           "message_id":  11
+                       },
+                       {
+                           "type":  "data",
+                           "item":  "top5_videos.json",
+                           "ok":  true,
+                           "message_id":  12
+                       },
+                       {
+                           "type":  "data",
+                           "item":  "top5_videos.json",
+                           "ok":  true,
+                           "message_id":  13
+                       },
+                       {
+                           "type":  "data",
+                           "item":  "source_register.json",
+                           "ok":  true,
+                           "message_id":  14
+                       },
+                       {
+                           "type":  "text",
+                           "item":  "final_recommendation",
+                           "ok":  true,
+                           "message_id":  15
+                       }
+                   ],
+    "delivered_at":  "2026-12-29T14:52:40.7268206+05:30"
+}

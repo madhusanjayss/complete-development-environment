@@ -1,0 +1,15 @@
+{
+  "slot": "B",
+  "name": "Andrew",
+  "voice_id": "en-US-AndrewNeural",
+  "locale": "en-US",
+  "gender": "Male",
+  "archetype": "Warm Documentary Narrator",
+  "metadata": "Conversation, Copilot | Warm, Confident, Authentic, Honest",
+  "engine": "edge-tts 7.4.3 (Microsoft Neural TTS \u2014 Free Fallback while AI Studio requires paid API key)",
+  "rate": "-2%",
+  "audio_format": "WAV PCM 24kHz mono 16-bit (raw, zero EQ/compression/music)",
+  "round1_file": "C:\\Users\\Madhu Sanjay\\.gemini\\antigravity\\scratch\\YouTube_Audit\\channel-voice-selection\\audio_samples\\round_1\\voice_B_andrew.wav",
+  "round1_duration_sec": 95.63,
+  "round1_size_mb": 4.38
+}

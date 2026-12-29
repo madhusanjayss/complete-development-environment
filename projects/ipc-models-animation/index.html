@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPC Models Explained — Voiced Interactive Animation (v2.0)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="studio-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-tag">INTER-PROCESS COMMUNICATION (IPC)</span>
+        <span id="voice-badge" class="voice-badge" title="Active voice sync engine">Voice: Detecting…</span>
+      </div>
+      <div class="scene-meta">
+        <span id="scene-counter">Scene 1 / 11</span>
+        <span class="dot" aria-hidden="true">•</span>
+        <span id="scene-title-label">1. Processes in the Wild</span>
+      </div>
+    </header>
+
+    <section class="stage-perspective" id="stage-perspective">
+      <div class="stage-frame" id="stage-frame">
+        <svg
+          id="stage-svg"
+          viewBox="0 0 1280 720"
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label="Voiced interactive educational animation explaining Inter-Process Communication models"
+        >
+          <defs>
+            <!-- Crisp Vector Arrowhead Markers -->
+            <marker id="arrow-white" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ffffff" />
+            </marker>
+            <marker id="arrow-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#e2a829" />
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d93838" />
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6e8fb8" />
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8dc63f" />
+            </marker>
+            <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d96b27" />
+            </marker>
+
+            <!-- Horizontal Ownership Swimlane Gradients -->
+            <linearGradient id="swim-primary" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(185, 28, 28, 0.24)" />
+              <stop offset="100%" stop-color="rgba(185, 28, 28, 0.02)" />
+            </linearGradient>
+            <linearGradient id="swim-secondary" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(74, 120, 180, 0.22)" />
+              <stop offset="100%" stop-color="rgba(74, 120, 180, 0.02)" />
+            </linearGradient>
+            <linearGradient id="swim-system" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(175, 125, 15, 0.28)" />
+              <stop offset="100%" stop-color="rgba(175, 125, 15, 0.02)" />
+            </linearGradient>
+            <linearGradient id="swim-tertiary" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(110, 165, 45, 0.20)" />
+              <stop offset="100%" stop-color="rgba(110, 165, 45, 0.02)" />
+            </linearGradient>
+
+            <!-- Runtime clipPaths for synced label reveals -->
+            <g id="runtime-clips"></g>
+          </defs>
+
+          <!-- Strictly Ordered 4-Layer SVG Stage -->
+          <g id="layer-bg"></g>
+          <g id="layer-main"></g>
+          <g id="layer-fx"></g>
+          <g id="layer-ui"></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="caption-bar" aria-live="polite">
+      <p id="caption-text">Press Play (Space) to start voiced narration and synced animations.</p>
+    </section>
+
+    <footer class="controls-bar">
+      <div class="btn-group">
+        <button id="btn-prev" type="button" title="Previous Scene (Left Arrow)" aria-label="Previous Scene">◀ Prev</button>
+        <button id="btn-play" type="button" class="btn-accent" title="Play / Pause (Space)" aria-label="Play or Pause">▶ Play</button>
+        <button id="btn-restart" type="button" title="Restart Scene (R)" aria-label="Restart Scene">↺ Restart</button>
+        <button id="btn-next" type="button" title="Next Scene (Right Arrow)" aria-label="Next Scene">Next ▶</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div
+          id="progress-track"
+          class="progress-track"
+          role="slider"
+          tabindex="0"
+          aria-label="Scene timeline progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          title="Click or drag to scrub scene timeline"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-thumb" id="progress-thumb"></div>
+        </div>
+        <span id="time-readout">00.0s / 24.0s</span>
+      </div>
+
+      <div class="right-controls">
+        <button id="btn-mute" type="button" class="btn-icon" title="Mute / Unmute Voice (M)" aria-label="Toggle Voice Mute">🔊</button>
+        <select id="speed-select" aria-label="Playback speed" title="Playback Speed">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+        <label class="auto-toggle" title="Automatically advance to next scene">
+          <input id="chk-auto" type="checkbox" checked />
+          <span>Auto</span>
+        </label>
+        <select id="scene-select" aria-label="Jump to scene"></select>
+      </div>
+    </footer>
+
+    <div class="shortcuts-hint">
+      <span><kbd>Space</kbd> Play/Pause</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> Scene</span>
+      <span><kbd>R</kbd> Restart</span>
+      <span><kbd>M</kbd> Mute</span>
+      <span id="voice-hint">Auto-uses edge-tts MP3 when available, else Browser Speech</span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

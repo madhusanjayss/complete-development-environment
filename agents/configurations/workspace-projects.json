@@ -1,0 +1,54 @@
+﻿[
+    {
+        "id":  "3d2c434e-6062-4ad7-bc97-a376abfab318",
+        "name":  "scientific-literature/citations_viewer",
+        "isWorkspaceOnly":  null,
+        "sidecarId":  "scientific-literature/citations_viewer",
+        "resources":  {
+
+                      }
+    },
+    {
+        "id":  "54dc0a43-d8ce-4218-a7af-68020d456dd5",
+        "name":  "Env Antigravity",
+        "isWorkspaceOnly":  false,
+        "sidecarId":  null,
+        "resources":  "file:///c%3A/Env%20Antigravity"
+    },
+    {
+        "id":  "894154fc-0096-4102-acfc-452e9f0bd039",
+        "name":  "android-cli-plugin/device-hub",
+        "isWorkspaceOnly":  null,
+        "sidecarId":  "android-cli-plugin/device-hub",
+        "resources":  {
+
+                      }
+    },
+    {
+        "id":  "939a5f2b-6252-40b4-abb3-b6753c6a0ed4",
+        "name":  "scientific-literature/curated_dataset_viewer",
+        "isWorkspaceOnly":  null,
+        "sidecarId":  "scientific-literature/curated_dataset_viewer",
+        "resources":  {
+
+                      }
+    },
+    {
+        "id":  "c4cd1f2a-541e-4666-b5a9-57b65842c930",
+        "name":  "android-cli-plugin/compose-preview",
+        "isWorkspaceOnly":  null,
+        "sidecarId":  "android-cli-plugin/compose-preview",
+        "resources":  {
+
+                      }
+    },
+    {
+        "id":  "fceecb7a-2cfa-47a3-a21c-71399c54e1ab",
+        "name":  "swarm/swarm_board",
+        "isWorkspaceOnly":  null,
+        "sidecarId":  "swarm/swarm_board",
+        "resources":  {
+
+                      }
+    }
+]

@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE CS/IT â€” Operating Systems: CPU Scheduling (BT Level 4)</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.5pt;
+      line-height: 1.42;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+    }
+
+    .paper {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      margin: 12px auto;
+      padding: 14mm 15mm 16mm;
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+
+    .paper-header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 8pt;
+      margin-bottom: 11pt;
+    }
+
+    .paper-header h1 {
+      margin: 0 0 3pt;
+      font-size: 14.5pt;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.4pt;
+    }
+
+    .paper-subtitle {
+      margin: 0 0 7pt;
+      font-size: 10.5pt;
+      text-align: center;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4pt 0 7pt;
+      font-size: 9.2pt;
+    }
+
+    .meta-table td {
+      border: 1px solid #000000;
+      padding: 3pt 6pt;
+    }
+
+    .instructions {
+      margin: 4pt 0 0;
+      padding-left: 16pt;
+      font-size: 9.2pt;
+    }
+
+    .instructions li {
+      margin-bottom: 1.5pt;
+    }
+
+    .section-heading {
+      margin: 12pt 0 9pt;
+      padding-bottom: 2.5pt;
+      border-bottom: 1px solid #000000;
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    fieldset.question {
+      margin: 0 0 10pt;
+      padding: 0 0 8pt;
+      border: none;
+      border-bottom: 1px solid #000000;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    fieldset.question:last-of-type {
+      border-bottom: none;
+    }
+
+    legend.q-legend {
+      width: 100%;
+      padding: 0;
+      margin: 0 0 4pt;
+      font-size: 9.5pt;
+      font-weight: bold;
+      line-height: 1.35;
+    }
+
+    .q-meta {
+      font-weight: normal;
+      font-size: 9pt;
+    }
+
+    .q-stem {
+      margin: 0 0 5pt;
+      overflow-wrap: break-word;
+    }
+
+    .q-stem p {
+      margin: 0 0 4pt;
+    }
+
+    .q-stem p:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+    }
+
+    table.data-table {
+      border-collapse: collapse;
+      margin: 4pt 0 5pt;
+      font-size: 9.2pt;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #000000;
+      padding: 2.5pt 7pt;
+      text-align: center;
+    }
+
+    table.data-table th {
+      font-weight: bold;
+      background-color: #ffffff;
+    }
+
+    .options {
+      margin: 4pt 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .options li {
+      margin: 0 0 2.5pt;
+    }
+
+    label.option {
+      display: flex;
+      align-items: flex-start;
+      gap: 6pt;
+      padding: 1.5pt 0;
+      cursor: pointer;
+    }
+
+    label.option input[type="checkbox"] {
+      margin-top: 2.5pt;
+      width: 10.5pt;
+      height: 10.5pt;
+      flex: 0 0 auto;
+      accent-color: #000000;
+      cursor: pointer;
+    }
+
+    .opt-key {
+      font-weight: bold;
+      flex: 0 0 auto;
+    }
+
+    .opt-text {
+      flex: 1 1 auto;
+      overflow-wrap: break-word;
+    }
+
+    .nat-row {
+      display: flex;
+      align-items: center;
+      gap: 8pt;
+      margin-top: 5pt;
+      font-size: 9.5pt;
+    }
+
+    .nat-input {
+      width: 140pt;
+      max-width: 100%;
+      padding: 3pt 6pt;
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10pt;
+    }
+
+    .export-section {
+      margin-top: 14pt;
+      padding-top: 10pt;
+      border-top: 2px solid #000000;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10pt;
+    }
+
+    .export-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10pt;
+    }
+
+    #export-btn {
+      padding: 6pt 14pt;
+      background-color: #ffffff;
+      color: #000000;
+      border: 1.5px solid #000000;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10pt;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #answered-counter,
+    #export-status {
+      font-size: 9.5pt;
+      color: #000000;
+    }
+
+    #export-btn:focus-visible,
+    .nat-input:focus-visible,
+    label.option input[type="checkbox"]:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 2px;
+    }
+
+    @media print {
+      .paper {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+
+      .export-section {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="paper">
+    <header class="paper-header">
+      <h1>GATE CS/IT &mdash; Operating Systems</h1>
+      <p class="paper-subtitle">CPU Scheduling &bull; Bloom&rsquo;s Taxonomy Level 4 (Analyse)</p>
+      <table class="meta-table">
+        <tr>
+          <td><strong>Subject:</strong> Operating Systems</td>
+          <td><strong>Topic:</strong> CPU Scheduling</td>
+          <td><strong>Total Questions:</strong> 50</td>
+        </tr>
+        <tr>
+          <td><strong>Formats:</strong> 20 MCQ &bull; 15 MSQ &bull; 15 NAT</td>
+          <td><strong>Marks Split:</strong> 15 &times; 1M &bull; 35 &times; 2M (10 Hard)</td>
+          <td><strong>Total Marks:</strong> 85</td>
+        </tr>
+      </table>
+      <ol class="instructions">
+        <li><strong>MCQ (Single Correct):</strong> Select at most one option. Checking another option unchecks the previous one; click a checked box again to clear it.</li>
+        <li><strong>MSQ (Multiple Select):</strong> One, two, three, or all four options may be correct. Select every correct option.</li>
+        <li><strong>NAT (Numerical Answer Type):</strong> Enter the exact integer or decimal value as specified in the question.</li>
+        <li>Unless stated otherwise, assume a single CPU, context-switch overhead <code>&delta; = 0</code>, lower process ID (PID) breaks ties, and higher priority number means higher priority.</li>
+      </ol>
+    </header>
+
+    <h2 class="section-heading">Section A &mdash; CPU Scheduling (Q1&ndash;Q50)</h2>
+
+    <form id="question-form" autocomplete="off">
+
+      <!-- Q1 -->
+      <fieldset class="question" data-id="Q1" data-type="MCQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q1. <span class="q-meta">[MCQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>A process invokes <code>printf()</code> inside a loop. Call 1 enters kernel mode to flush output and returns to the same process (time <code>t<sub>1</sub></code>). Call 2 blocks on a full pipe and the OS switches to a different runnable process (time <code>t<sub>2</sub></code>). Which statement correctly explains why <code>t<sub>2</sub> &gt; t<sub>1</sub></code>?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q1" value="A"><span class="opt-key">(A)</span><span class="opt-text">Only Call 2 executes a system call trap into kernel mode; Call 1 stays entirely inside user mode.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q1" value="B"><span class="opt-key">(B)</span><span class="opt-text">Call 1 never saves any CPU registers or program counter state, whereas Call 2 saves the entire kernel stack.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q1" value="C"><span class="opt-key">(C)</span><span class="opt-text">Call 2 includes the mode switch plus PCB save/restore, short-term scheduler selection, and address-space/cache effects.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q1" value="D"><span class="opt-key">(D)</span><span class="opt-text">Call 2 runs without kernel privileges, so it must save register state twice through the dispatcher table.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q2 -->
+      <fieldset class="question" data-id="Q2" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q2. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>In a multiprogrammed OS near memory exhaustion, the Long-Term Scheduler (LTS) keeps admitting CPU-bound jobs, forcing the Medium-Term Scheduler (MTS) to swap processes out to disk (Suspend-Ready / Suspend-Blocked). Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q2" value="A"><span class="opt-key">(A)</span><span class="opt-text">Admitting additional CPU-bound jobs shortens the Ready Queue wait time of coexisting I/O-bound jobs.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q2" value="B"><span class="opt-key">(B)</span><span class="opt-text">Frequent MTS swap-out and swap-in operations increase disk I/O contention and reduce useful CPU throughput.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q2" value="C"><span class="opt-key">(C)</span><span class="opt-text">Increasing the degree of multiprogramming beyond main-memory capacity monotonically improves CPU efficiency.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q2" value="D"><span class="opt-key">(D)</span><span class="opt-text">When the dispatcher loads a swapped-in process after MTS resumption, extra TLB and cache misses raise dispatch overhead.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q3 -->
+      <fieldset class="question" data-id="Q3" data-type="MCQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q3. <span class="q-meta">[MCQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>A designer proposes adding a direct <code>Ready &rarr; Blocked</code> transition for jobs whose lifecycle begins with I/O (<code>&lt;IOBT, BT, IOBT&gt;</code>) to avoid an initial CPU dispatch overhead <code>&delta;</code>. Why is this shortcut invalid in a standard OS?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q3" value="A"><span class="opt-key">(A)</span><span class="opt-text">I/O devices accept requests exclusively from processes in the New state, never from the Ready or Running state.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q3" value="B"><span class="opt-key">(B)</span><span class="opt-text">A Ready process cannot execute instructions to issue the I/O system call; it must transition <code>Ready &rarr; Running &rarr; Blocked</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q3" value="C"><span class="opt-key">(C)</span><span class="opt-text">The dispatcher already executes every user-space I/O system call on behalf of processes waiting in the Ready Queue.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q3" value="D"><span class="opt-key">(D)</span><span class="opt-text">The shortcut leaves total dispatch count <code>n<sub>i</sub></code> and CPU overhead identical, altering only the state diagram label.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q4 -->
+      <fieldset class="question" data-id="Q4" data-type="NAT" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q4. <span class="q-meta">[NAT] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Four processes execute on a single CPU with earliest arrival time <code>min(A<sub>i</sub>) = 4</code> and latest completion time <code>max(C<sub>i</sub>) = 32</code>. Recorded CPU idle intervals between <code>t = 0</code> and <code>t = 32</code> are <code>[0, 4)</code>, <code>[11, 14)</code>, and <code>[25, 27)</code>. Using schedule length <code>L = max(C<sub>i</sub>) &minus; min(A<sub>i</sub>)</code>, compute the percentage CPU idleness (in <code>%</code>, rounded off to two decimal places).</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q4">Answer:</label>
+          <input id="nat-Q4" class="nat-input" type="text" inputmode="decimal" name="Q4">
+        </div>
+      </fieldset>
+
+      <!-- Q5 -->
+      <fieldset class="question" data-id="Q5" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q5. <span class="q-meta">[MCQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Consider three single-burst processes with arrival times <code>A = (0, 5, 10)</code> and burst times <code>BT = (2, 2, 2)</code> on a work-conserving, discrete-tick CPU (<code>&delta; = 0</code>, no forced idling). Which statement correctly counts the distinct non-preemptive and preemptive schedules?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q5" value="A"><span class="opt-key">(A)</span><span class="opt-text">There are <code>6</code> distinct non-preemptive schedules and infinitely many distinct preemptive schedules.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q5" value="B"><span class="opt-key">(B)</span><span class="opt-text">There are <code>6</code> distinct non-preemptive schedules and exactly <code>6</code> distinct preemptive schedules.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q5" value="C"><span class="opt-key">(C)</span><span class="opt-text">There is <code>1</code> distinct non-preemptive schedule and infinitely many distinct preemptive schedules.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q5" value="D"><span class="opt-key">(D)</span><span class="opt-text">There is <code>1</code> distinct non-preemptive schedule, and the number of distinct preemptive schedules is finite.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q6 -->
+      <fieldset class="question" data-id="Q6" data-type="MSQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q6. <span class="q-meta">[MSQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Four single-burst jobs run under FCFS (<code>&delta; = 0</code>):</p>
+          <table class="data-table">
+            <tr><th>Process</th><th>P<sub>1</sub></th><th>P<sub>2</sub></th><th>P<sub>3</sub></th><th>P<sub>4</sub></th></tr>
+            <tr><td>Arrival Time (AT)</td><td>3</td><td>6</td><td>11</td><td>15</td></tr>
+            <tr><td>Burst Time (BT)</td><td>2</td><td>4</td><td>2</td><td>3</td></tr>
+          </table>
+          <p>Modification (a) shifts every arrival time earlier by 3 units (<code>A&prime;<sub>i</sub> = A<sub>i</sub> &minus; 3</code>). Modification (b) keeps the four jobs unchanged and adds <code>P<sub>0</sub>(AT = 0, BT = 1)</code>. Which statements are TRUE? (Use <code>L = max(C<sub>i</sub>) &minus; min(A<sub>i</sub>)</code>.)</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q6" value="A"><span class="opt-key">(A)</span><span class="opt-text">Under (a), <code>L = 15</code>, CPU idleness <code>= 4/15</code>, throughput <code>= 4/15</code>, <code>Avg TAT = 2.75</code>, and <code>Avg WT = 0</code> remain unchanged.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q6" value="B"><span class="opt-key">(B)</span><span class="opt-text">Under (a), <code>L</code> drops from <code>18</code> to <code>15</code> because the Gantt chart starts at <code>t = 0</code> for the original workload.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q6" value="C"><span class="opt-key">(C)</span><span class="opt-text">Under (b), <code>L</code> increases to <code>18</code>, throughput becomes <code>5/18</code>, and <code>Avg TAT</code> decreases from <code>2.75</code> to <code>2.40</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q6" value="D"><span class="opt-key">(D)</span><span class="opt-text">Under (b), percentage CPU idleness decreases from <code>26.67%</code> to <code>22.22%</code> because <code>P<sub>0</sub></code> fills part of <code>[0, 3)</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q7 -->
+      <fieldset class="question" data-id="Q7" data-type="MCQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q7. <span class="q-meta">[MCQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>A textbook slide shows a long CPU-bound job <code>P<sub>1</sub></code> running under non-preemptive FCFS with shorter jobs <code>P<sub>2</sub>&ndash;P<sub>6</sub></code> queued behind it, labeled <em>&ldquo;Starvation.&rdquo;</em> Which statement accurately evaluates that label?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q7" value="A"><span class="opt-key">(A)</span><span class="opt-text">It is the convoy effect, not starvation; finite-burst jobs finish in bounded time unless a predecessor never terminates.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q7" value="B"><span class="opt-key">(B)</span><span class="opt-text">It is genuine starvation whenever an infinite stream of short jobs arrives behind <code>P<sub>6</sub></code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q7" value="C"><span class="opt-key">(C)</span><span class="opt-text">It is genuine starvation whenever <code>BT(P<sub>1</sub>)</code> exceeds ten times the burst time of every queued job.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q7" value="D"><span class="opt-key">(D)</span><span class="opt-text">It is genuine starvation because every non-preemptive scheduler fails the bounded-waiting property.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q8 -->
+      <fieldset class="question" data-id="Q8" data-type="NAT" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q8. <span class="q-meta">[NAT] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>One CPU-bound process <code>P<sub>C</sub></code> repeatedly executes <code>20</code> units of CPU followed by <code>1</code> unit of I/O. Three I/O-bound processes <code>P<sub>I1</sub>, P<sub>I2</sub>, P<sub>I3</sub></code> each repeatedly execute <code>1</code> unit of CPU followed by <code>4</code> units of I/O on three independent I/O devices. At <code>t = 0</code>, the FCFS Ready Queue holds <code>&lt;P<sub>C</sub>, P<sub>I1</sub>, P<sub>I2</sub>, P<sub>I3</sub>&gt;</code> (<code>&delta; = 0</code>). Count the total time units during <code>[0, 43)</code> in which all three I/O-bound devices are simultaneously idle. (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q8">Answer:</label>
+          <input id="nat-Q8" class="nat-input" type="text" inputmode="decimal" name="Q8">
+        </div>
+      </fieldset>
+
+      <!-- Q9 -->
+      <fieldset class="question" data-id="Q9" data-type="NAT" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q9. <span class="q-meta">[NAT] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Five single-burst processes arrive simultaneously at <code>t = 0</code> with burst times <code>12, 3, 6, 2,</code> and <code>7</code> units. Under non-preemptive FCFS (<code>&delta; = 0</code>), what is the maximum possible average waiting time across all <code>5!</code> possible queue orderings? (Answer exact decimal.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q9">Answer:</label>
+          <input id="nat-Q9" class="nat-input" type="text" inputmode="decimal" name="Q9">
+        </div>
+      </fieldset>
+
+      <!-- Q10 -->
+      <fieldset class="question" data-id="Q10" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q10. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Three processes execute under FCFS with concurrent I/O and load-only dispatch overhead <code>&delta; = 1</code> per CPU load (context save time is negligible):</p>
+          <table class="data-table">
+            <tr><th>Process</th><th>AT</th><th>Lifecycle &lt;BT, IOBT, BT&gt;</th></tr>
+            <tr><td>P<sub>1</sub></td><td>0</td><td>&lt;3, 7, 2&gt;</td></tr>
+            <tr><td>P<sub>2</sub></td><td>2</td><td>&lt;5, 2, 3&gt;</td></tr>
+            <tr><td>P<sub>3</sub></td><td>5</td><td>&lt;1, 4, 2&gt;</td></tr>
+          </table>
+          <p>Which statements regarding <code>P<sub>1</sub></code>&rsquo;s waiting time <code>WT(P<sub>1</sub>)</code> are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q10" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>WT(P<sub>1</sub>) = TAT &minus; (BT + IOBT + &delta;) = 2</code> because <code>&delta;</code> is paid only once at initial admission.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q10" value="B"><span class="opt-key">(B)</span><span class="opt-text">In <code>WT = TAT &minus; (BT + IOBT + n<sub>i</sub>&middot;&delta;)</code>, <code>n<sub>i</sub></code> equals preemption count, so <code>n<sub>1</sub> = 0</code> and <code>WT(P<sub>1</sub>) = 3</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q10" value="C"><span class="opt-key">(C)</span><span class="opt-text">The <code>2</code>-unit gap between <code>TAT &minus; (BT + IOBT) = 3</code> and <code>1</code> represents time <code>P<sub>1</sub></code> spent queued for an I/O device.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q10" value="D"><span class="opt-key">(D)</span><span class="opt-text"><code>P<sub>1</sub></code> is loaded onto the CPU twice (at <code>[0, 1)</code> and <code>[12, 13)</code>), giving <code>WT(P<sub>1</sub>) = 15 &minus; (5 + 7 + 2&middot;1) = 1</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q11 -->
+      <fieldset class="question" data-id="Q11" data-type="NAT" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q11. <span class="q-meta">[NAT] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>Three processes arrive at <code>t = 0</code> with lifecycles <code>&lt;IOBT, BT, IOBT&gt;</code> under FCFS with concurrent I/O devices and load-only dispatch overhead <code>&delta; = 1</code> (save time = 0):</p>
+          <table class="data-table">
+            <tr><th>Process</th><th>AT</th><th>&lt;IOBT, BT, IOBT&gt;</th></tr>
+            <tr><td>P<sub>1</sub></td><td>0</td><td>&lt;2, 7, 1&gt;</td></tr>
+            <tr><td>P<sub>2</sub></td><td>0</td><td>&lt;4, 14, 2&gt;</td></tr>
+            <tr><td>P<sub>3</sub></td><td>0</td><td>&lt;6, 21, 3&gt;</td></tr>
+          </table>
+          <p>Every I/O initiation and final process <code>exit</code> requires a CPU dispatch of duration <code>&delta; = 1</code> (zero useful CPU work). Compute the useful CPU efficiency <code>100 &minus; (% overhead + % idleness)</code> over schedule length <code>L</code> (in <code>%</code>, rounded off to two decimal places).</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q11">Answer:</label>
+          <input id="nat-Q11" class="nat-input" type="text" inputmode="decimal" name="Q11">
+        </div>
+      </fieldset>
+
+      <!-- Q12 -->
+      <fieldset class="question" data-id="Q12" data-type="NAT" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q12. <span class="q-meta">[NAT] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Three processes run under FCFS (<code>&delta; = 0</code>, lower PID breaks simultaneous I/O return ties):</p>
+          <table class="data-table">
+            <tr><th>Process</th><th>AT</th><th>&lt;BT, IOBT, BT&gt;</th></tr>
+            <tr><td>P<sub>1</sub></td><td>0</td><td>&lt;2, 6, 2&gt;</td></tr>
+            <tr><td>P<sub>2</sub></td><td>1</td><td>&lt;2, 4, 2&gt;</td></tr>
+            <tr><td>P<sub>3</sub></td><td>2</td><td>&lt;1, 3, 2&gt;</td></tr>
+          </table>
+          <p>Let <code>I<sub>conc</sub></code> be total CPU idle time with three independent I/O devices, and <code>I<sub>single</sub></code> be total CPU idle time with a single shared non-preemptive FCFS I/O device. Compute <code>I<sub>single</sub> &minus; I<sub>conc</sub></code> (in integer time units).</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q12">Answer:</label>
+          <input id="nat-Q12" class="nat-input" type="text" inputmode="decimal" name="Q12">
+        </div>
+      </fieldset>
+
+      <!-- Q13 -->
+      <fieldset class="question" data-id="Q13" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q13. <span class="q-meta">[MCQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Four CPU-bound processes (<code>AT = 0</code>, <code>BT = 10</code> each) run under Round Robin with load-only dispatch overhead <code>&delta;</code> per dispatch (zero idle time). If time quantum <code>q = 1</code> and <code>&delta;</code> is halved from <code>1</code> to <code>0.5</code>, how does useful CPU efficiency <code>100 &minus; (% overhead + % idleness)</code> change?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q13" value="A"><span class="opt-key">(A)</span><span class="opt-text">It doubles from <code>50.00%</code> to <code>100.00%</code> because overhead is halved linearly.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q13" value="B"><span class="opt-key">(B)</span><span class="opt-text">It rises from <code>50.00%</code> to <code>75.00%</code> because overhead drops from <code>50%</code> to <code>25%</code> of <code>L</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q13" value="C"><span class="opt-key">(C)</span><span class="opt-text">It rises from <code>50.00%</code> to <code>66.67%</code> because efficiency equals <code>r / (r + 1)</code> where <code>r = q / &delta;</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q13" value="D"><span class="opt-key">(D)</span><span class="opt-text">It stays unchanged at <code>50.00%</code> because the total number of dispatches stays at <code>40</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q14 -->
+      <fieldset class="question" data-id="Q14" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q14. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Three processes execute under FCFS with load-only overhead <code>&delta; = 2</code> (lower PID breaks simultaneous queue ties):</p>
+          <table class="data-table">
+            <tr><th>Process</th><th>AT</th><th>&lt;BT, IOBT, BT&gt;</th></tr>
+            <tr><td>P<sub>1</sub></td><td>0</td><td>&lt;3, 4, 2&gt;</td></tr>
+            <tr><td>P<sub>2</sub></td><td>5</td><td>&lt;2, 0, 3&gt;</td></tr>
+            <tr><td>P<sub>3</sub></td><td>20</td><td>&lt;1, 15, 6&gt;</td></tr>
+          </table>
+          <p>Compare Model (i): <code>IOBT = 0</code> issues no I/O call (<code>P<sub>2</sub></code> runs one contiguous <code>5</code>-unit burst) against Model (ii): <code>IOBT = 0</code> issues a non-blocking I/O call that yields the CPU and immediately re-enqueues <code>P<sub>2</sub></code> at <code>t = 9</code>. Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q14" value="A"><span class="opt-key">(A)</span><span class="opt-text">Schedule length <code>L</code> increases from <code>46</code> in Model (i) to <code>48</code> in Model (ii).</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q14" value="B"><span class="opt-key">(B)</span><span class="opt-text">Total CPU dispatches increase from <code>5</code> (overhead <code>10</code>) in Model (i) to <code>6</code> (overhead <code>12</code>) in Model (ii).</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q14" value="C"><span class="opt-key">(C)</span><span class="opt-text">Schedule length stays <code>L = 46</code> in both models because idle gap <code>[16, 20)</code> absorbs the extra <code>&delta; = 2</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q14" value="D"><span class="opt-key">(D)</span><span class="opt-text"><code>WT(P<sub>1</sub>)</code> decreases from <code>3</code> to <code>0</code>, while <code>WT(P<sub>2</sub>)</code> increases from <code>0</code> to <code>4</code> when switching from (i) to (ii).</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q15 -->
+      <fieldset class="question" data-id="Q15" data-type="NAT" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q15. <span class="q-meta">[NAT] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>Six jobs arrive simultaneously at <code>t = 0</code> with CPU burst times <code>10, 8, 5, 3, 2,</code> and <code>x</code> (where <code>x &ge; 0</code>). Under non-preemptive Shortest Job First (SJF) with <code>&delta; = 0</code>, the average completion time is <code>91/6</code>. Find the exact value of <code>x</code>. (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q15">Answer:</label>
+          <input id="nat-Q15" class="nat-input" type="text" inputmode="decimal" name="Q15">
+        </div>
+      </fieldset>
+
+      <!-- Q16 -->
+      <fieldset class="question" data-id="Q16" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q16. <span class="q-meta">[MCQ] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>Three single-burst jobs are given: <code>P<sub>1</sub>(AT = 0, BT = 10)</code>, <code>P<sub>2</sub>(1, 1)</code>, and <code>P<sub>3</sub>(2, 1)</code> (<code>&delta; = 0</code>). Compare non-preemptive SJF against the optimal offline non-preemptive schedule that is allowed to leave the CPU idle briefly. Which statement is TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q16" value="A"><span class="opt-key">(A)</span><span class="opt-text">Non-preemptive SJF achieves <code>Avg WT = 1.00</code> and cannot be beaten by any non-preemptive schedule.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q16" value="B"><span class="opt-key">(B)</span><span class="opt-text">Non-preemptive SJF achieves <code>Avg WT = 6.00</code>, while idling <code>[0, 1)</code> achieves <code>Avg WT = 2.00</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q16" value="C"><span class="opt-key">(C)</span><span class="opt-text">Non-preemptive SJF achieves <code>Avg WT = 5.67</code>, while idling <code>[0, 1)</code> achieves <code>Avg WT = 1.33</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q16" value="D"><span class="opt-key">(D)</span><span class="opt-text">Non-preemptive SJF achieves <code>Avg WT = 6.00</code>, whereas idling <code>[0, 1)</code> and running <code>P<sub>2</sub>, P<sub>3</sub>, P<sub>1</sub></code> yields <code>Avg WT = 1.00</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q17 -->
+      <fieldset class="question" data-id="Q17" data-type="NAT" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q17. <span class="q-meta">[NAT] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Four jobs have arrival and burst times <code>P<sub>1</sub>(0, 8)</code>, <code>P<sub>2</sub>(1, 2)</code>, <code>P<sub>3</sub>(2, 1)</code>, and <code>P<sub>4</sub>(9, 3)</code> (<code>&delta; = 0</code>). A student ignores arrival times and runs the global burst-sorted order <code>P<sub>3</sub> &rarr; P<sub>2</sub> &rarr; P<sub>4</sub> &rarr; P<sub>1</sub></code> (waiting idly whenever the next job has not arrived). Compute <code>Avg WT(valid SJF) &minus; Avg WT(student order)</code>. (Answer exact decimal.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q17">Answer:</label>
+          <input id="nat-Q17" class="nat-input" type="text" inputmode="decimal" name="Q17">
+        </div>
+      </fieldset>
+
+      <!-- Q18 -->
+      <fieldset class="question" data-id="Q18" data-type="MSQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q18. <span class="q-meta">[MSQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Practical implementations approximate SJF/SRTF using burst prediction, non-zero dispatch overhead <code>&delta;</code>, and priority aging. Which statements correctly identify why these approximations lose theoretical optimality?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q18" value="A"><span class="opt-key">(A)</span><span class="opt-text">Prediction errors can place a longer burst ahead of a shorter burst, directly increasing <code>Avg WT</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q18" value="B"><span class="opt-key">(B)</span><span class="opt-text">Adding priority aging lowers both worst-case waiting time and mean <code>Avg WT</code> on every workload.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q18" value="C"><span class="opt-key">(C)</span><span class="opt-text">Exact burst predictions eliminate the throughput loss caused by frequent SRTF preemptions even when <code>&delta; &gt; 0</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q18" value="D"><span class="opt-key">(D)</span><span class="opt-text">Non-zero <code>&delta;</code> penalizes frequent preemptions, lengthening <code>L</code> and lowering useful throughput <code>&eta;</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q19 -->
+      <fieldset class="question" data-id="Q19" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q19. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Two SRTF variants differ only on ties with newly arriving jobs: Variant S preempts iff <code>BT<sub>new</sub> &lt; Rem<sub>curr</sub></code>, while Variant W preempts iff <code>BT<sub>new</sub> &le; Rem<sub>curr</sub></code>. Test both on <code>P<sub>1</sub>(0, 6)</code>, <code>P<sub>2</sub>(2, 4)</code>, and <code>P<sub>3</sub>(4, 2)</code> (with <code>&delta; = 0</code> for (A), (B), (D)). Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q19" value="A"><span class="opt-key">(A)</span><span class="opt-text">Both variants produce identical <code>Avg WT = 2.67</code> and <code>Avg TAT = 6.67</code> at <code>&delta; = 0</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q19" value="B"><span class="opt-key">(B)</span><span class="opt-text">Variant W performs <code>4</code> context switches compared to <code>2</code> context switches under Variant S.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q19" value="C"><span class="opt-key">(C)</span><span class="opt-text">If switching on a tie incurs non-zero dispatch overhead <code>&delta; &gt; 0</code>, the <code>Avg WT</code> invariance between S and W breaks.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q19" value="D"><span class="opt-key">(D)</span><span class="opt-text">Variant W lowers first-response times of <code>P<sub>2</sub></code> and <code>P<sub>3</sub></code> to <code>0</code> while increasing <code>TAT(P<sub>1</sub>)</code> from <code>6</code> to <code>12</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q20 -->
+      <fieldset class="question" data-id="Q20" data-type="MCQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q20. <span class="q-meta">[MCQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>For single-burst jobs arriving at <code>A<sub>1</sub>, &hellip;, A<sub>n</sub></code>, SRTF stops preempting after <code>t* = max(A<sub>i</sub>)</code> and behaves like non-preemptive SJF. What happens when jobs contain multiple interleaved CPU and I/O bursts?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q20" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>t* = max(A<sub>i</sub>)</code> still holds because no new process enters the system after the last initial arrival.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q20" value="B"><span class="opt-key">(B)</span><span class="opt-text"><code>t*</code> shifts to the time of the final Ready-Queue entry (last arrival or last I/O completion), since returning jobs can preempt.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q20" value="C"><span class="opt-key">(C)</span><span class="opt-text"><code>t* = max(A<sub>i</sub>)</code> still holds as long as each process uses an independent concurrent I/O device.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q20" value="D"><span class="opt-key">(D)</span><span class="opt-text">SRTF collapses into non-preemptive FCFS rather than SJF immediately after <code>max(A<sub>i</sub>)</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q21 -->
+      <fieldset class="question" data-id="Q21" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q21. <span class="q-meta">[MCQ] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>Four single-burst processes run under SRTF (strict <code>&lt;</code> preemption, lower PID tie-break, <code>&delta; = 0</code>), where <code>Z &ge; 1</code> is an integer:</p>
+          <table class="data-table">
+            <tr><th>Process</th><th>P<sub>1</sub></th><th>P<sub>2</sub></th><th>P<sub>3</sub></th><th>P<sub>4</sub></th></tr>
+            <tr><td>AT</td><td>0</td><td>1</td><td>3</td><td>5</td></tr>
+            <tr><td>BT</td><td>6</td><td>2</td><td>4</td><td>Z</td></tr>
+          </table>
+          <p>Which statement about <code>Total WT</code> and <code>Avg WT</code> as a function of <code>Z</code> is TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q21" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>Avg WT = 3.25</code> holds uniquely for <code>Z = 5</code>, and rises to <code>4.50</code> when <code>Z = 10</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q21" value="B"><span class="opt-key">(B)</span><span class="opt-text"><code>Avg WT = 2.00</code> holds for both <code>Z = 1</code> and <code>Z = 2</code>, each producing <code>4</code> context switches.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q21" value="C"><span class="opt-key">(C)</span><span class="opt-text">For <code>Z &isin; {2, 3, 4}</code>, <code>P<sub>4</sub></code> preempts <code>P<sub>3</sub></code> at <code>t = 5</code> and yields <code>5</code> context switches.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q21" value="D"><span class="opt-key">(D)</span><span class="opt-text"><code>Avg WT = 2.00</code> holds uniquely for <code>Z = 1</code> (<code>5</code> switches), whereas <code>Avg WT = 3.25</code> holds for every integer <code>Z &ge; 5</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q22 -->
+      <fieldset class="question" data-id="Q22" data-type="NAT" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q22. <span class="q-meta">[NAT] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>Two processes arrive at <code>t = 0</code> (<code>&delta; = 0</code>, strict <code>&lt;</code> preemption, lower PID tie-break): <code>P<sub>1</sub></code> has lifecycle <code>&lt;4 CPU, 6 I/O, 4 CPU, 6 I/O, 4 CPU&gt;</code> and <code>P<sub>2</sub></code> has <code>&lt;14 CPU&gt;</code>. Let <code>C<sub>next</sub></code> be <code>CT(P<sub>1</sub>)</code> when SRTF compares remaining time of the <em>current</em> CPU burst, and <code>C<sub>tot</sub></code> be <code>CT(P<sub>1</sub>)</code> when SRTF compares <em>total remaining</em> CPU time across all future bursts. Compute <code>|C<sub>tot</sub> &minus; C<sub>next</sub>|</code>. (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q22">Answer:</label>
+          <input id="nat-Q22" class="nat-input" type="text" inputmode="decimal" name="Q22">
+        </div>
+      </fieldset>
+
+      <!-- Q23 -->
+      <fieldset class="question" data-id="Q23" data-type="MCQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q23. <span class="q-meta">[MCQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Eight single-burst processes arrive at strictly distinct times with strictly distinct burst lengths under SRTF (<code>&delta; = 0</code>, no I/O). What are the minimum and maximum possible numbers of mid-burst preemptions (excluding natural completions), and what happens if each job instead has <code>k</code> I/O bursts?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q23" value="A"><span class="opt-key">(A)</span><span class="opt-text">Min <code>0</code>, max <code>7</code>; adding <code>k</code> I/O bursts per job allows up to <code>O(n&middot;k)</code> preemptions as I/O completions re-enter.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q23" value="B"><span class="opt-key">(B)</span><span class="opt-text">Min <code>1</code>, max <code>28</code>; adding <code>k</code> I/O bursts per job keeps the upper bound fixed at <code>28</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q23" value="C"><span class="opt-key">(C)</span><span class="opt-text">Min <code>0</code>, max <code>7</code>; adding <code>k</code> I/O bursts per job keeps the upper bound fixed at <code>7</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q23" value="D"><span class="opt-key">(D)</span><span class="opt-text">Min <code>7</code>, max <code>15</code>; adding <code>k</code> I/O bursts per job doubles the upper bound to <code>14</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q24 -->
+      <fieldset class="question" data-id="Q24" data-type="MSQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q24. <span class="q-meta">[MSQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Static burst prediction estimates CPU burst length from executable file size (in bytes) or fixed process category (OS, Interactive, Foreground, Background). Which statements accurately explain why both heuristics fail?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q24" value="A"><span class="opt-key">(A)</span><span class="opt-text">File size fails only for interpreted scripts; compiled C binaries always run strictly proportional to binary size.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q24" value="B"><span class="opt-key">(B)</span><span class="opt-text">Loops, recursion, and input-dependent branches let a tiny binary execute far longer than a large binary filled with static assets.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q24" value="C"><span class="opt-key">(C)</span><span class="opt-text">Real programs such as compilers or browsers switch between short I/O-bound phases and long CPU-bound phases.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q24" value="D"><span class="opt-key">(D)</span><span class="opt-text">Process-type labels remain accurate as long as the executable has no background child threads.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q25 -->
+      <fieldset class="question" data-id="Q25" data-type="NAT" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q25. <span class="q-meta">[NAT] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>In exponential averaging <code>&tau;<sub>n+1</sub> = &alpha;&middot;t<sub>n</sub> + (1 &minus; &alpha;)&middot;&tau;<sub>n</sub></code>, expanding the recurrence assigns weight <code>&alpha;(1 &minus; &alpha;)<sup>k</sup></code> to past burst <code>t<sub>n&minus;k</sub></code> (for <code>k = 0, 1, 2, &hellip;</code>). For <code>&alpha; = 0.2</code>, find the smallest integer <code>k &ge; 0</code> such that this weight drops strictly below <code>0.05</code>. (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q25">Answer:</label>
+          <input id="nat-Q25" class="nat-input" type="text" inputmode="decimal" name="Q25">
+        </div>
+      </fieldset>
+
+      <!-- Q26 -->
+      <fieldset class="question" data-id="Q26" data-type="NAT" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q26. <span class="q-meta">[NAT] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>A process uses exponential averaging with <code>&tau;<sub>1</sub> = 10 ms</code> and <code>&alpha; = 0.2</code>. Its actual consecutive CPU bursts are <code>t<sub>1</sub>..t<sub>6</sub> = (10, 10, 40, 40, 40, 40)</code> ms. How many of the four <code>40 ms</code> bursts (<code>t<sub>3</sub></code> through <code>t<sub>6</sub></code>) have their predicted length <code>&tau;<sub>k</sub></code> strictly less than <code>25 ms</code>? (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q26">Answer:</label>
+          <input id="nat-Q26" class="nat-input" type="text" inputmode="decimal" name="Q26">
+        </div>
+      </fieldset>
+
+      <!-- Q27 -->
+      <fieldset class="question" data-id="Q27" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q27. <span class="q-meta">[MSQ] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>A process starts with initial prediction <code>&tau;<sub>1</sub> = 20 ms</code> and generates alternating actual bursts <code>t<sub>1</sub>..t<sub>6</sub> = (5, 35, 5, 35, 5, 35)</code> ms. Compare exponential averaging with <code>&alpha; = 0.8</code>, <code>&alpha; = 0.2</code>, and a constant predictor <code>&tau; = 20 ms</code> when competing against steady <code>20 ms</code> jobs under predicted-SJF. Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q27" value="A"><span class="opt-key">(A)</span><span class="opt-text">For <code>&alpha; = 0.8</code>, predictions swing into anti-phase so error <code>|&tau;<sub>k+1</sub> &minus; t<sub>k+1</sub>|</code> starts at <code>27 ms</code> and converges toward <code>25 ms</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q27" value="B"><span class="opt-key">(B)</span><span class="opt-text">Increasing <code>&alpha;</code> from <code>0.8</code> to <code>1.0</code> eliminates anti-phase oscillation and drives prediction error down to <code>0 ms</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q27" value="C"><span class="opt-key">(C)</span><span class="opt-text">Under <code>&alpha; = 0.8</code>, actual <code>35 ms</code> bursts are scheduled ahead of steady <code>20 ms</code> jobs while actual <code>5 ms</code> bursts are placed behind them.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q27" value="D"><span class="opt-key">(D)</span><span class="opt-text">The constant predictor <code>&tau; = 20 ms</code> has a strictly lower peak error (<code>15 ms</code>) than both <code>&alpha; = 0.8</code> and <code>&alpha; = 0.2</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q28 -->
+      <fieldset class="question" data-id="Q28" data-type="MCQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q28. <span class="q-meta">[MCQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Which statement accurately contrasts <code>&alpha; = 0</code> versus <code>&alpha; = 1</code> in exponential averaging <code>&tau;<sub>n+1</sub> = &alpha;t<sub>n</sub> + (1 &minus; &alpha;)&tau;<sub>n</sub></code> and distinguishes the two OS meanings of <em>&ldquo;aging&rdquo;</em>?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q28" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>&alpha; = 0</code> discards <code>&tau;<sub>1</sub></code> after one burst, and exponential averaging automatically prevents starvation of long jobs.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q28" value="B"><span class="opt-key">(B)</span><span class="opt-text"><code>&alpha; = 1</code> permanently freezes <code>&tau;<sub>n+1</sub> = &tau;<sub>1</sub></code>, whereas <code>&alpha; = 0</code> tracks only the latest completed burst.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q28" value="C"><span class="opt-key">(C)</span><span class="opt-text"><code>&alpha; = 0</code> locks <code>&tau;<sub>n+1</sub> = &tau;<sub>1</sub></code> and <code>&alpha; = 1</code> erases <code>&tau;<sub>1</sub></code> after burst 1; burst-prediction aging weights past runs, while priority aging boosts waiting jobs.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q28" value="D"><span class="opt-key">(D)</span><span class="opt-text">Both uses of &ldquo;aging&rdquo; adjust the same PCB priority field to guarantee bounded waiting time in SJF.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q29 -->
+      <fieldset class="question" data-id="Q29" data-type="NAT" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q29. <span class="q-meta">[NAT] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Five single-burst processes are scheduled using non-preemptive Highest Response Ratio Next (HRRN), where <code>RR = (W + S) / S</code> (<code>&delta; = 0</code>, lower PID breaks ties):</p>
+          <table class="data-table">
+            <tr><th>Process</th><th>P<sub>1</sub></th><th>P<sub>2</sub></th><th>P<sub>3</sub></th><th>P<sub>4</sub></th><th>P<sub>5</sub></th></tr>
+            <tr><td>AT</td><td>0</td><td>1</td><td>2</td><td>4</td><td>7</td></tr>
+            <tr><td>BT</td><td>3</td><td>7</td><td>4</td><td>6</td><td>2</td></tr>
+          </table>
+          <p>Compute the average waiting time of the five processes. (Answer exact decimal.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q29">Answer:</label>
+          <input id="nat-Q29" class="nat-input" type="text" inputmode="decimal" name="Q29">
+        </div>
+      </fieldset>
+
+      <!-- Q30 -->
+      <fieldset class="question" data-id="Q30" data-type="NAT" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q30. <span class="q-meta">[NAT] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Under HRRN (<code>RR = (W + S) / S</code>), a long job with service time <code>S<sub>L</sub> = 50</code> competes against a short job with <code>S<sub>S</sub> = 2</code> that has already waited <code>W<sub>S</sub> = 3</code> units. What is the smallest integer waiting time <code>W<sub>L</sub></code> required for the long job&rsquo;s response ratio to be strictly greater than the short job&rsquo;s? (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q30">Answer:</label>
+          <input id="nat-Q30" class="nat-input" type="text" inputmode="decimal" name="Q30">
+        </div>
+      </fieldset>
+
+      <!-- Q31 -->
+      <fieldset class="question" data-id="Q31" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q31. <span class="q-meta">[MSQ] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>Analyze two HRRN variants: (i) standard non-preemptive HRRN with <code>P<sub>0</sub>(0, 100)</code> and <code>P<sub>1</sub>(0, 10)</code> plus an infinite stream of <code>1</code>-unit jobs arriving at <code>t = 0.5, 1.5, 2.5, &hellip;</code>; (ii) a proposed &ldquo;preemptive HRRN&rdquo; computing <code>RR = 1 + W / R</code> on each tick, where <code>W</code> is accumulated Ready-Queue wait time and <code>R</code> is remaining CPU time. Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q31" value="A"><span class="opt-key">(A)</span><span class="opt-text">In (i), <code>P<sub>0</sub></code> starves indefinitely because short jobs gain response ratio <code>100&times;</code> faster per unit wait.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q31" value="B"><span class="opt-key">(B)</span><span class="opt-text">In (ii), as a waiting-then-running job&rsquo;s remaining time <code>R &rarr; 0</code>, its ratio approaches <code>1</code> and makes preemption easier.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q31" value="C"><span class="opt-key">(C)</span><span class="opt-text">In (ii), any running job with <code>W &gt; 0</code> sees <code>1 + W / R &rarr; &infin;</code> as <code>R &rarr; 0</code>, resisting preemption near completion.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q31" value="D"><span class="opt-key">(D)</span><span class="opt-text">In (ii), a job dispatched immediately with <code>W = 0</code> becomes permanently unpreemptible because <code>R</code> strictly decreases.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q32 -->
+      <fieldset class="question" data-id="Q32" data-type="NAT" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q32. <span class="q-meta">[NAT] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Three processes <code>A</code>, <code>B</code>, and <code>C</code> arrive at <code>t = 0</code> with burst times <code>3, 5,</code> and <code>7</code> units respectively. They run under Longest Remaining Time First (LRTF) with preemption checked every <code>1</code> time unit, alphabetical ID breaking ties, and <code>&delta; = 0</code>. Count the total number of context switches between different processes (excluding the initial load at <code>t = 0</code>). (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q32">Answer:</label>
+          <input id="nat-Q32" class="nat-input" type="text" inputmode="decimal" name="Q32">
+        </div>
+      </fieldset>
+
+      <!-- Q33 -->
+      <fieldset class="question" data-id="Q33" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q33. <span class="q-meta">[MCQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>On <code>A(0, 3)</code>, <code>B(0, 5)</code>, and <code>C(0, 7)</code> (<code>&delta; = 0</code>, alphabetical tie-break), compare LRTF (unit-tick check) against SRTF and FCFS using <code>L</code>, <code>Avg WT</code>, and standard <code>Avg Response Time</code> (arrival to first CPU run). Which statement is TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q33" value="A"><span class="opt-key">(A)</span><span class="opt-text">LRTF yields a larger schedule length <code>L</code> than SRTF even at <code>&delta; = 0</code>, along with higher <code>Avg WT</code> and <code>Avg RT</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q33" value="B"><span class="opt-key">(B)</span><span class="opt-text">All three share <code>L = 15</code>; LRTF has worse <code>Avg WT</code> (<code>9.00</code> vs <code>3.67</code>) yet lower <code>Avg RT</code> (<code>2.67</code> vs <code>3.67</code>).</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q33" value="C"><span class="opt-key">(C)</span><span class="opt-text">All three share <code>L = 15</code>; LRTF achieves both lower <code>Avg WT</code> (<code>3.67</code>) and lower <code>Avg RT</code> (<code>2.67</code>) than FCFS.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q33" value="D"><span class="opt-key">(D)</span><span class="opt-text">LRTF and SRTF produce the same <code>Avg TAT = 14.00</code> because all jobs arrive simultaneously at <code>t = 0</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q34 -->
+      <fieldset class="question" data-id="Q34" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q34. <span class="q-meta">[MCQ] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>Multiple equal-remaining-time jobs execute under LRTF with preemption checked every <code>&Delta;t</code> useful CPU units and load-only dispatch overhead <code>&delta;</code> per switch. Which statement accurately characterizes the equalized-phase efficiency and starvation risk?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q34" value="A"><span class="opt-key">(A)</span><span class="opt-text">Efficiency is <code>&Delta;t / (&Delta;t + &delta;)</code> (overhead exceeds <code>50%</code> iff <code>&delta; &gt; &Delta;t</code>); a steady stream of longer jobs can starve a short job.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q34" value="B"><span class="opt-key">(B)</span><span class="opt-text">Efficiency is <code>(&Delta;t &minus; &delta;) / &Delta;t</code>; LRTF prevents starvation of short jobs automatically as remaining times shrink.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q34" value="C"><span class="opt-key">(C)</span><span class="opt-text">Efficiency is <code>&Delta;t / (&Delta;t + &delta;)</code>; overhead exceeds <code>50%</code> iff <code>&delta; &gt; 2&Delta;t</code>, and only long jobs can starve.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q34" value="D"><span class="opt-key">(D)</span><span class="opt-text">Efficiency approaches <code>100%</code> as <code>&Delta;t &rarr; 0</code> because smaller slices keep remaining times tightly balanced.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q35 -->
+      <fieldset class="question" data-id="Q35" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q35. <span class="q-meta">[MCQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>In a preemptive dynamic-priority scheduler (higher number = higher priority), each arriving process starts at priority <code>0</code>. Priority changes at rate <code>&alpha;</code> while waiting in the Ready Queue and at rate <code>&beta;</code> while running on the CPU. Which mapping of <code>(&alpha;, &beta;)</code> conditions to scheduling disciplines is exact?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q35" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>&beta; &gt; &alpha; &gt; 0</code> gives preemptive LCFS; <code>&alpha; &lt; &beta; &lt; 0</code> gives non-preemptive FCFS.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q35" value="B"><span class="opt-key">(B)</span><span class="opt-text"><code>&beta; &gt; &alpha; &gt; 0</code> gives Round Robin; <code>&alpha; &gt; &beta; &gt; 0</code> gives non-preemptive FCFS.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q35" value="C"><span class="opt-key">(C)</span><span class="opt-text"><code>&alpha; &lt; &beta; &lt; 0</code> gives Round Robin; <code>&alpha; = &beta; &gt; 0</code> gives strict preemptive LCFS.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q35" value="D"><span class="opt-key">(D)</span><span class="opt-text"><code>&beta; &gt; &alpha; &gt; 0</code> gives non-preemptive FCFS; <code>&alpha; &lt; &beta; &lt; 0</code> gives preemptive LCFS.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q36 -->
+      <fieldset class="question" data-id="Q36" data-type="NAT" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q36. <span class="q-meta">[NAT] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Three periodic processes <code>P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub></code> release infinite instances at regular periods of <code>4, 6,</code> and <code>20 ms</code> with CPU bursts of <code>1, 2,</code> and <code>5 ms</code> per instance respectively. Static preemptive priority equals <code>1 / Period</code> (higher value = higher priority). If the first instance of each process arrives at <code>t = 0 ms</code> (<code>&delta; = 0</code>), find the completion time (in <code>ms</code>) of the first instance of <code>P<sub>3</sub></code>. (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q36">Answer:</label>
+          <input id="nat-Q36" class="nat-input" type="text" inputmode="decimal" name="Q36">
+        </div>
+      </fieldset>
+
+      <!-- Q37 -->
+      <fieldset class="question" data-id="Q37" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q37. <span class="q-meta">[MCQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>On a fixed-priority preemptive system (<code>H &gt; M &gt; L</code>), task <code>L</code> acquires mutex <code>X</code> at <code>t = 1</code> and needs a <code>4 ms</code> critical section. Task <code>H</code> arrives at <code>t = 2</code>, runs <code>1 ms</code>, then requests <code>X</code>. CPU-bound task <code>M</code> (<code>20 ms</code>, never uses <code>X</code>) arrives at <code>t = 4</code>. When does <code>H</code> first acquire <code>X</code> without vs. with basic priority inheritance?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q37" value="A"><span class="opt-key">(A)</span><span class="opt-text">At <code>t = 27</code> without priority inheritance, and at <code>t = 7</code> with priority inheritance.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q37" value="B"><span class="opt-key">(B)</span><span class="opt-text">At <code>t = 25</code> without priority inheritance, and at <code>t = 5</code> with priority inheritance.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q37" value="C"><span class="opt-key">(C)</span><span class="opt-text">At <code>t = 26</code> without priority inheritance, and at <code>t = 6</code> with priority inheritance.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q37" value="D"><span class="opt-key">(D)</span><span class="opt-text">At <code>t = 6</code> in both cases, because <code>M</code> has strictly lower priority than blocked task <code>H</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q38 -->
+      <fieldset class="question" data-id="Q38" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q38. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>A kernel treats <em>smaller integers as higher priority</em> (range stored in a signed 8-bit integer, <code>&minus;128</code> to <code>+127</code>, unchecked overflow). A developer mistakenly implements aging as <code>priority += 1</code> every <code>100 ms</code> for waiting jobs. Tests pass under light load, yet low-priority jobs stall under heavy load. Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q38" value="A"><span class="opt-key">(A)</span><span class="opt-text">Incrementing <code>priority</code> demotes waiting jobs instead of promoting them, accelerating starvation under heavy load.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q38" value="B"><span class="opt-key">(B)</span><span class="opt-text">Light-load testing masks the defect because the Ready Queue empties frequently before jobs accumulate many increments.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q38" value="C"><span class="opt-key">(C)</span><span class="opt-text">On signed 8-bit wraparound from <code>+127</code> to <code>&minus;128</code>, the job drops permanently to the lowest priority tier.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q38" value="D"><span class="opt-key">(D)</span><span class="opt-text">On signed 8-bit wraparound from <code>+127</code> to <code>&minus;128</code>, the starved job suddenly jumps to the highest possible priority.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q39 -->
+      <fieldset class="question" data-id="Q39" data-type="MCQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q39. <span class="q-meta">[MCQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>High-priority <code>P<sub>A</sub></code> holds lock <code>R<sub>1</sub></code> and waits for <code>R<sub>2</sub></code>; medium-priority <code>P<sub>B</sub></code> holds <code>R<sub>2</sub></code> and waits for <code>R<sub>1</sub></code>; low-priority <code>P<sub>C</sub></code> holds no locks and waits for CPU while an infinite stream of priority-10 jobs (not touching <code>R<sub>1</sub>, R<sub>2</sub></code>) arrives. Which statement is TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q39" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>P<sub>A</sub>, P<sub>B</sub></code> are deadlocked while <code>P<sub>C</sub></code> is starved; halting new arrivals or adding aging (cap &ge; 10) frees only <code>P<sub>C</sub></code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q39" value="B"><span class="opt-key">(B)</span><span class="opt-text">All three processes are deadlocked, so priority aging up to priority 11 resolves all three stalls.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q39" value="C"><span class="opt-key">(C)</span><span class="opt-text">Halting new priority-10 arrivals allows <code>P<sub>A</sub>, P<sub>B</sub>,</code> and <code>P<sub>C</sub></code> to finish in priority order.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q39" value="D"><span class="opt-key">(D)</span><span class="opt-text"><code>P<sub>C</sub></code> is deadlocked on CPU access, whereas <code>P<sub>A</sub></code> and <code>P<sub>B</sub></code> suffer ordinary scheduling starvation.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q40 -->
+      <fieldset class="question" data-id="Q40" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q40. <span class="q-meta">[MSQ] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>A preemptive priority scheduler uses priorities <code>1..10</code> (<code>10</code> highest), FIFO tie-breaking among equal priorities, and aging of <code>+1</code> every <code>K ms</code> waiting, capped at <code>P<sub>cap</sub></code> (aging promotions at tick <code>t</code> enqueue ahead of new arrivals at <code>t</code>). Priority-<code>10</code> jobs arrive at <code>t = 0, 2, 4, &hellip;</code> with <code>BT = 2 ms</code> each. Job <code>P<sub>1</sub></code> (base priority <code>1</code>, <code>BT = 5 ms</code>) arrives at <code>t = 0</code>. Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q40" value="A"><span class="opt-key">(A)</span><span class="opt-text">For <code>P<sub>cap</sub> = 10</code>, <code>P<sub>1</sub></code> reaches priority <code>10</code> at <code>t = 8K</code> and always starts running at <code>t = 8K</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q40" value="B"><span class="opt-key">(B)</span><span class="opt-text">Lowering <code>P<sub>cap</sub></code> from <code>10</code> to <code>9</code> still guarantees <code>P<sub>1</sub></code> starts within <code>9K + 2 ms</code> because aging remains active.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q40" value="C"><span class="opt-key">(C)</span><span class="opt-text">For <code>P<sub>cap</sub> = 10</code>, <code>P<sub>1</sub></code> first executes at <code>t = 9K</code> if <code>K</code> is even, or <code>t = 9K + 1</code> if <code>K</code> is odd.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q40" value="D"><span class="opt-key">(D)</span><span class="opt-text">If priority-<code>10</code> burst rises to <code>3 ms</code> (still arriving every <code>2 ms</code>), the FIFO backlog grows without bound even at <code>P<sub>cap</sub> = 10</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q41 -->
+      <fieldset class="question" data-id="Q41" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q41. <span class="q-meta">[MCQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Four processes <code>P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub>, P<sub>4</sub></code> arrive at <code>t = 0</code> (in PID order) with burst times <code>6, 3, 1,</code> and <code>7</code> units under Round Robin (<code>&delta; = 0</code>). As time quantum <code>q</code> increases from <code>3</code> to <code>5</code>, which statement is TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q41" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>Avg WT</code> decreases monotonically from <code>6.50</code> to <code>5.75</code> while context switches drop from <code>5</code> to <code>3</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q41" value="B"><span class="opt-key">(B)</span><span class="opt-text"><code>Avg WT</code> increases monotonically from <code>6.50</code> to <code>8.00</code> while context switches remain constant at <code>5</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q41" value="C"><span class="opt-key">(C)</span><span class="opt-text"><code>Avg WT</code> stays constant at <code>6.50</code> because context switches remain constant at <code>5</code> and <code>&delta; = 0</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q41" value="D"><span class="opt-key">(D)</span><span class="opt-text"><code>Avg WT</code> increases from <code>6.50</code> to <code>8.00</code> strictly because context switches increase from <code>5</code> to <code>8</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q42 -->
+      <fieldset class="question" data-id="Q42" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q42. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Six jobs execute under Round Robin with <code>q = 2</code> and <code>&delta; = 0</code>:</p>
+          <table class="data-table">
+            <tr><th>Process</th><th>P<sub>1</sub></th><th>P<sub>2</sub></th><th>P<sub>3</sub></th><th>P<sub>4</sub></th><th>P<sub>5</sub></th><th>P<sub>6</sub></th></tr>
+            <tr><td>AT</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>6</td></tr>
+            <tr><td>BT</td><td>4</td><td>5</td><td>2</td><td>1</td><td>6</td><td>3</td></tr>
+          </table>
+          <p>Policy A enqueues a newly arriving job <em>before</em> a simultaneously preempted job; Policy B enqueues the preempted job <em>before</em> the new arrival. Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q42" value="A"><span class="opt-key">(A)</span><span class="opt-text">Simultaneous arrival-and-quantum-expiry ties occur at exactly two instants: <code>t = 2</code> and <code>t = 4</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q42" value="B"><span class="opt-key">(B)</span><span class="opt-text">Both policies incur <code>11</code> context switches, with <code>Avg WT = 7.33</code> (rounded) under A and <code>7.00</code> under B.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q42" value="C"><span class="opt-key">(C)</span><span class="opt-text">Switching from Policy A to Policy B changes the completion times of <code>P<sub>4</sub></code> and <code>P<sub>5</sub></code> by <code>2</code> units each.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q42" value="D"><span class="opt-key">(D)</span><span class="opt-text">Policy A performs strictly fewer context switches than Policy B because new arrivals finish earlier.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q43 -->
+      <fieldset class="question" data-id="Q43" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q43. <span class="q-meta">[MCQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>In a Round Robin system of <code>n &ge; 2</code> continuously CPU-bound jobs arriving at <code>t = 0<sup>+</sup></code> with quantum <code>q</code> and load-only overhead <code>s</code>, the standard formula is <code>q = (t &minus; ns) / (n &minus; 1)</code>. Which statement correctly relates <code>t</code> to the start-to-start period <code>t<sub>p</sub></code> of a job&rsquo;s consecutive runs?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q43" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>t</code> equals <code>t<sub>p</sub></code>; using <code>q = (t<sub>p</sub>/n) &minus; s</code> underestimates the allowed quantum by <code>s</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q43" value="B"><span class="opt-key">(B)</span><span class="opt-text"><code>t</code> equals the end-to-start gap; for <code>t<sub>p</sub></code>, <code>q = (t<sub>p</sub> &minus; (n &minus; 1)s) / n</code>, and substituting <code>t<sub>p</sub></code> into the formula is exact.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q43" value="C"><span class="opt-key">(C)</span><span class="opt-text"><code>t</code> is the end-to-start gap; for <code>t<sub>p</sub></code>, <code>q = (t<sub>p</sub>/n) &minus; s</code>, so plugging <code>t<sub>p</sub></code> into <code>(t &minus; ns)/(n &minus; 1)</code> overestimates <code>q</code> by <code>(t<sub>p</sub> &minus; ns) / [n(n &minus; 1)]</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q43" value="D"><span class="opt-key">(D)</span><span class="opt-text">If <code>t &le; ns</code>, setting <code>q &rarr; 0</code> still guarantees the turn bound because dispatch overheads overlap.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q44 -->
+      <fieldset class="question" data-id="Q44" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q44. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Ten processes arrive at <code>t = 0</code>; each runs <code>20</code> sequential requests of <code>20 ms CPU + 10 ms I/O</code> under Round Robin (<code>q = 20 ms</code>, load-only <code>&delta; = 2 ms</code>, concurrent I/O). Compare Notes-RT (admission &rarr; request result generated) with Textbook-RT (arrival &rarr; first CPU run). Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q44" value="A"><span class="opt-key">(A)</span><span class="opt-text">For request 1, Notes-RT is <code>22 ms</code> (<code>P<sub>1</sub></code>) and <code>220 ms</code> (<code>P<sub>10</sub></code>); Textbook-RT (counting initial <code>&delta;</code>) is <code>2 ms</code> and <code>200 ms</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q44" value="B"><span class="opt-key">(B)</span><span class="opt-text">With <code>10 ms</code> I/O, <code>P<sub>1</sub></code>&rsquo;s 2nd request arrives at <code>t = 32 ms</code> and completes at <code>t = 242 ms</code>, giving Notes-RT <code>= 210 ms</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q44" value="C"><span class="opt-key">(C)</span><span class="opt-text">If I/O duration rises from <code>10 ms</code> to <code>250 ms</code>, subsequent-request Notes-RT drops sharply from <code>210 ms</code> to <code>22 ms</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q44" value="D"><span class="opt-key">(D)</span><span class="opt-text">Increasing I/O duration from <code>10 ms</code> to <code>250 ms</code> increases subsequent-request Notes-RT by exactly <code>240 ms</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q45 -->
+      <fieldset class="question" data-id="Q45" data-type="MCQ" data-marks="1" data-difficulty="1-Mark Standard">
+        <legend class="q-legend">Q45. <span class="q-meta">[MCQ] &bull; 1 Mark</span></legend>
+        <div class="q-stem">
+          <p>Three single-burst jobs are <code>P<sub>1</sub>(0, 10)</code>, <code>P<sub>2</sub>(1, 9)</code>, and <code>P<sub>3</sub>(2, 9)</code> (<code>&delta; = 0</code>). Consider the rule <em>&ldquo;Round Robin equals FCFS whenever <code>q &ge; max(BT<sub>i</sub>)</code>.&rdquo;</em> Which statement is TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q45" value="A"><span class="opt-key">(A)</span><span class="opt-text">Lowering <code>q</code> by <code>1</code> unit to <code>q = 9</code> delays <code>CT(P<sub>1</sub>)</code> by at most <code>1</code> unit beyond FCFS.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q45" value="B"><span class="opt-key">(B)</span><span class="opt-text">For multi-burst jobs with I/O, avoiding mid-burst preemption requires <code>q &ge; max(total BT<sub>i</sub>)</code> across all bursts.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q45" value="C"><span class="opt-key">(C)</span><span class="opt-text">At <code>q = 9</code>, <code>P<sub>1</sub></code> finishes at <code>t = 19</code> right after <code>P<sub>2</sub></code> finishes at <code>t = 18</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q45" value="D"><span class="opt-key">(D)</span><span class="opt-text">At <code>q = 9</code>, <code>CT(P<sub>1</sub>)</code> jumps from <code>10</code> to <code>28</code>; with I/O, the no-preemption threshold is <code>max(single CPU burst)</code>.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q46 -->
+      <fieldset class="question" data-id="Q46" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Hard (Rank-Decider)">
+        <legend class="q-legend">Q46. <span class="q-meta">[MCQ] &bull; 2 Marks (Hard)</span></legend>
+        <div class="q-stem">
+          <p>Two jobs arrive at <code>t = 0</code> (<code>P<sub>1</sub></code> ahead on ties, <code>&delta; = 0</code>): <code>P<sub>1</sub></code> has lifecycle <code>&lt;4 CPU, 6 I/O, 4 CPU, 6 I/O, 4 CPU&gt;</code> and <code>P<sub>2</sub></code> has <code>&lt;14 CPU&gt;</code>. Compare <code>RR(q = 3)</code>, <code>RR(q = 5)</code>, <code>RR(q = 6)</code>, and next-burst <code>SRTF</code> (strict <code>&lt;</code> preemption). Which ordering ranks <code>CT(P<sub>1</sub>)</code> from <em>earliest</em> to <em>latest</em>?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q46" value="A"><span class="opt-key">(A)</span><span class="opt-text"><code>RR(6) [24] &lt; SRTF [26] &lt; RR(5) [28] &lt; RR(3) [30]</code></span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q46" value="B"><span class="opt-key">(B)</span><span class="opt-text"><code>SRTF [24] &lt; RR(3) [26] &lt; RR(5) [28] &lt; RR(6) [30]</code></span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q46" value="C"><span class="opt-key">(C)</span><span class="opt-text"><code>RR(3) [24] &lt; RR(5) [26] &lt; SRTF [28] &lt; RR(6) [30]</code></span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q46" value="D"><span class="opt-key">(D)</span><span class="opt-text"><code>RR(6) [24] &lt; RR(5) [26] &lt; SRTF [28] &lt; RR(3) [30]</code></span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q47 -->
+      <fieldset class="question" data-id="Q47" data-type="MCQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q47. <span class="q-meta">[MCQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>Compare Multilevel Queue (MLQ) and Multilevel Feedback Queue (MLFQ), both using strict inter-queue priority (<code>RQ<sub>0</sub> &gt; RQ<sub>1</sub> &gt; RQ<sub>2</sub></code>) where <code>RQ<sub>0</sub></code> has quantum <code>q<sub>0</sub> = 3 ms</code> and a job demoted to <code>RQ<sub>1</sub></code> runs only when <code>RQ<sub>0</sub></code> is empty. Which statement is TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q47" value="A"><span class="opt-key">(A)</span><span class="opt-text">MLFQ completely eliminates starvation of <code>RQ<sub>1</sub></code> jobs solely by increasing time quanta in lower queues.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q47" value="B"><span class="opt-key">(B)</span><span class="opt-text">If jobs arrive in <code>RQ<sub>0</sub></code> every <code>2 ms</code> (each taking <code>&ge; 2 ms</code>), a job demoted to <code>RQ<sub>1</sub></code> starves even in MLFQ without aging or boosts.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q47" value="C"><span class="opt-key">(C)</span><span class="opt-text">MLQ allows dynamic migration between queues during execution, whereas MLFQ permanently fixes queue membership.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q47" value="D"><span class="opt-key">(D)</span><span class="opt-text">MLFQ has lower runtime accounting overhead than MLQ because it skips tracking per-process CPU usage.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q48 -->
+      <fieldset class="question" data-id="Q48" data-type="NAT" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q48. <span class="q-meta">[NAT] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>A CPU-bound job (no I/O) enters queue <code>Q<sub>0</sub></code> (<code>q<sub>0</sub> = 4</code>) of an infinite-level MLFQ. In the <strong>Linear</strong> variant, queue <code>Q<sub>k</sub></code> has quantum <code>q<sub>k</sub> = 4 + 10k</code> (<code>4, 14, 24, 34, &hellip;</code>). In the <strong>Exponential</strong> variant, queue <code>Q<sub>k</sub></code> has quantum <code>q<sub>k</sub> = 4 &middot; 2<sup>k</sup></code> (<code>4, 8, 16, 32, &hellip;</code>). Find the smallest integer burst time <code>BT</code> for which Exponential triggers <em>strictly fewer</em> quantum-expiry interrupts than Linear. (Answer in integer.)</p>
+        </div>
+        <div class="nat-row">
+          <label for="nat-Q48">Answer:</label>
+          <input id="nat-Q48" class="nat-input" type="text" inputmode="decimal" name="Q48">
+        </div>
+      </fieldset>
+
+      <!-- Q49 -->
+      <fieldset class="question" data-id="Q49" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q49. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>A naive 3-level MLFQ (<code>Q<sub>0</sub>: 10 ms, Q<sub>1</sub>: 20 ms, Q<sub>2</sub>: 40 ms</code>, strict inter-queue priority) demotes a job only if it consumes a full uninterrupted quantum; issuing I/O early resets its quantum in the same queue. An adversary loops <code>9.9 ms CPU + 0.1 ms I/O</code> alongside an interactive job (<code>2 ms CPU / 20 ms I/O</code>) and a batch job (<code>100 ms CPU</code>). Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q49" value="A"><span class="opt-key">(A)</span><span class="opt-text">Reducing <code>Q<sub>0</sub></code>&rsquo;s quantum from <code>10 ms</code> to <code>5 ms</code> (keeping reset-on-I/O) prevents the adversary from staying in <code>Q<sub>0</sub></code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q49" value="B"><span class="opt-key">(B)</span><span class="opt-text">Tracking cumulative CPU time used per queue level demotes the adversary to <code>Q<sub>1</sub></code> once its total reaches <code>10 ms</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q49" value="C"><span class="opt-key">(C)</span><span class="opt-text">Under the naive reset-on-I/O rule, the adversary is still demoted to <code>Q<sub>2</sub></code> after ten consecutive CPU bursts.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q49" value="D"><span class="opt-key">(D)</span><span class="opt-text">With cumulative per-level allotment and no periodic reset/boost, even the <code>2 ms</code> interactive job eventually gets demoted.</span></label></li>
+        </ul>
+      </fieldset>
+
+      <!-- Q50 -->
+      <fieldset class="question" data-id="Q50" data-type="MSQ" data-marks="2" data-difficulty="2-Mark Standard">
+        <legend class="q-legend">Q50. <span class="q-meta">[MSQ] &bull; 2 Marks</span></legend>
+        <div class="q-stem">
+          <p>The 3-level MLFQ from Q49 (with cumulative allotment) adds a global priority boost every <code>S ms</code> that moves all jobs back to <code>Q<sub>0</sub></code> and resets allotments. A process runs CPU-bound for <code>200 ms</code>, then permanently switches to interactive bursts (<code>2 ms CPU / 15 ms I/O</code>). Which statements are TRUE?</p>
+        </div>
+        <ul class="options">
+          <li><label class="option"><input type="checkbox" name="Q50" value="A"><span class="opt-key">(A)</span><span class="opt-text">As <code>S &rarr; &infin;</code>, the job drops to <code>Q<sub>2</sub></code> during its CPU-bound phase and remains stuck there after becoming interactive.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q50" value="B"><span class="opt-key">(B)</span><span class="opt-text">As <code>S &rarr; &infin;</code>, the MLFQ degenerates into a single-queue Round Robin scheduler across all jobs.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q50" value="C"><span class="opt-key">(C)</span><span class="opt-text">Setting <code>S = q<sub>0</sub></code> degrades MLFQ toward Round Robin, whereas <code>S = 500 ms</code> bounds post-switch penalty to roughly <code>300 ms</code>.</span></label></li>
+          <li><label class="option"><input type="checkbox" name="Q50" value="D"><span class="opt-key">(D)</span><span class="opt-text">Boosting all batch jobs into <code>Q<sub>0</sub></code> simultaneously causes zero transient latency increase for existing interactive jobs.</span></label></li>
+        </ul>
+      </fieldset>
+
+    </form>
+
+    <div class="export-section">
+      <div class="export-left">
+        <button type="button" id="export-btn">Export Answers (JSON)</button>
+        <span id="answered-counter" aria-live="polite">Answered: 0 / 50</span>
+      </div>
+      <span id="export-status" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("question-form");
+      const exportBtn = document.getElementById("export-btn");
+      const counterEl = document.getElementById("answered-counter");
+      const statusEl = document.getElementById("export-status");
+      const fieldsets = Array.from(form.querySelectorAll("fieldset.question"));
+
+      function getQuestionSelection(fs) {
+        const type = fs.dataset.type;
+        if (type === "NAT") {
+          const input = fs.querySelector("input.nat-input");
+          const raw = input ? input.value.trim() : "";
+          if (raw === "") {
+            return { answered: false, selected: "" };
+          }
+          const num = Number(raw);
+          return {
+            answered: true,
+            selected: Number.isFinite(num) ? num : raw
+          };
+        }
+        const checked = Array.from(
+          fs.querySelectorAll('input[type="checkbox"]:checked')
+        )
+          .map(function (box) {
+            return box.value;
+          })
+          .sort();
+        return { answered: checked.length > 0, selected: checked };
+      }
+
+      function updateCounter() {
+        let count = 0;
+        fieldsets.forEach(function (fs) {
+          if (getQuestionSelection(fs).answered) {
+            count += 1;
+          }
+        });
+        counterEl.textContent = "Answered: " + count + " / " + fieldsets.length;
+      }
+
+      form.addEventListener("change", function (event) {
+        const target = event.target;
+        if (target instanceof HTMLInputElement && target.type === "checkbox") {
+          const fieldset = target.closest("fieldset.question");
+          if (fieldset && fieldset.dataset.type === "MCQ" && target.checked) {
+            const siblings = fieldset.querySelectorAll('input[type="checkbox"]');
+            siblings.forEach(function (box) {
+              if (box !== target) {
+                box.checked = false;
+              }
+            });
+          }
+        }
+        updateCounter();
+      });
+
+      form.addEventListener("input", function (event) {
+        const target = event.target;
+        if (target instanceof HTMLInputElement && target.classList.contains("nat-input")) {
+          updateCounter();
+        }
+      });
+
+      exportBtn.addEventListener("click", function () {
+        const answers = [];
+        let answeredCount = 0;
+
+        fieldsets.forEach(function (fs) {
+          const res = getQuestionSelection(fs);
+          if (res.answered) {
+            answeredCount += 1;
+          }
+          answers.push({
+            id: fs.dataset.id,
+            type: fs.dataset.type,
+            marks: Number(fs.dataset.marks),
+            selected: res.selected
+          });
+        });
+
+        const payload = {
+          topic: "CPU Scheduling",
+          total_questions: fieldsets.length,
+          answered_count: answeredCount,
+          exported_at: new Date().toISOString(),
+          answers: answers
+        };
+
+        const json = JSON.stringify(payload, null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const filename = "gate_cpu_scheduling_bt4_answers.json";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+
+        statusEl.textContent = "Downloaded " + filename + ".";
+      });
+
+      updateCounter();
+    })();
+  </script>
+</body>
+</html>

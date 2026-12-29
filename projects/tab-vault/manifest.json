@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "TabVault — Selective Tab Session Manager",
+  "version": "1.0.0",
+  "description": "Save selective Chrome tabs as named sessions, reopen them in new windows, and review new tabs before or after closing Chrome.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "TabVault — Saved Tab Sessions",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  }
+}

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operating Systems — CPU Scheduling (BT Level 4)</title>
+  <style>
+    /* Reset and strict monochrome defaults */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      transition: none !important;
+      animation: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* A4 Sheet Container */
+    .a4-sheet {
+      width: 100%;
+      max-width: 210mm;
+      margin: 16px auto;
+      padding: 18mm 16mm;
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+
+    /* Formal Academic Header */
+    .exam-header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .exam-title {
+      margin: 0 0 6px 0;
+      font-size: 18pt;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .exam-subtitle {
+      margin: 0 0 10px 0;
+      font-size: 11pt;
+      font-weight: bold;
+    }
+
+    .exam-instructions {
+      margin: 0;
+      font-size: 10pt;
+      text-align: left;
+      border-top: 1px solid #000000;
+      padding-top: 8px;
+    }
+
+    /* Question Blocks */
+    .question-block {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #000000;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .question-block:last-child {
+      border-bottom: none;
+      margin-bottom: 8px;
+    }
+
+    .question-meta {
+      font-size: 9.5pt;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .question-stem {
+      margin: 0 0 10px 0;
+      font-size: 11pt;
+      text-align: left;
+    }
+
+    .options-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .option-item {
+      margin-bottom: 6px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      padding: 3px 0;
+      font-size: 10.5pt;
+      color: #000000;
+      background-color: #ffffff;
+    }
+
+    .option-checkbox {
+      margin-top: 4px;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      accent-color: #000000;
+      cursor: pointer;
+    }
+
+    .option-key {
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* Export Footer Section */
+    .export-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #000000;
+    }
+
+    .footer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .answered-counter {
+      font-size: 11pt;
+      font-weight: bold;
+    }
+
+    .mono-btn {
+      background-color: #ffffff;
+      color: #000000;
+      border: 1.5px solid #000000;
+      padding: 8px 16px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 10.5pt;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .json-output-container {
+      margin-top: 16px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .json-label {
+      display: block;
+      font-size: 10pt;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .json-textarea {
+      width: 100%;
+      height: 260px;
+      padding: 10px;
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      resize: vertical;
+    }
+
+    .copy-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-msg {
+      font-size: 10pt;
+      font-weight: bold;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 640px) {
+      .a4-sheet {
+        margin: 0;
+        padding: 16px 14px;
+        border: none;
+      }
+
+      .exam-title {
+        font-size: 14pt;
+      }
+
+      .footer-controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .mono-btn {
+        width: 100%;
+      }
+    }
+
+    /* A4 Print Rules */
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        background-color: #ffffff;
+        color: #000000;
+      }
+
+      .a4-sheet {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+
+      .question-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .export-footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="a4-sheet">
+    <!-- Formal Academic Exam Header -->
+    <header class="exam-header">
+      <h1 class="exam-title">OPERATING SYSTEMS — CPU SCHEDULING</h1>
+      <p class="exam-subtitle">Bloom's Taxonomy Level 4 (Analyse) | Total Questions: 50 | Format: MCQ &amp; MSQ</p>
+      <p class="exam-instructions">
+        <strong>Instructions:</strong> Select your answer(s) using the checkboxes. Questions marked [MCQ] have one correct option; questions marked [MSQ] may have one or more correct options. Use the Export Answers button at the end of the sheet to download your selections as a JSON file.
+      </p>
+    </header>
+
+    <!-- Questions Container -->
+    <form id="examForm" aria-label="CPU Scheduling Examination Questions"></form>
+
+    <!-- Export Footer -->
+    <footer class="export-footer">
+      <div class="footer-controls">
+        <div id="answeredCounter" class="answered-counter">Questions Answered: 0 / 50</div>
+        <button type="button" id="exportBtn" class="mono-btn">Export Answers (JSON)</button>
+      </div>
+
+      <div id="jsonOutputContainer" class="json-output-container hidden">
+        <label for="jsonOutput" class="json-label">Exported JSON Output (cpu_scheduling_bt4_answers.json):</label>
+        <textarea id="jsonOutput" class="json-textarea" readonly></textarea>
+        <div class="copy-row">
+          <button type="button" id="copyBtn" class="mono-btn">Copy JSON</button>
+          <span id="statusMsg" class="status-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Complete 50-question dataset (verbatim, no answer key embedded) */
+      var QUESTIONS = [
+        {
+          number: 1,
+          format: "MSQ",
+          difficulty: "Challenging",
+          concept: "Mode switching vs. process context switching and dispatcher overhead",
+          stem: "Decompose the operational sequence of a user-to-kernel mode switch (t1) versus a full process context switch (t2) in a multiprogrammed operating system. Which of the following analytical statements accurately characterize their relationship and dispatcher involvement?",
+          options: {
+            A: "t2 > t1 holds strictly because a full process switch encompasses mode shifting in addition to saving the outgoing process's PCB context and loading the incoming process's PCB context.",
+            B: "A non-blocking system call triggers a user-to-kernel mode switch and returns to the same process without necessarily invoking the dispatcher for a process switch.",
+            C: "A blocking I/O system call transitions the process from Running to Waiting, invoking the Short-Term Scheduler and dispatcher to save the current PCB and load another ready process.",
+            D: "A user-to-kernel mode switch always forces a complete Ready Queue rescheduling and PCB swap before the kernel routine can execute."
+          }
+        },
+        {
+          number: 2,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Preemptive vs. non-preemptive scheduling decision points",
+          stem: "Examine the four state-transition points where CPU scheduling can occur: (1) Running -> Waiting, (2) Running -> Ready, (3) Waiting -> Ready, and (4) Running -> Terminated. Which analytical conclusions correctly distinguish non-preemptive from preemptive kernels?",
+          options: {
+            A: "Under a strictly non-preemptive kernel, scheduling decisions are mandated only at transitions (1) and (4), where the running process voluntarily relinquishes the CPU.",
+            B: "Under a preemptive kernel, scheduling decisions can also be forced at transitions (2) and (3), such as timer-quantum expiry or a higher-priority process waking from I/O.",
+            C: "Allowing unrestricted preemption at transitions (2) and (3) while a process is modifying shared kernel data structures (such as Ready Queues or open-file tables) can induce kernel-level race conditions.",
+            D: "Transition (4) is exclusive to preemptive kernels because non-preemptive processes never execute the exit system call on the CPU."
+          }
+        },
+        {
+          number: 3,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Scheduler hierarchy (LTS, STS, MTS) and CPU/I/O job mix",
+          stem: "Investigate the structural interaction among the Long-Term Scheduler (LTS), Short-Term Scheduler (STS), and Medium-Term Scheduler (MTS) under two extreme workload profiles: Profile X (LTS admits only CPU-bound jobs) and Profile Y (LTS admits only I/O-bound jobs). Which consequences follow?",
+          options: {
+            A: "Under Profile X, the Ready Queue remains heavily populated, Device Queues sit largely empty/underutilized, and CPU utilization remains high.",
+            B: "Under Profile Y, Device Queues saturate while the Ready Queue frequently empties, leaving the CPU idle despite many active processes in memory.",
+            C: "Under Profile X, if too many ready processes overcommit main memory, the MTS must increase suspension/swapping activity to maintain a sustainable degree of multiprogramming.",
+            D: "Under Profile Y, the STS invocation frequency drops to zero because I/O-bound processes bypass the Ready Queue after I/O completion."
+          }
+        },
+        {
+          number: 4,
+          format: "MSQ",
+          difficulty: "Expert",
+          concept: "Schedule space cardinality (n!) and Schedule Length (L) invariants",
+          stem: "A student asserts two universal laws for any uniprocessor non-preemptive schedule of n processes: (i) there are always n! valid schedules, and (ii) the Schedule Length L always equals the sum of all CPU burst times. Which analyses accurately expose hidden assumptions or counterexamples?",
+          options: {
+            A: "Assertion (i) fails when arrival times are staggered because arrival causality forbids executing a process before its arrival time, restricting valid work-conserving permutations.",
+            B: "Assertion (ii) fails whenever CPU idle gaps occur between non-overlapping arrivals, whenever I/O bursts extend completion beyond pure CPU time, or when dispatch latency delta > 0.",
+            C: "Both assertions hold simultaneously if all n processes are purely CPU-bound, arrive at t = 0, execute with zero I/O bursts, and incur zero dispatch overhead (delta = 0).",
+            D: "Assertion (ii) always holds even with delta > 0 because dispatcher loading time is already included inside each process's CPU burst time."
+          }
+        },
+        {
+          number: 5,
+          format: "MCQ",
+          difficulty: "Challenging",
+          concept: "Seven-state process model and suspension/resumption transitions",
+          stem: "Contrast the two state-transition pathways from Suspended Blocked back to Ready: Path A (Suspended Blocked -> Suspended Ready -> Ready) and Path B (Suspended Blocked -> Blocked -> Ready). Which analysis accurately distinguishes their memory conditions and visibility to the Short-Term Scheduler (STS)?",
+          options: {
+            A: "In Path A, the I/O event finishes while the process remains on disk (becoming logically ready yet invisible to the STS until swapped into RAM); in Path B, available RAM allows swapping the process back into memory before I/O completes, so it enters Ready directly upon I/O completion.",
+            B: "In Path A, the STS directly dispatches the process from disk to CPU once I/O completes; in Path B, the MTS blocks the process permanently on disk.",
+            C: "Path A occurs only when main memory is completely free, whereas Path B occurs only when main memory is completely exhausted.",
+            D: "Both paths keep the process visible to the STS inside the Ready Queue throughout the entire I/O wait period."
+          }
+        },
+        {
+          number: 6,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Process lifecycle state constraints (exit and I/O initiation) with dispatch latency",
+          stem: "Consider a process with lifecycle <IOBT1; BT1; IOBT2> executing on a system with non-zero dispatch latency delta > 0. Which statements accurately analyse why CPU dispatches are still required before IOBT1 and after IOBT2, and what happens if they are omitted?",
+          options: {
+            A: "The process must first be dispatched to the CPU to initiate the IOBT1 system call before transitioning from Running to Blocked.",
+            B: "Every process must terminate from the Running state by executing its final exit instruction on the CPU after IOBT2 finishes.",
+            C: "Omitting these two zero-compute dispatches undercounts the dispatch count by 2, which understates total scheduling overhead and % CPU Overhead Activity.",
+            D: "Because IOBT1 precedes BT1, the OS transitions the process directly from New to Blocked without ever entering Ready or Running."
+          }
+        },
+        {
+          number: 7,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Waiting Time accounting with non-zero context-switch overhead (delta)",
+          stem: "While tracing a multi-phase CPU/I/O schedule with dispatch latency delta = 2 ms, a student applies WT = TAT - (BT + IOBT) and gets a result 6 ms larger than the actual Ready Queue waiting time measured from the Gantt chart. What is the exact cause of this 6 ms discrepancy, and how many times was the process dispatched onto the CPU?",
+          options: {
+            A: "The formula omits dispatcher loading/transit time (n * delta); the 6 ms is dispatcher transit time, meaning the process was dispatched exactly 3 times onto the CPU.",
+            B: "The formula double-counts IOBT; the 6 ms represents concurrent I/O overlap across 6 separate devices.",
+            C: "The Gantt chart omitted 6 ms of Ready Queue waiting; the process was dispatched exactly 6 times onto the CPU.",
+            D: "The process spent 6 ms in the Terminated state, and it was dispatched exactly 2 times onto the CPU."
+          }
+        },
+        {
+          number: 8,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Concurrent vs. non-concurrent I/O scheduling with context-switch overhead",
+          stem: "Three processes run under FCFS (tie-breaker: lower PID) with dispatch overhead delta = 1 unit and <BT1; IOBT; BT2> lifecycles: P1 (AT=0, <3; 6; 2>), P2 (AT=1, <2; 4; 3>), and P3 (AT=2, <4; 5; 1>). Compare Architecture (a) multiple independent I/O devices (concurrent I/O) against Architecture (b) a single shared FIFO I/O device (non-concurrent I/O). What is the exact analytical outcome?",
+          options: {
+            A: "Both architectures yield the identical Schedule Length L = 21, 0% CPU Idleness, and 6/21 (28.57%) CPU Overhead Activity because the CPU bursts completely mask the extra I/O serialization delays of P2 and P3.",
+            B: "Architecture (a) yields L = 21 with 0% CPU Idleness, whereas Architecture (b) stretches L to 26 with 19.23% CPU Idleness because P3 stalls the CPU waiting for I/O.",
+            C: "Architecture (a) yields L = 15 with 0% overhead, whereas Architecture (b) yields L = 21 with 28.57% overhead.",
+            D: "Architecture (b) achieves a shorter Schedule Length L = 19 than Architecture (a) because serialized I/O eliminates Ready Queue collisions."
+          }
+        },
+        {
+          number: 9,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Zero-duration I/O burst boundary behavior in non-preemptive scheduling",
+          stem: "Examine a multi-phase FCFS schedule with delta = 1 for P1 (AT=0, <4; 0; 3>) and P2 (AT=2, <2; 3; 2>). How does P1's zero-duration middle phase (IOBT = 0) alter execution compared to changing P1's middle phase to IOBT = 1?",
+          options: {
+            A: "With IOBT = 0, P1 does not relinquish the CPU at t = 5, total dispatcher loads drop from 4 to 3, and P2's Ready Queue Waiting Time increases from 4 to 6.",
+            B: "With IOBT = 0, P1 still relinquishes the CPU at t = 5 for a zero-time block, total dispatcher loads stay at 4, and P2's Waiting Time stays at 4.",
+            C: "With IOBT = 0, P1 finishes at t = 7 instead of t = 8, total dispatcher loads drop from 4 to 2, and P2's Waiting Time drops from 6 to 3.",
+            D: "Changing IOBT from 1 to 0 only reduces Schedule Length by 1 unit without affecting dispatch count or P2's Waiting Time."
+          }
+        },
+        {
+          number: 10,
+          format: "MCQ",
+          difficulty: "Challenging",
+          concept: "Schedule Length (L) vs. absolute elapsed time in CPU Idleness metrics",
+          stem: "Three processes P1(AT=5, BT=3), P2(AT=9, BT=2), and P3(AT=14, BT=4) execute under FCFS with delta = 0. Compare % CPU Idleness over the formal Schedule Length L = max(Ci) - min(Ai) versus over the total clock span [0, max(Ci)]. Which result and diagnosis are correct?",
+          options: {
+            A: "Over L = 13, idleness is 4/13 (30.77%); over [0, 18], idleness is 9/18 (50.00%). Including pre-arrival idle time [0, 5] introduces exogenous delay unrelated to scheduling policy and distorts algorithm comparison.",
+            B: "Over L = 18, idleness is 9/18 (50.00%); over [0, 13], idleness is 4/13 (30.77%). Pre-arrival time should always be charged to the scheduler's inefficiency.",
+            C: "Over L = 13, idleness is 5/13 (38.46%); over [0, 18], idleness is 9/18 (50.00%). Both metrics rank scheduling algorithms identically on any workload.",
+            D: "Over L = 9, idleness is 0% because Schedule Length excludes all internal idle intervals between processes."
+          }
+        },
+        {
+          number: 11,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Arrival-rate saturation, useful efficiency, and overhead capacity bounds",
+          stem: "A uniprocessor receives new processes at rate lambda processes per minute. Each process requires s seconds of useful CPU service and undergoes k dispatches, each costing delta seconds of overhead. What are the useful CPU efficiency, total busy utilization, and critical saturation rate lambda_max (in processes/min) beyond which the Ready Queue grows unboundedly?",
+          options: {
+            A: "Useful efficiency = (lambda * s) / 60; Total busy utilization = lambda * (s + k * delta) / 60; Critical rate lambda_max = 60 / (s + k * delta).",
+            B: "Useful efficiency = (lambda * s) / 60; Total busy utilization = (lambda * s) / (60 - k * delta); Critical rate lambda_max = 60 / s.",
+            C: "Useful efficiency = lambda * (s - k * delta) / 60; Total busy utilization = (lambda * s) / 60; Critical rate lambda_max = (60 - k * delta) / s.",
+            D: "Useful efficiency = 60 / (lambda * s); Total busy utilization = 60 / (lambda * (s + k * delta)); Critical rate lambda_max = (s + k * delta) / 60."
+          }
+        },
+        {
+          number: 12,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Trade-offs and divergence between CPU utilization and throughput",
+          stem: "Diagnose the structural conditions under which maximizing CPU utilization diverges from maximizing throughput (eta = n / L or jobs completed per observation interval). Which analyses are valid?",
+          options: {
+            A: "Running one long pure CPU-bound process ahead of three short I/O-bound processes maintains 100% CPU utilization initially while collapsing early job completion rate (prefix throughput).",
+            B: "Scheduling short I/O-bound processes first allows them to overlap their I/O bursts with the long CPU-bound process, reducing total Schedule Length L and raising overall throughput.",
+            C: "If only short I/O-bound processes exist in memory, completing them rapidly maximizes throughput over short intervals even though the CPU may sit idle whenever all of them block simultaneously.",
+            D: "CPU utilization and throughput are strictly proportional constants in every multiprogrammed system, so maximizing one automatically maximizes the other under all workloads."
+          }
+        },
+        {
+          number: 13,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Steady-state CPU/I/O overlap degradation under Round Robin vs. non-preemptive/priority policies",
+          stem: "Two processes P1 and P2 arrive almost simultaneously on a uniprocessor (delta = 0). Each alternates 10 ms CPU bursts with 90 ms parallel I/O bursts. Compare steady-state CPU utilization under FCFS, SRTF, Static Priority (distinct priorities), and Round Robin (TQ = 5 ms). Which analysis is exact?",
+          options: {
+            A: "FCFS, SRTF, and Static Priority each achieve 20/100 = 20.00% CPU utilization, whereas Round Robin (TQ = 5 ms) phase-locks into a 105 ms cycle (5 ms extra delay before I/O launch) yielding strictly lower utilization of 20/105 (19.05%).",
+            B: "Round Robin (TQ = 5 ms) achieves the highest utilization of 20/95 (21.05%) because interleaved execution overlaps both processes' I/O bursts earlier than FCFS.",
+            C: "All four algorithms achieve identical 20.00% CPU utilization because delta = 0 and total work per cycle is fixed at 20 ms CPU and 90 ms I/O.",
+            D: "FCFS achieves 20.00%, whereas SRTF and Round Robin both drop to 18.18% (20/110) due to repeated preemptions."
+          }
+        },
+        {
+          number: 14,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Cyclic Convoy Effect mechanics in FCFS",
+          stem: "Break down the two-phase cyclic mechanics of the Convoy Effect in an FCFS system containing one long CPU-bound process and four short I/O-bound processes. Which statements accurately trace the alternating utilization waves?",
+          options: {
+            A: "In Phase 1, while the long CPU-bound process occupies the CPU, all four I/O-bound processes finish prior I/O and pile up in the Ready Queue, leaving I/O devices completely idle.",
+            B: "In Phase 2, once the long CPU-bound process finally yields for I/O, the four short processes blaze through the CPU in rapid bursts and simultaneously queue on I/O, leaving the CPU idle until the long process returns.",
+            C: "The convoy effect depresses both I/O utilization (during Phase 1) and CPU utilization (during Phase 2) in repeating waves, rather than only inflating Waiting Time.",
+            D: "The convoy effect disappears permanently after the first cycle because the four short I/O-bound processes automatically desynchronize under FCFS."
+          }
+        },
+        {
+          number: 15,
+          format: "MCQ",
+          difficulty: "Challenging",
+          concept: "Distinguishing convoy delay from true starvation in FCFS",
+          stem: "A classroom diagram casually labels FCFS as causing \"starvation\" when a huge job delays many tiny jobs. Which statement rigorously differentiates convoy delay from starvation and identifies the exact condition required for FCFS to cause genuine starvation?",
+          options: {
+            A: "Convoy delay is a finite, bounded postponement; FCFS is starvation-free under finite bursts, and genuine starvation can occur only if the standard finite-burst assumption is violated (a preceding job enters an infinite CPU loop without yielding or terminating).",
+            B: "Convoy delay and starvation are identical whenever Waiting Time exceeds 10 times a process's own Burst Time.",
+            C: "FCFS causes genuine starvation whenever new short jobs keep arriving faster than the CPU can finish the Ready Queue.",
+            D: "FCFS causes starvation only when tie-breaking selects lower PIDs ahead of higher PIDs for simultaneous arrivals."
+          }
+        },
+        {
+          number: 16,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Comparative convoy/blocking behavior across FCFS, SJF, and Priority Scheduling",
+          stem: "Investigate the claim: \"Only FCFS suffers from the convoy effect, whereas Non-Preemptive SJF and Static Priority Scheduling are immune to it.\" Which counter-analyses are technically accurate?",
+          options: {
+            A: "Non-Preemptive SJF can suffer a single-instance initial blocking delay if a long job arrives slightly before short jobs and begins running before they enter the Ready Queue.",
+            B: "Unlike FCFS, Non-Preemptive SJF prevents a recurring cyclic convoy because once the long job yields or finishes, arriving short I/O-bound jobs are consistently scheduled ahead of long bursts.",
+            C: "Static Priority Scheduling can suffer recurring convoy-like blocking (and outright starvation) whenever a long CPU-bound process holds a strictly higher static priority than I/O-bound processes.",
+            D: "Preemptive SJF (SRTF) suffers a worse recurring cyclic convoy than FCFS whenever long CPU-bound jobs alternate with short I/O bursts."
+          }
+        },
+        {
+          number: 17,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Extremal permutation analysis and arrival-time perturbations in FCFS",
+          stem: "Four processes arrive at t = 0 with distinct CPU bursts b1 < b2 < b3 < b4 under FCFS. Which statement correctly identifies the extremal arrival-order permutations for average Turnaround Time and explains how staggered arrival times perturb scheduling optimality?",
+          options: {
+            A: "Descending burst order (b4, b3, b2, b1) maximizes average TAT and ascending order (b1, b2, b3, b4) minimizes it; with staggered arrivals, starting an earlier-arrived long job before later-arriving shorter jobs can reduce the maximum Waiting Time across the batch.",
+            B: "Ascending burst order maximizes average TAT and descending order minimizes it; staggered arrivals never change which permutation minimizes maximum Waiting Time.",
+            C: "All 24 arrival permutations yield the exact same average TAT at t = 0 because the sum of burst times is invariant.",
+            D: "Descending burst order minimizes both average TAT and maximum Waiting Time regardless of whether arrival times are zero or staggered."
+          }
+        },
+        {
+          number: 18,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Strict vs. non-strict preemption tie-breaking in SRTF",
+          stem: "Trace three processes under SRTF (lower PID tie-breaker, delta = 0): P1(AT=0, BT=6), P2(AT=2, BT=4), and P3(AT=3, BT=3). Compare (a) strict preemption (BT_new < RBT_running) against (b) non-strict preemption (BT_new <= RBT_running). What is the exact analytical comparison?",
+          options: {
+            A: "Both rules produce the exact same total Waiting Time (10) and average TAT (23/3), but non-strict preemption doubles the number of process switches from 2 to 4, adding unnecessary overhead with zero latency benefit.",
+            B: "Non-strict preemption reduces average Waiting Time from 10/3 to 8/3 at the cost of 1 extra process switch.",
+            C: "Strict preemption triggers 3 process switches and average TAT of 8.0, whereas non-strict preemption triggers 2 process switches and average TAT of 23/3.",
+            D: "Strict preemption causes P1 to be preempted at t = 2 by P2 and again at t = 3 by P3, yielding identical Gantt charts to non-strict preemption."
+          }
+        },
+        {
+          number: 19,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Piecewise parametric and inverse analysis of SRTF schedules",
+          stem: "Four processes run on a uniprocessor under preemptive SRTF (tie-breaker: lower PID, delta = 0): P1(AT=0, BT=7), P2(AT=2, BT=3), P3(AT=4, BT=2), and P4(AT=5, BT=Z) with Z > 0. Express total Waiting Time as a piecewise function of Z and determine the exact value(s) of Z yielding an average Waiting Time of 2.75 ms.",
+          options: {
+            A: "Total WT is (6 + 2Z) for 0 < Z < 2, (8 + Z) for 2 <= Z < 5, and 13 for Z >= 5; the unique solution for average WT = 2.75 ms (total WT = 11) is Z = 3 ms.",
+            B: "Total WT is (6 + 2Z) for 0 < Z < 3 and (9 + Z) for Z >= 3; there are two valid solutions, Z = 2.5 ms and Z = 2 ms.",
+            C: "Total WT is (5 + 3Z) for 0 < Z < 2, (7 + Z) for 2 <= Z < 5, and 12 for Z >= 5; the unique solution is Z = 4 ms.",
+            D: "Total WT is constant at 11 ms for all Z >= 5, so any Z >= 5 achieves an average Waiting Time of 2.75 ms."
+          }
+        },
+        {
+          number: 20,
+          format: "MCQ",
+          difficulty: "Challenging",
+          concept: "Equivalence boundary between SRTF and non-preemptive SJF",
+          stem: "Consider n processes arriving at 0 = A1 < A2 < ... < An with burst times B1, B2, ..., Bn. What is the exact necessary and sufficient condition under which preemptive SRTF performs zero preemptions and produces a schedule identical to Non-Preemptive SJF?",
+          options: {
+            A: "At every arrival instant Ak (k >= 2), the newly arrived burst time satisfies Bk >= RBT(Pr, Ak), where RBT(Pr, Ak) is the remaining burst time of the currently running process Pr at time Ak.",
+            B: "The burst times must be strictly increasing in arrival order: B1 < B2 < ... < Bn.",
+            C: "Every inter-arrival gap must exceed the previous process's total burst time: Ak - A(k-1) >= B(k-1).",
+            D: "The sum of all burst times must be less than An."
+          }
+        },
+        {
+          number: 21,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Work-conserving vs. non-work-conserving optimality anomaly in Non-Preemptive SJF",
+          stem: "Three processes P1(AT=0, BT=10), P2(AT=1, BT=2), and P3(AT=2, BT=1) execute on a non-preemptive uniprocessor (delta = 0). Compare standard work-conserving Non-Preemptive SJF against a future-knowledge policy that deliberately idles the CPU during [0, 1]. Which numerical comparison and explanation are correct?",
+          options: {
+            A: "Work-conserving SJF yields average TAT = 31/3 (10.33), whereas idling during [0, 1] drops average TAT to 18/3 (6.00) because delaying P1 by 4 units saves P2 and P3 a combined 17 units of turnaround time.",
+            B: "Work-conserving SJF yields average TAT = 18/3 (6.00), whereas idling during [0, 1] worsens average TAT to 21/3 (7.00) because idle CPU time can never reduce average Turnaround Time.",
+            C: "Work-conserving SJF yields average TAT = 28/3 (9.33), whereas idling during [0, 1] drops average TAT to 20/3 (6.67) by eliminating P3's waiting time only.",
+            D: "Both policies produce identical average TAT = 31/3 because Non-Preemptive SJF is universally optimal among all non-preemptive schedules."
+          }
+        },
+        {
+          number: 22,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Breakdown of SRTF optimality under non-zero dispatch overhead (delta > 0)",
+          stem: "SRTF minimizes average Waiting Time when context-switch overhead delta = 0. Consider P1(AT=0, BT=6), P2(AT=2, BT=3), and P3(AT=3, BT=4), where each process switch incurs overhead delta > 0 (no initial overhead at t = 0). At what exact threshold value of delta do Non-Preemptive SJF and SRTF tie in average Turnaround Time, and which wins above that threshold?",
+          options: {
+            A: "Sum TAT is (23 + 3*delta) for SJF versus (22 + 6*delta) for SRTF; they tie at delta = 1/3, and for all delta > 1/3 Non-Preemptive SJF achieves strictly lower average TAT and Waiting Time than SRTF.",
+            B: "Sum TAT is (23 + 2*delta) for SJF versus (22 + 4*delta) for SRTF; they tie at delta = 1/2, and SRTF still beats SJF for all delta < 2.",
+            C: "SRTF remains strictly optimal in average Turnaround Time for every positive value of delta because preemption always shortens P2's completion time.",
+            D: "SJF beats SRTF for all delta > 0 because even an arbitrarily tiny overhead delta > 0 outweighs the 1-unit gain of preempting P1."
+          }
+        },
+        {
+          number: 23,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Batch throughput invariance vs. prefix throughput maximization in SJF",
+          stem: "Critically evaluate the claim: \"For a fixed batch of n pure CPU-bound processes with known runtimes r1, ..., rn all arriving at t = 0 (delta = 0), SJF uniquely achieves maximum throughput.\" Under what exact definition of throughput is this claim false versus true?",
+          options: {
+            A: "False for complete-batch throughput (n / sum(ri)), which is identical across every non-idling schedule; true for intermediate prefix throughput over any observation window T < sum(ri), where SJF maximizes the count of completed jobs by time T.",
+            B: "True for complete-batch throughput because SJF minimizes Schedule Length L; false for prefix throughput because FCFS completes early arrivals faster.",
+            C: "True under both definitions because minimizing average Waiting Time mathematically reduces the total Schedule Length L.",
+            D: "False under both definitions because Round Robin completes more processes before T < sum(ri) than SJF."
+          }
+        },
+        {
+          number: 24,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Consistency and boundary-violation analysis in ordered SJF metrics",
+          stem: "Five processes arrive at t = 0 with CPU bursts 12, 8, 5, 2, and x under SJF. A problem constrains 5 < x < 8 and specifies that average Completion Time equals 14.3 units. Solve the algebraic equation implied by 5 < x < 8 and diagnose the inconsistency.",
+          options: {
+            A: "Solving (58 + 3x) / 5 = 14.3 yields x = 4.5, which violates the stated constraint 5 < x < 8; at x = 4.5 SJF would schedule x before 5, changing the sum formula so the constraint and target cannot simultaneously hold.",
+            B: "Solving (58 + 3x) / 5 = 14.3 yields x = 6.5, which satisfies 5 < x < 8 with no inconsistency.",
+            C: "Solving (53 + 4x) / 5 = 14.3 yields x = 4.625, which satisfies 5 < x < 8 because SJF ignores burst ordering when arrival times are equal.",
+            D: "Solving (60 + 2x) / 5 = 14.3 yields x = 5.75, proving the problem is consistent only if ties favor larger PIDs."
+          }
+        },
+        {
+          number: 25,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Necessary traffic-intensity conditions for indefinite starvation in SRTF",
+          stem: "A long process PL (remaining burst B, arrived at t = 0) waits in a preemptive SRTF scheduler bombarded by an infinite periodic stream of shorter jobs, each having burst b < B and arriving every T time units. Under what exact relationship between b and T does PL experience indefinite starvation, and can indefinite starvation happen if traffic intensity rho = b / T < 1?",
+          options: {
+            A: "Indefinite starvation occurs if and only if b >= T (rho >= 1); if rho = b / T < 1, each period leaves (T - b) > 0 spare CPU time during which PL makes strictly positive progress and must eventually finish.",
+            B: "Indefinite starvation occurs whenever b < B regardless of T, even when rho = b / T < 1, because every arriving job preempts PL back to its original burst B.",
+            C: "Indefinite starvation occurs if and only if b > T / 2 (rho > 0.5), because context switching consumes the remaining half of each period even when delta = 0.",
+            D: "Indefinite starvation is impossible even for b >= T because SRTF automatically promotes PL once its waiting time exceeds B."
+          }
+        },
+        {
+          number: 26,
+          format: "MSQ",
+          difficulty: "Challenging",
+          concept: "Static vs. dynamic CPU burst prediction mechanisms",
+          stem: "Differentiate static CPU burst prediction (using process size or static category such as OS, interactive, foreground, background) from dynamic exponential averaging. Which scenarios expose systematic failures of static prediction that dynamic prediction corrects?",
+          options: {
+            A: "An interactive text editor (classified statically as short-burst) launches a heavy background indexing or compilation pass, causing long CPU bursts that static classification fails to anticipate.",
+            B: "A large executable binary (classified statically as long-burst due to file size) spends nearly all its runtime blocked on network sockets with tiny CPU bursts.",
+            C: "Dynamic exponential averaging incorporates each newly completed actual burst tn into tau_(n+1) = alpha * tn + (1 - alpha) * tau_n, continuously tracking phase transitions at runtime.",
+            D: "Static prediction always outperforms dynamic prediction during workload phase shifts because process memory size changes proportionally with every CPU burst."
+          }
+        },
+        {
+          number: 27,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Recurrence structure and smoothing-factor (alpha) sensitivity in exponential averaging",
+          stem: "Expanding tau_(n+1) = alpha * tn + (1 - alpha) * tau_n yields weighted historical terms plus (1 - alpha)^n * tau_1. Which analytical behaviors accurately characterize alpha = 0, alpha = 1, and alpha = 0.5?",
+          options: {
+            A: "At alpha = 0, tau_(n+1) = tau_1 forever; the predictor is completely immune to single anomalous spikes but completely incapable of adapting to permanent workload shifts.",
+            B: "At alpha = 1, tau_(n+1) = tn; the predictor adapts to a permanent regime shift in a single burst but overreacts maximally to any isolated CPU spike.",
+            C: "At alpha = 0.5, historical bursts receive geometrically decaying weights (0.5, 0.25, 0.125, ...), balancing noise filtering against shift responsiveness.",
+            D: "At alpha = 0.5, all past bursts t1 through tn receive strictly equal arithmetic weight 1/n."
+          }
+        },
+        {
+          number: 28,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Error-lag vs. noise-variance analysis in dynamic burst prediction",
+          stem: "A process produces actual CPU bursts t1=6, t2=4, t3=6, t4=4, t5=16, t6=16 with initial guess tau_1 = 10. Compute tau_7 and absolute error |t6 - tau_6| for alpha = 0.2 versus alpha = 0.8, and identify the correct trade-off diagnosis.",
+          options: {
+            A: "For alpha = 0.2: |t6 - tau_6| = 7.21 and tau_7 = 10.23 (low oscillation noise on t1..t4, high adaptation lag on the shift to 16); for alpha = 0.8: |t6 - tau_6| = 2.33 and tau_7 = 15.53 (higher oscillation noise on t1..t4, rapid shift adaptation).",
+            B: "For alpha = 0.2: |t6 - tau_6| = 2.33 and tau_7 = 15.53; for alpha = 0.8: |t6 - tau_6| = 7.21 and tau_7 = 10.23.",
+            C: "For alpha = 0.2: |t6 - tau_6| = 5.00 and tau_7 = 12.00; for alpha = 0.8: |t6 - tau_6| = 0.00 and tau_7 = 16.00.",
+            D: "Both alpha = 0.2 and alpha = 0.8 converge to tau_7 = 13.00 because the average of all six bursts is unchanged by alpha."
+          }
+        },
+        {
+          number: 29,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Scheduling inversions caused by exponential-averaging prediction error",
+          stem: "Two processes A and B share alpha = 0.5 and initial guess tau_1 = 8 under predicted-SJF. Process A had past bursts t_(A,1)=12, t_(A,2)=12 and actual next burst t_(A,3)=2; Process B had t_(B,1)=4, t_(B,2)=4 and actual next burst t_(B,3)=10. Both become ready simultaneously for their 3rd burst. What scheduling inversion occurs and how does it degrade average Waiting Time relative to oracle SJF?",
+          options: {
+            A: "Predicted bursts are tau_(A,3) = 11 and tau_(B,3) = 5, so predicted-SJF runs B before A; actual average Waiting Time increases from 1.0 (oracle SJF: A then B) to 5.0 (predicted-SJF: B then A).",
+            B: "Predicted bursts are tau_(A,3) = 10 and tau_(B,3) = 6, so predicted-SJF runs A before B; average Waiting Time equals oracle SJF at 1.0.",
+            C: "Predicted bursts are tau_(A,3) = 12 and tau_(B,3) = 4, causing average Waiting Time to increase from 2.0 to 10.0.",
+            D: "Predicted bursts are identical at tau = 8, so tie-breaking runs A first and avoids any scheduling inversion."
+          }
+        },
+        {
+          number: 30,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Initial-guess (tau_1) decay rate and cold-start bias in burst prediction",
+          stem: "Given the initial-guess weight (1 - alpha)^n in exponential averaging, what is the minimum number of completed bursts n required for tau_1's weight to drop strictly below 5% (0.05) for alpha = 0.25 versus alpha = 0.5, and how does a large default tau_1 affect newly created short interactive processes?",
+          options: {
+            A: "n = 11 bursts for alpha = 0.25 and n = 5 bursts for alpha = 0.5; a large default tau_1 imposes a cold-start penalty, placing new short interactive processes behind older processes whose predicted bursts have already decayed downward.",
+            B: "n = 10 bursts for alpha = 0.25 and n = 4 bursts for alpha = 0.5; a large default tau_1 favors new interactive processes by giving them immediate CPU access.",
+            C: "n = 15 bursts for alpha = 0.25 and n = 8 bursts for alpha = 0.5; tau_1 has no effect after the very first burst completes.",
+            D: "n = 5 bursts for alpha = 0.25 and n = 11 bursts for alpha = 0.5; larger alpha makes the initial guess persist longer."
+          }
+        },
+        {
+          number: 31,
+          format: "MSQ",
+          difficulty: "Challenging",
+          concept: "Mathematical decomposition of HRRN aging and short-job preference",
+          stem: "Decompose the Highest Response Ratio Next (HRRN) formula RR = (WT + BT) / BT = 1 + (WT / BT). Which analytical interpretations accurately explain its hybrid behavior?",
+          options: {
+            A: "When Ready Queue waiting times are small relative to burst times, smaller BT magnifies the WT / BT term, favoring shorter jobs much like SJF.",
+            B: "Because WT increases linearly while a process waits, a long job's ratio 1 + (WT / BT) grows unboundedly and eventually surpasses any newly arrived short job (whose initial RR = 1), eliminating starvation.",
+            C: "A process with WT = 0 always has RR = 1 regardless of its burst time, meaning newly arriving jobs do not immediately outrank older waiting jobs unless ties occur.",
+            D: "Because BT appears in the denominator, HRRN strictly prefers longer burst times over shorter burst times when two processes have equal positive waiting time."
+          }
+        },
+        {
+          number: 32,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Comparative execution trace and metric divergence between SJF and HRRN",
+          stem: "Trace five processes—P1(AT=0, BT=3), P2(AT=1, BT=7), P3(AT=3, BT=2), P4(AT=5, BT=5), and P5(AT=6, BT=2)—under Non-Preemptive SJF versus HRRN (tie-breaker: lower PID, delta = 0). At what exact clock time do the schedules first diverge, and how do Maximum Waiting Time and Average Turnaround Time shift?",
+          options: {
+            A: "They diverge at t = 3 (HRRN selects P2 with RR = 9/7 over P3 with RR = 1); HRRN lowers Maximum Waiting Time from 11 to 9 while increasing Average Turnaround Time from 6.8 to 8.6.",
+            B: "They diverge at t = 5 (HRRN selects P2 over P4); HRRN lowers both Maximum Waiting Time (11 to 8) and Average Turnaround Time (6.8 to 6.2).",
+            C: "They diverge at t = 10 (HRRN selects P2 over P5); Maximum Waiting Time stays 11 and Average Turnaround Time shifts from 6.8 to 7.4.",
+            D: "Both algorithms produce the identical execution order P1, P3, P4, P5, P2 because all waiting times remain too small to alter burst-time ordering."
+          }
+        },
+        {
+          number: 33,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Convergence dynamics and tail context-switch explosion in LRTF",
+          stem: "Examine preemptive Longest Remaining Time First (LRTF, tie-breaker: lower PID, delta = 0) on n processes arriving at t = 0 with distinct integer burst times b1 < b2 < ... < bn. At what exact clock time do all n processes first equalize to remaining burst time b1, and what happens in the final n * b1 time units?",
+          options: {
+            A: "They equalize at t = sum(bi) - n * b1; thereafter LRTF cycles through all n processes in 1-unit slices like Round Robin (TQ = 1), causing a dense burst of context switches and completing all n processes within n - 1 time units of each other.",
+            B: "They equalize at t = bn - b1; thereafter the longest process runs uninterrupted until completion with zero additional context switches.",
+            C: "They equalize at t = sum(bi) / n; thereafter processes complete strictly in ascending order of their original burst times with n - 1 total switches.",
+            D: "Processes never equalize in remaining burst time under LRTF because lower-PID tie-breaking keeps running P1 continuously until it finishes."
+          }
+        },
+        {
+          number: 34,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Structural comparison of HRRN vs. LRTF",
+          stem: "Compare HRRN and LRTF across preemption, long-job handling, burst-estimate dependence, and Response Time. Which comparative statements are accurate?",
+          options: {
+            A: "HRRN prevents starvation of long jobs non-preemptively via aging in its response ratio, incurring zero mid-burst preemptions.",
+            B: "LRTF aggressively favors long jobs via continuous preemption, penalizing short jobs even when they arrive early and degrading average Turnaround Time and Response Time.",
+            C: "Both HRRN and LRTF depend on a priori knowledge (or dynamic prediction) of CPU burst times, limiting direct implementation without burst estimation.",
+            D: "LRTF achieves lower average Response Time than HRRN for short interactive processes because it always schedules the shortest remaining job first."
+          }
+        },
+        {
+          number: 35,
+          format: "MSQ",
+          difficulty: "Expert",
+          concept: "Parametric phase-space analysis of dynamic priority rates (alpha, beta)",
+          stem: "In a preemptive dynamic-priority system, arriving processes start at priority 0. Ready Queue priority changes at rate alpha; Running priority changes at rate beta (higher value = higher priority). Beyond beta > alpha > 0 (FCFS) and alpha < beta < 0 (LCFS), which analyses of the four additional regimes are correct?",
+          options: {
+            A: "For 0 < beta < alpha, waiting processes gain priority faster than the running process and periodically overtake it, inducing Round-Robin-like time sharing among active processes while newcomers start lowest at 0.",
+            B: "For beta < 0 < alpha, the running process loses priority while ready processes gain priority, creating rapid alternating sharing among existing processes while newcomers start at 0 (above long-running negative-priority processes).",
+            C: "For beta < alpha < 0, new arrivals start at 0 (strictly highest, causing LCFS preemption by newcomers), while among existing processes the running process decays faster than waiting ones so waiting jobs overtake it.",
+            D: "For alpha = beta > 0, the priority gap between any two arrived processes stays constant (proportional to arrival-time difference), so older processes always outrank newer ones, reducing strictly to FCFS."
+          }
+        },
+        {
+          number: 36,
+          format: "MCQ",
+          difficulty: "Challenging",
+          concept: "Preemptive vs. non-preemptive priority blocking analysis",
+          stem: "Four processes have priorities (higher number = higher priority): P1(AT=0, BT=8, Prio=2), P2(AT=1, BT=3, Prio=5), P3(AT=2, BT=4, Prio=4), and P4(AT=4, BT=2, Prio=6). Comparing Non-Preemptive versus Preemptive Priority Scheduling (delta = 0), what is the exact priority-blocking interval in the non-preemptive trace and the completion order in the preemptive trace?",
+          options: {
+            A: "Non-preemptive priority blocking occurs continuously over [1, 8] (duration 7 units) while P1 delays higher-priority ready processes; preemptive completion order is P2 (at 4), P4 (at 6), P3 (at 10), P1 (at 17).",
+            B: "Non-preemptive priority blocking occurs only over [4, 8] (duration 4 units); preemptive completion order is P4 (at 6), P2 (at 7), P3 (at 11), P1 (at 17).",
+            C: "Non-preemptive priority blocking occurs over [1, 4] (duration 3 units); preemptive completion order is P1 (at 8), P4 (at 10), P2 (at 13), P3 (at 17).",
+            D: "No priority blocking occurs because P1 arrived first at t = 0 and therefore holds the highest effective priority until t = 8."
+          }
+        },
+        {
+          number: 37,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Periodic preemptive priority (Rate-Monotonic) scheduling and utilization overload",
+          stem: "Three periodic tasks T1(P=4, C=1), T2(P=6, C=2), and T3(P=15, C=5) run under preemptive priority scheduling with priority = 1 / Period, all first arriving at t = 0. What is the Completion Time of T3's first instance, and what happens to T3 if C1 increases from 1 ms to 2 ms?",
+          options: {
+            A: "Originally CT(T3) = 12 ms (total utilization U = 91.67% <= 100%, meeting its 15 ms deadline); when C1 = 2 ms, U rises to 7/6 (116.67% > 100%) and T3 receives only 2 ms of CPU by t = 15 ms, missing its deadline.",
+            B: "Originally CT(T3) = 14 ms (U = 91.67%); when C1 = 2 ms, CT(T3) shifts to 15 ms and barely meets its deadline.",
+            C: "Originally CT(T3) = 10 ms (U = 75.00%); when C1 = 2 ms, U = 100% and T3 finishes exactly at t = 15 ms.",
+            D: "Originally T3 already misses its deadline at t = 15 ms because 91.67% exceeds the Liu-Layland sufficient bound of 77.98%."
+          }
+        },
+        {
+          number: 38,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Quantitative aging dynamics and starvation thresholds under periodic load",
+          stem: "A preemptive priority scheduler (higher integer = higher priority; tie-breaker: older process) applies linear aging (+1 priority per K ms of waiting in RQ). Background process PB arrives at t = 0 (initial Prio = 2, BT = 5 ms). Foreground jobs arrive periodically every 3 ms (t = 0, 3, 6, 9, ...) with initial Prio = 10 and BT = 2 ms. When does PB first gain the CPU and complete for K = 5 ms versus K = 50 ms, and why?",
+          options: {
+            A: "In BOTH cases (K = 5 ms and K = 50 ms), PB first gains the CPU at t = 2 ms and completes at t = 15 ms; because foreground jobs consume only 2/3 (66.7%) of the CPU, a 1 ms gap every 3 ms allows PB to progress without starving unless foreground load reaches 100%.",
+            B: "For K = 5 ms, PB first runs at t = 40 ms after aging to priority 10; for K = 50 ms, PB starves indefinitely because foreground jobs continuously preempt it.",
+            C: "For K = 5 ms, PB first runs at t = 2 ms and completes at t = 15 ms; for K = 50 ms, PB first runs at t = 2 ms but starves after t = 3 ms because its priority never reaches 10.",
+            D: "In both cases PB first gains the CPU at t = 0 ms via older-process tie-breaking and finishes uninterrupted at t = 5 ms."
+          }
+        },
+        {
+          number: 39,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Unifying scheduling algorithms as static/dynamic priority functions",
+          stem: "Investigate how classical CPU scheduling algorithms map onto Priority Scheduling. Which formal equivalences are mathematically valid?",
+          options: {
+            A: "FCFS is a non-preemptive static priority scheduler whose priority key is inversely related to arrival time (e.g., Priority = -AT).",
+            B: "Non-Preemptive SJF is a non-preemptive priority scheduler with Priority = -BT (or 1 / BT), while SRTF is its preemptive counterpart with dynamic Priority = -RBT.",
+            C: "A dynamic priority scheduler where all jobs arrive at t = 0 with priority 0, priority increases proportionally to accumulated waiting time, and priorities are re-evaluated every T units emulates Round Robin with time quantum T.",
+            D: "Round Robin with finite quantum T is a static priority scheduler with Priority = -PID because process priorities never change between quanta."
+          }
+        },
+        {
+          number: 40,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Decay-usage dynamic priority feedback loops",
+          stem: "A traditional UNIX-style scheduler (lower numerical value = higher priority) updates priority every second via Priority = floor(recent_CPU / 2) + 60, where recent_CPU halves each second while a process is not running. Process A (CPU-bound, accumulates 60 ticks/s while running) and Process B (I/O-bound, uses 10 ticks then blocks) both start with recent_CPU = 0. Which analysis correctly explains the self-regulating feedback loop?",
+          options: {
+            A: "Running rapidly increases A's recent_CPU and numerical priority value (lowering its effective priority) relative to B, favoring interactive B; while A waits, halving recent_CPU pulls A's numerical priority back down toward base 60, preventing permanent starvation of A.",
+            B: "Running lowers A's numerical priority value toward 0, allowing CPU-bound A to permanently starve I/O-bound B after the first recalculation interval.",
+            C: "Because both processes share the fixed base constant 60, their effective priorities remain permanently equal regardless of CPU ticks accumulated.",
+            D: "Halving recent_CPU while blocked causes B's numerical priority to climb above 90, systematically favoring CPU-bound A over I/O-bound B."
+          }
+        },
+        {
+          number: 41,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Simultaneous arrival vs. quantum-expiry tie-breaking in Round Robin",
+          stem: "Trace P1(AT=0, BT=4), P2(AT=2, BT=3), and P3(AT=4, BT=2) under Round Robin (TQ = 2, delta = 0). Compare Rule 1 (new arrival at time t enqueued BEFORE the process preempted at time t) versus Rule 2 (preempted process at time t re-enqueued BEFORE the new arrival). What is the exact divergence?",
+          options: {
+            A: "Total Schedule Length remains L = 9 under both rules, but Rule 2 reduces P1's Completion Time from 6 to 4 (lowering average TAT from 17/3 to 5.0) while P2 (CT=9) and P3 (CT=8) remain unchanged.",
+            B: "Rule 1 yields L = 9 and average TAT = 5.0, whereas Rule 2 stretches L to 11 and raises average TAT to 19/3.",
+            C: "Both rules produce identical Completion Times (P1=6, P2=9, P3=8) because P1 and P2 swap positions symmetrically in the Ready Queue.",
+            D: "Rule 2 lowers P3's Completion Time from 8 to 6 while increasing P1's Completion Time from 6 to 9."
+          }
+        },
+        {
+          number: 42,
+          format: "MSQ",
+          difficulty: "Challenging",
+          concept: "Limiting-regime analysis of Round Robin time quantum (TQ)",
+          stem: "Analyse Round Robin performance across two limiting time-quantum regimes when dispatch overhead delta > 0: Regime (a) TQ << delta and Regime (b) TQ >= max(BT_i). Which characterizations are correct?",
+          options: {
+            A: "In Regime (a) (TQ << delta), useful CPU efficiency TQ / (TQ + delta) approaches 0 because context-switch overhead consumes nearly all processor time.",
+            B: "In Regime (a), excessive switching overhead degrades both Turnaround Time and effective Response Time despite tiny theoretical slices.",
+            C: "In Regime (b) (TQ >= max(BT_i)), no timer preemptions occur, so Round Robin degenerates strictly into non-preemptive FCFS with minimal switching overhead and poorer interactivity.",
+            D: "In Regime (b), Round Robin degenerates into Shortest Job First (SJF) because every process completes within its first quantum."
+          }
+        },
+        {
+          number: 43,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Analytical latency bounds and dynamic process-count shifts in Round Robin",
+          stem: "For n CPU-bound processes with large burst times arriving at t = 0+ under Round Robin with dispatch overhead s and time quantum q, the exact recurrence guaranteeing resumption after time t is q = (t - n*s) / (n - 1). Which analytical deductions hold?",
+          options: {
+            A: "If the target latency satisfies t <= n*s, no positive quantum q exists because the n dispatch overheads alone consume at least t seconds, leaving zero or negative execution time.",
+            B: "If q < (t - n*s) / (n - 1), each process returns to the CPU strictly earlier than t seconds (potentially executing more than once within window t); if q > (t - n*s) / (n - 1), each process waits strictly longer than t seconds.",
+            C: "If k of the n processes terminate immediately after their first quantum (with n - k > 1), the maximum feasible quantum preserving latency t expands to q' = (t - (n - k)*s) / (n - k - 1).",
+            D: "Increasing s while holding n and t fixed allows a larger time quantum q because overhead replaces waiting time."
+          }
+        },
+        {
+          number: 44,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Multi-request Round Robin Response Time and I/O-to-cycle ratio analysis",
+          stem: "Eight identical processes P1..P8 arrive at t = 0 in a Round Robin system (TQ = 15 ms, delta = 1 ms). Each process submits sequential requests requiring 15 ms CPU followed by 20 ms concurrent I/O before submitting the next request. Using the admission-to-result Response Time definition, compute RT for (i) P1's 1st request, (ii) P8's 1st request, and (iii) P1's 2nd request, and analyse raising I/O from 20 ms to 150 ms.",
+          options: {
+            A: "(i) 16 ms, (ii) 128 ms, (iii) 108 ms; raising I/O to 150 ms causes P1's 2nd request to arrive at t = 166 ms after P8 finished at t = 128 ms, introducing 38 ms of CPU idleness and eliminating Ready Queue queuing delay so subsequent RT drops to 16 ms.",
+            B: "(i) 15 ms, (ii) 120 ms, (iii) 120 ms; raising I/O to 150 ms increases subsequent Response Time to 166 ms due to longer Ready Queue congestion.",
+            C: "(i) 16 ms, (ii) 128 ms, (iii) 128 ms; raising I/O to 150 ms keeps CPU utilization at 100% with zero idle intervals.",
+            D: "(i) 36 ms, (ii) 148 ms, (iii) 108 ms; raising I/O to 150 ms forces every process to incur two quanta per request."
+          }
+        },
+        {
+          number: 45,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Single-process Round Robin preemption overhead and dispatcher optimization",
+          stem: "A single process with BT = 10 ms runs alone under Round Robin (TQ = 2 ms, full context-switch overhead delta = 0.5 ms, mode-switch check overhead epsilon = 0.05 ms). Excluding initial dispatch at t = 0 (so 4 timer expirations occur), compare Completion Time and useful CPU efficiency for (a) a naive dispatcher performing full PCB save/restore vs. (b) an optimized dispatcher that checks for an empty Ready Queue and immediately resumes the process.",
+          options: {
+            A: "Naive dispatcher: CT = 12.0 ms (efficiency 83.33%); optimized dispatcher: CT = 10.2 ms (efficiency 98.04%).",
+            B: "Naive dispatcher: CT = 12.5 ms (efficiency 80.00%); optimized dispatcher: CT = 10.0 ms (efficiency 100.00%) because timer interrupts are completely disabled for single-process systems.",
+            C: "Naive dispatcher: CT = 15.0 ms (efficiency 66.67%); optimized dispatcher: CT = 10.5 ms (efficiency 95.24%).",
+            D: "Both dispatchers yield CT = 10.0 ms (efficiency 100%) because a single process can never trigger a timer interrupt in Round Robin."
+          }
+        },
+        {
+          number: 46,
+          format: "MCQ",
+          difficulty: "Expert",
+          concept: "Quantum-induced I/O-bound delay and SRTF vs. RR overlap analysis",
+          stem: "Two processes arrive at t = 0 (P1 just before P2, delta = 0). P1 requires 4 repeating cycles of (3 units CPU, 4 units I/O), completing after its 4th I/O. P2 requires 16 units of pure CPU and zero I/O. Compare (a) SRTF, (b) RR with TQ = 4, and (c) RR with TQ = 6. Which Completion Times and diagnosis are exact?",
+          options: {
+            A: "Both SRTF and RR (TQ = 4) yield CT(P1) = 28, CT(P2) = 28; RR (TQ = 6) yields CT(P1) = 32, CT(P2) = 25 because P2's 6-unit quantum exceeds P1's 4-unit I/O burst, forcing P1 to wait 2 extra units after returning from I/O on two cycles.",
+            B: "SRTF yields CT(P1) = 28, CT(P2) = 28; RR (TQ = 4) yields CT(P1) = 30, CT(P2) = 26; RR (TQ = 6) yields CT(P1) = 28, CT(P2) = 28.",
+            C: "Enlarging TQ from 4 to 6 cannot delay P1 because P1's own CPU burst (3 units) is strictly smaller than both 4 and 6, so CT(P1) stays 28 across all three cases.",
+            D: "RR (TQ = 6) improves both processes simultaneously, giving CT(P1) = 26 and CT(P2) = 25."
+          }
+        },
+        {
+          number: 47,
+          format: "MSQ",
+          difficulty: "Challenging",
+          concept: "Structural differentiation between MLQ and MLFQ architectures",
+          stem: "Differentiate Multilevel Queue (MLQ) scheduling from Multilevel Feedback Queue (MLFQ) scheduling along structural assignment, behavioral transitions, and starvation mechanics. Which distinctions are correct?",
+          options: {
+            A: "MLQ permanently binds each process to a static queue based on fixed class attributes (e.g., system, interactive, batch), whereas MLFQ dynamically migrates processes across queues based on observed runtime CPU usage.",
+            B: "If an interactive process shifts into heavy CPU-bound batch work mid-execution, MLQ leaves it in the high-priority tier (degrading true interactive jobs), whereas MLFQ automatically demotes it downward.",
+            C: "Strict fixed-priority MLQ starves lower queues whenever higher-priority queues remain non-empty, unless inter-queue CPU time-slicing or aging/promotion is introduced.",
+            D: "MLFQ prohibits different queues from using different time quanta, whereas MLQ requires every queue to use Round Robin with the same quantum."
+          }
+        },
+        {
+          number: 48,
+          format: "MCQ",
+          difficulty: "Very Difficult",
+          concept: "Linear vs. geometric time-quantum scaling in MLFQ",
+          stem: "A pure CPU-bound process requiring 110 s of burst time enters Queue 0 (0-indexed) of an MLFQ with no higher-priority arrivals. Compare (a) linear scaling TQ_k = 5 + 8k against (b) geometric scaling TQ_k = 5 * 2^k. What are the exact timer interruption counts and termination queues (0-indexed), and what trade-off does geometric scaling introduce?",
+          options: {
+            A: "Linear scaling: 5 interruptions, terminates in Queue 5; Geometric scaling: 4 interruptions, terminates in Queue 4. Geometric scaling reduces preemption overhead for long jobs at the cost of coarser, longer execution slices in lower tiers.",
+            B: "Linear scaling: 4 interruptions, terminates in Queue 4; Geometric scaling: 5 interruptions, terminates in Queue 5. Linear scaling always minimizes preemption overhead.",
+            C: "Linear scaling: 6 interruptions, terminates in Queue 6; Geometric scaling: 3 interruptions, terminates in Queue 3.",
+            D: "Both scaling policies incur exactly 5 interruptions and terminate in Queue 5 because their Queue 0 quantum is identical (5 s)."
+          }
+        },
+        {
+          number: 49,
+          format: "MSQ",
+          difficulty: "Very Difficult",
+          concept: "Scheduler gaming vulnerability and accounting flaws in MLFQ",
+          stem: "Examine an MLFQ with two rules: (1) a process is demoted only if it uses its entire time quantum in one continuous run, and (2) yielding voluntarily for I/O before quantum expiry preserves the process's current queue and grants a fresh quantum upon return. Which analyses accurately diagnose the resulting gaming exploit and cascading impacts?",
+          options: {
+            A: "A malicious CPU-bound process can issue a trivial I/O call after consuming 99% of its quantum, resetting its allotment and staying permanently in Queue 0.",
+            B: "Legitimate interactive processes in Queue 0 suffer severe Response Time degradation because they must compete with the gaming CPU hog at the highest priority.",
+            C: "Processes in lower-priority queues experience prolonged starvation because Queue 0 rarely empties while the gaming process repeatedly refreshes its top-tier residency.",
+            D: "Tracking cumulative CPU usage per priority level (rather than resetting on every voluntary yield) fails to stop this exploit because I/O calls bypass CPU accounting entirely."
+          }
+        },
+        {
+          number: 50,
+          format: "MSQ",
+          difficulty: "Expert",
+          concept: "Multi-core NUMA scalability bottlenecks of global-queue MLFQ",
+          stem: "Analyse why a classical single-global-queue MLFQ degrades severely on modern multi-core NUMA systems. Which hardware-software bottleneck decompositions are accurate?",
+          options: {
+            A: "Every core invoking the scheduler contends for a single global Ready Queue lock, causing severe spinlock contention and lock cache-line bouncing as core count scales.",
+            B: "Frequent cross-core migration induced by a single global queue and periodic priority boosts invalidates warm per-core L1/L2 caches and triggers costly TLB misses/shootdowns.",
+            C: "Waking a process on a core belonging to a different NUMA socket forces remote memory accesses over inter-socket links, inflating memory latency even when the process is dispatched immediately.",
+            D: "A single global queue improves NUMA performance over per-core queues because sharing one lock guarantees strict L1 cache coherence across sockets."
+          }
+        }
+      ];
+
+      var OPTION_KEYS = ["A", "B", "C", "D"];
+      var examForm = document.getElementById("examForm");
+      var answeredCounter = document.getElementById("answeredCounter");
+      var exportBtn = document.getElementById("exportBtn");
+      var jsonOutputContainer = document.getElementById("jsonOutputContainer");
+      var jsonOutput = document.getElementById("jsonOutput");
+      var copyBtn = document.getElementById("copyBtn");
+      var statusMsg = document.getElementById("statusMsg");
+
+      /* Render all 50 questions using DOM nodes so angle brackets (<...>) render verbatim */
+      function renderQuestions() {
+        var fragment = document.createDocumentFragment();
+
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+
+          var article = document.createElement("article");
+          article.className = "question-block";
+
+          var meta = document.createElement("div");
+          meta.className = "question-meta";
+          meta.textContent = "Q" + q.number + " [" + q.format + "] | " + q.difficulty + " | Concept: " + q.concept;
+          article.appendChild(meta);
+
+          var stem = document.createElement("p");
+          stem.className = "question-stem";
+          stem.textContent = q.stem;
+          article.appendChild(stem);
+
+          var ul = document.createElement("ul");
+          ul.className = "options-list";
+
+          for (var j = 0; j < OPTION_KEYS.length; j++) {
+            var key = OPTION_KEYS[j];
+            var li = document.createElement("li");
+            li.className = "option-item";
+
+            var label = document.createElement("label");
+            label.className = "option-label";
+
+            var checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "option-checkbox";
+            checkbox.name = "q" + q.number;
+            checkbox.value = key;
+            checkbox.setAttribute("data-qnum", String(q.number));
+
+            var keySpan = document.createElement("span");
+            keySpan.className = "option-key";
+            keySpan.textContent = key + ".";
+
+            var textSpan = document.createElement("span");
+            textSpan.textContent = q.options[key];
+
+            label.appendChild(checkbox);
+            label.appendChild(keySpan);
+            label.appendChild(textSpan);
+            li.appendChild(label);
+            ul.appendChild(li);
+          }
+
+          article.appendChild(ul);
+          fragment.appendChild(article);
+        }
+
+        examForm.appendChild(fragment);
+      }
+
+      /* Collect current selections and compute answered count */
+      function collectResponses() {
+        var responses = [];
+        var answeredCount = 0;
+
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+          var checkboxes = examForm.querySelectorAll('input[name="q' + q.number + '"]:checked');
+          var selectedOptions = [];
+          var selectedTexts = [];
+
+          for (var j = 0; j < checkboxes.length; j++) {
+            var optKey = checkboxes[j].value;
+            selectedOptions.push(optKey);
+            selectedTexts.push(q.options[optKey]);
+          }
+
+          if (selectedOptions.length > 0) {
+            answeredCount++;
+          }
+
+          responses.push({
+            question_number: q.number,
+            format: q.format,
+            difficulty: q.difficulty,
+            concept: q.concept,
+            selected_options: selectedOptions,
+            selected_texts: selectedTexts
+          });
+        }
+
+        return {
+          answeredCount: answeredCount,
+          responses: responses
+        };
+      }
+
+      /* Update live plain-text counter */
+      function updateCounter() {
+        var data = collectResponses();
+        answeredCounter.textContent = "Questions Answered: " + data.answeredCount + " / " + QUESTIONS.length;
+      }
+
+      /* Export JSON file and populate fallback textarea */
+      function exportAnswers() {
+        var data = collectResponses();
+        var payload = {
+          exam_title: "CPU Scheduling — BT Level 4",
+          topic: "CPU Scheduling",
+          bt_level: "Level 4 — Analyse",
+          total_questions: QUESTIONS.length,
+          answered_count: data.answeredCount,
+          exported_at: new Date().toISOString(),
+          responses: data.responses
+        };
+
+        var jsonString = JSON.stringify(payload, null, 2);
+
+        /* Show formatted JSON in fallback textarea */
+        jsonOutput.value = jsonString;
+        jsonOutputContainer.classList.remove("hidden");
+        statusMsg.textContent = "JSON generated.";
+
+        /* Trigger file download */
+        try {
+          var blob = new Blob([jsonString], { type: "application/json;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = "cpu_scheduling_bt4_answers.json";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+          statusMsg.textContent = "Downloaded cpu_scheduling_bt4_answers.json.";
+        } catch (err) {
+          statusMsg.textContent = "Automatic download unavailable. Use Copy JSON below.";
+        }
+      }
+
+      /* Copy JSON fallback using document.execCommand('copy') */
+      function copyJson() {
+        jsonOutput.focus();
+        jsonOutput.select();
+        try {
+          var ok = document.execCommand("copy");
+          statusMsg.textContent = ok ? "JSON copied to clipboard." : "Press Ctrl+C / Cmd+C to copy.";
+        } catch (err) {
+          statusMsg.textContent = "Press Ctrl+C / Cmd+C to copy.";
+        }
+      }
+
+      /* Event bindings */
+      examForm.addEventListener("change", updateCounter);
+      exportBtn.addEventListener("click", exportAnswers);
+      copyBtn.addEventListener("click", copyJson);
+
+      /* Initialize sheet */
+      renderQuestions();
+      updateCounter();
+    })();
+  </script>
+</body>
+</html>

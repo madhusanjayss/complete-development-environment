@@ -1,0 +1,1658 @@
+{
+  "skill": "gemini-watermark-handling v1.0.0",
+  "method": "Localized feathered Gaussian blur (non-destructive, -map_metadata 0, originals untouched)",
+  "total_images": 110,
+  "synthid_note": "Localized blur treats visible bottom-right Gemini sparkle only; invisible SynthID/provenance markers remain unverified locally.",
+  "images": [
+    {
+      "file": "c01_001.webp",
+      "blurred_file": "c01_001.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "3576B4B872A7AD587EF83F6B880D28C66E914AF42685FBB45DD07D1AF777CAD8",
+      "blurred_size_bytes": 2913330
+    },
+    {
+      "file": "c01_002.webp",
+      "blurred_file": "c01_002.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "778AD64FD02E7E0F7CB1EFB5B8C3B6838A02CFCC6C5EEA8F8C72BAAD0B9A299A",
+      "blurred_size_bytes": 2609293
+    },
+    {
+      "file": "c01_003.webp",
+      "blurred_file": "c01_003.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "E7C1B0F53692698C0497F7F13F5A3F13E7CE5F91421ECA045689BA2DA00AC230",
+      "blurred_size_bytes": 2813267
+    },
+    {
+      "file": "c01_004.webp",
+      "blurred_file": "c01_004.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "969D659891AF598B640F3BCCB73E0EC74F7770B9887C7F36AA01913F653D7C27",
+      "blurred_size_bytes": 2676168
+    },
+    {
+      "file": "c01_005.webp",
+      "blurred_file": "c01_005.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "D697DE82A4B1835614F7336FEB522870D74BB4151CC1C9F6BE70FDDD9D3973CD",
+      "blurred_size_bytes": 2883948
+    },
+    {
+      "file": "c01_006.webp",
+      "blurred_file": "c01_006.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "9F58A0747C2ADCC90637E4A7AB558AC6E263134F4055D33EC45F83B6FEB7D262",
+      "blurred_size_bytes": 2735192
+    },
+    {
+      "file": "c01_007.webp",
+      "blurred_file": "c01_007.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "D8AD6AB66C23B032628E30D5452A847D1978AF80C62D956E748CF35D55B87FA3",
+      "blurred_size_bytes": 2999346
+    },
+    {
+      "file": "c01_008.webp",
+      "blurred_file": "c01_008.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "F22D03EE626FAEDD8F44239A03F4A3E4141DDCC276A9D18BC19D4C8DC70D2255",
+      "blurred_size_bytes": 3063689
+    },
+    {
+      "file": "c01_009.webp",
+      "blurred_file": "c01_009.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "A3D1A99DA8E680BA28BA89917693661D7442CCB1D9D575B48F63C36EF30BC5D5",
+      "blurred_size_bytes": 3161985
+    },
+    {
+      "file": "c01_010.webp",
+      "blurred_file": "c01_010.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "B9B4886FAC9A789B35513AED73A0745FD9F77771467E51D0E29FD91F15D24EB0",
+      "blurred_size_bytes": 2998131
+    },
+    {
+      "file": "c01_011.webp",
+      "blurred_file": "c01_011.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "983F744EE50DACE3B4CA2F9214BDAEF0B539B81BF5550DD8BF1CDBB24989ADAD",
+      "blurred_size_bytes": 2831409
+    },
+    {
+      "file": "c01_012.webp",
+      "blurred_file": "c01_012.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "C4B5E70BC5CD935826A02A8F96354232900B3504ACFF1323DDF73117375CADA6",
+      "blurred_size_bytes": 2683955
+    },
+    {
+      "file": "c01_013.webp",
+      "blurred_file": "c01_013.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "39D3BA2282D0D461A6DEF843C8E7EE3087144BD73ACB16574006DC5FB4B1649C",
+      "blurred_size_bytes": 2735499
+    },
+    {
+      "file": "c01_014.webp",
+      "blurred_file": "c01_014.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "9EA9148BFE2F9B967D8BCA9DF684B83CF6C873985BCBC2990A2231A08230BA6B",
+      "blurred_size_bytes": 2816548
+    },
+    {
+      "file": "c01_015.webp",
+      "blurred_file": "c01_015.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "A4035145E477587E53E2802ED54D7B06F5FEEBDA0FA2068A0D5CB6ABCE1CF4AE",
+      "blurred_size_bytes": 2821166
+    },
+    {
+      "file": "c01_016.webp",
+      "blurred_file": "c01_016.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "9C0FE0C1B99F5FF85C5C185F811C1EC2883F5A78D65E3605B9E3407B6EB4A28F",
+      "blurred_size_bytes": 2968554
+    },
+    {
+      "file": "c01_017.webp",
+      "blurred_file": "c01_017.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "2A29D851D6CC5B24A6992A7BBAAC4AA11377C8301700C253CA2F358465979029",
+      "blurred_size_bytes": 2859815
+    },
+    {
+      "file": "c01_018.webp",
+      "blurred_file": "c01_018.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "3641F12DFDF11EBB95478A36694AD31904A940D5318C73F0515F90E4E324F846",
+      "blurred_size_bytes": 2692362
+    },
+    {
+      "file": "c01_019.webp",
+      "blurred_file": "c01_019.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "B4B6ED6AF2842DF0B0CC578B5114193FEAE5B427B252BBAA6BCC202BBE6350CD",
+      "blurred_size_bytes": 3259505
+    },
+    {
+      "file": "c01_020.webp",
+      "blurred_file": "c01_020.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "1D1BE93B0EB5BC4282EF043B14F3FDB067341C2B8DE3B28DA7A8C8E73B0721BE",
+      "blurred_size_bytes": 3259714
+    },
+    {
+      "file": "c01_021.webp",
+      "blurred_file": "c01_021.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "C4E00807ADC009A814A5153D20DA4B8AC358323AD1E2D89B6FDDA2B813281018",
+      "blurred_size_bytes": 3354297
+    },
+    {
+      "file": "c01_022.webp",
+      "blurred_file": "c01_022.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "9F05D498668933B06E938C9A15E1514FD75E609A56CE5E77152CBABD249C731E",
+      "blurred_size_bytes": 3138613
+    },
+    {
+      "file": "c01_023.webp",
+      "blurred_file": "c01_023.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "A27613032C2D85655FCE2D5BED2DB3F5FB645E793663814366D606CCFC151705",
+      "blurred_size_bytes": 2784886
+    },
+    {
+      "file": "c01_024.webp",
+      "blurred_file": "c01_024.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "5E9486DBFB081A8983E6644A7D54B9927DD850C236212EA50A3603C5D53BD22B",
+      "blurred_size_bytes": 3023010
+    },
+    {
+      "file": "c01_025.webp",
+      "blurred_file": "c01_025.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "B333EEBC42EDB37AC23D1E6EC79C1BB782C05AF49FF51D923296DEA9298AB080",
+      "blurred_size_bytes": 2756004
+    },
+    {
+      "file": "c01_026.webp",
+      "blurred_file": "c01_026.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "B95C747FBE0F2EEDE82716C9CC899CE4FDB839F74FA2E70DAB56400FB6AD2201",
+      "blurred_size_bytes": 2843987
+    },
+    {
+      "file": "c01_027.webp",
+      "blurred_file": "c01_027.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "73BFCC69254CDC3814E075CBA61C05E12EC7BF9C057256CC4355E0F38BC425D3",
+      "blurred_size_bytes": 2478388
+    },
+    {
+      "file": "c01_028.webp",
+      "blurred_file": "c01_028.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "5A40965ED45AB63399C860B5B37A80E69A6E596A9146A2E5BD57A90398635DD5",
+      "blurred_size_bytes": 2639268
+    },
+    {
+      "file": "c01_029.webp",
+      "blurred_file": "c01_029.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "FE3A032F6C2654C3D8D487F1A822217B95898EE85F890772CC5DAF8ABFDE8CFC",
+      "blurred_size_bytes": 2559375
+    },
+    {
+      "file": "c01_030.webp",
+      "blurred_file": "c01_030.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "A2DA9A57006BB50B7ECC8D80A539EDEFF52359FBB221D23E9D3AC3E68D7017EB",
+      "blurred_size_bytes": 2532493
+    },
+    {
+      "file": "c01_031.webp",
+      "blurred_file": "c01_031.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "5F14541555DAD6F0B4A6881E919052001219050EEEBD983C94E742D48E54B742",
+      "blurred_size_bytes": 2962411
+    },
+    {
+      "file": "c01_032.webp",
+      "blurred_file": "c01_032.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "35D388D42099DCA0F6DF455E0EA98BDF37F5FC5272705B7F81E65E1B0F118822",
+      "blurred_size_bytes": 2867711
+    },
+    {
+      "file": "c01_033.webp",
+      "blurred_file": "c01_033.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "A2F9FDC9AF52C8BA5554DBC9418DB5028FA74C4672C4E2EF6CE572A535BA06C2",
+      "blurred_size_bytes": 2885864
+    },
+    {
+      "file": "c01_034.webp",
+      "blurred_file": "c01_034.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "AE4FA5A6CF14D1AA67DBE85D940B51D89423DCC2DBDB18014FB32ED21D222827",
+      "blurred_size_bytes": 2882586
+    },
+    {
+      "file": "c01_035.webp",
+      "blurred_file": "c01_035.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "08BD9863A42BD0DBE2957ADE3AE1CCAD6C8F8B9D1244E0C1E05F2BD0A710C17A",
+      "blurred_size_bytes": 3046870
+    },
+    {
+      "file": "c01_036.webp",
+      "blurred_file": "c01_036.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "9753C10C1692DE55DB57EF05F35C66DD9D6ECFD42318DD5377C9DAC0DC06A792",
+      "blurred_size_bytes": 2981034
+    },
+    {
+      "file": "c01_037.webp",
+      "blurred_file": "c01_037.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "8A477A611500A8AA19DDA1A80CD3C04BAEB37E4BBBFAC39F7F50774E63F1C1BB",
+      "blurred_size_bytes": 3145472
+    },
+    {
+      "file": "c01_038.webp",
+      "blurred_file": "c01_038.png",
+      "dims": "1600x900",
+      "region": {
+        "x": 1408,
+        "y": 708,
+        "w": 120,
+        "h": 120
+      },
+      "sigma": 22,
+      "feather_px": 18,
+      "original_sha256": "FFC093659D9531DB6BAEBB0688F07867BAFC8A37FC309C79A2B4D0D56C215BDE",
+      "blurred_size_bytes": 3099997
+    },
+    {
+      "file": "c01_039.webp",
+      "blurred_file": "c01_039.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "5DE8A5ADF350B8DA74778D258E66558AD28C6459A14DA9A8B16520A014348454",
+      "blurred_size_bytes": 1691867
+    },
+    {
+      "file": "c01_040.webp",
+      "blurred_file": "c01_040.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "DC3EBD4B7D69955B7E74DE1D436AE90893719B083C2E3C8B5DA1F49253BCFA09",
+      "blurred_size_bytes": 1751656
+    },
+    {
+      "file": "c01_041.webp",
+      "blurred_file": "c01_041.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "0DCCD70E7C4C5CCE42063EBCB1F5E194FF866CD09A72626A505B07AB2AC5B84A",
+      "blurred_size_bytes": 1540704
+    },
+    {
+      "file": "c01_042.webp",
+      "blurred_file": "c01_042.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "C1C3A005F5C03E2FAC77EA82CD7EEE4A0EC653046A985C95261A69C0F5112E65",
+      "blurred_size_bytes": 1667879
+    },
+    {
+      "file": "c01_043.webp",
+      "blurred_file": "c01_043.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "7A2D2BEE20CE936C708276F62DB5D11216260FF52D0D7BA56F1A7BD0FF0D8C24",
+      "blurred_size_bytes": 1512810
+    },
+    {
+      "file": "c01_044.webp",
+      "blurred_file": "c01_044.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "947A5C4C196EA49E90F4C94155015442559897477233A213F754ECB5E94CFB90",
+      "blurred_size_bytes": 1591070
+    },
+    {
+      "file": "c01_045.webp",
+      "blurred_file": "c01_045.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "7F86F4390CB8372054CD73AA96F6746895F09C22B0A65A157EEEEEFCBA5D2389",
+      "blurred_size_bytes": 1669148
+    },
+    {
+      "file": "c01_046.webp",
+      "blurred_file": "c01_046.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "E239296BB7097D4DE9670968EEBA3CA14D285B224AA2FDF699D1CE90E4E9F5EF",
+      "blurred_size_bytes": 1432205
+    },
+    {
+      "file": "c01_047.webp",
+      "blurred_file": "c01_047.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "CA598B5C49AFB8716C1A24E5C50911C7664C94B80E686DADD3518D050FAD4E60",
+      "blurred_size_bytes": 1512349
+    },
+    {
+      "file": "c01_048.webp",
+      "blurred_file": "c01_048.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "5008F14AAD7A5697489E2C93DF594AE00F56737F54EB3D85A3F140272A6A767F",
+      "blurred_size_bytes": 1426246
+    },
+    {
+      "file": "c01_049.webp",
+      "blurred_file": "c01_049.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "6A1DF452438AE4A2222C6DB29565AE2B671B9BAD6F3A8529D570686F866CC89D",
+      "blurred_size_bytes": 1466840
+    },
+    {
+      "file": "c01_050.webp",
+      "blurred_file": "c01_050.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "2534E2EC3AE3D9AFB6AF7F1BE4B9EB11AC1ED45CAEDC974E0CD15B53F3B08CD7",
+      "blurred_size_bytes": 1572548
+    },
+    {
+      "file": "c01_051.webp",
+      "blurred_file": "c01_051.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "E5E6C1A3DE8A7CD4A2F950D7253CD92AFA282D0F586040E54EF125F5A27BC78D",
+      "blurred_size_bytes": 1838461
+    },
+    {
+      "file": "c01_052.webp",
+      "blurred_file": "c01_052.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "EE74A138808C2129B302E83036CAB8ABD056B594B1822DA9C42A45ABF286A895",
+      "blurred_size_bytes": 1818748
+    },
+    {
+      "file": "c01_053.webp",
+      "blurred_file": "c01_053.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "ECE5B6798426D195149E2BC551BCBBF71386F284DBD1F3B9FC15E1B3DAD4EF15",
+      "blurred_size_bytes": 1950755
+    },
+    {
+      "file": "c01_054.webp",
+      "blurred_file": "c01_054.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "143E277BCA092E7E0CA95260A3D83D3587A824F8F7B5A85CAD1860EB04A0C527",
+      "blurred_size_bytes": 1778207
+    },
+    {
+      "file": "c01_055.webp",
+      "blurred_file": "c01_055.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "40F1727FDCD97A00FEFFFA6815F8CC1678B44BE6A105FBAE60271D064302D35E",
+      "blurred_size_bytes": 1710040
+    },
+    {
+      "file": "c01_056.webp",
+      "blurred_file": "c01_056.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "63807BB6A7BE6E616EBCF40C4CED50298D1F578F51476556DCC26A87EABB7513",
+      "blurred_size_bytes": 1763836
+    },
+    {
+      "file": "c01_057.webp",
+      "blurred_file": "c01_057.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "71B10340EE92ADAA372F194C71E9F8FD7D5D8C162A56988790DD9641E1F52B06",
+      "blurred_size_bytes": 1792977
+    },
+    {
+      "file": "c01_058.webp",
+      "blurred_file": "c01_058.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "292B04846A1359A8F054E3D3D94243134ABB4BB8C094E483D5FB8A633A8CE48C",
+      "blurred_size_bytes": 1900095
+    },
+    {
+      "file": "c01_059.webp",
+      "blurred_file": "c01_059.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "04950D79BF40EB3804732C9DC7BD724397632F09B22D41D6CA829C5AF99D0E63",
+      "blurred_size_bytes": 2150903
+    },
+    {
+      "file": "c01_060.webp",
+      "blurred_file": "c01_060.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "D6EA3ACF6B3470309AF113975EA868E702536F2704E7E2FDCF599762C1D75639",
+      "blurred_size_bytes": 2209616
+    },
+    {
+      "file": "c01_061.webp",
+      "blurred_file": "c01_061.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "BC72DBFEAAFC0722BE9B26F9F197978B5F95F1F0BE5403B0DC01BD02A8C5F24E",
+      "blurred_size_bytes": 2257904
+    },
+    {
+      "file": "c01_062.webp",
+      "blurred_file": "c01_062.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "C2D776409F7C64F9108721DB4B6CC595BAA8539128CD62AC1B8F9FAFA47099B2",
+      "blurred_size_bytes": 2190622
+    },
+    {
+      "file": "c01_063.webp",
+      "blurred_file": "c01_063.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "232DDCE88175BBC2CD745A34ADE2856AC48FED6182ECAB4A5B38834EAAA5ACE3",
+      "blurred_size_bytes": 2366486
+    },
+    {
+      "file": "c01_064.webp",
+      "blurred_file": "c01_064.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "FD8A3EB50FC5F9C36F6EA789562F647571CF96418C19F55201D0DABC6C4E3362",
+      "blurred_size_bytes": 2195972
+    },
+    {
+      "file": "c01_065.webp",
+      "blurred_file": "c01_065.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "732669D3D09E0BD7582B889579FB2DDBFC3CB772F8AE1D38F5790BF40DE84E40",
+      "blurred_size_bytes": 1994306
+    },
+    {
+      "file": "c01_066.webp",
+      "blurred_file": "c01_066.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "E3DC704D763CA4A0973740F1E5FFFE22B00CF5BCB84BFCE0D68C68A63238C01B",
+      "blurred_size_bytes": 2310113
+    },
+    {
+      "file": "c01_067.webp",
+      "blurred_file": "c01_067.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "ACDBF7BA5C5819A05DDF9864B2518149E1BAA2A62672E0A207EC163072CE738A",
+      "blurred_size_bytes": 1437863
+    },
+    {
+      "file": "c01_068.webp",
+      "blurred_file": "c01_068.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "58B1D1247CA4B00BF82B6B0C4E7C06F05BEBB7388CC7937E2A6C29840922FDED",
+      "blurred_size_bytes": 1548109
+    },
+    {
+      "file": "c01_069.webp",
+      "blurred_file": "c01_069.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "B0FD3B63501DDBF059524985C6781AE2E207E9B16FD6D1C69681BC129E9043BF",
+      "blurred_size_bytes": 1444320
+    },
+    {
+      "file": "c01_070.webp",
+      "blurred_file": "c01_070.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "3B4D84BB46AB143E7F596400A9ED3E6678E30930E95C0D1E439C9E2B66F68FC6",
+      "blurred_size_bytes": 1500353
+    },
+    {
+      "file": "c01_071.webp",
+      "blurred_file": "c01_071.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "0FA4431AD806ECF8C32CF20D6569935A1A96B64EF90325610C811915A217B1F7",
+      "blurred_size_bytes": 1651224
+    },
+    {
+      "file": "c01_072.webp",
+      "blurred_file": "c01_072.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "297160C9F3988D95AE15A3A58CF9C1C8DE64F0DE8EF3265C38609B9D6387992F",
+      "blurred_size_bytes": 1575029
+    },
+    {
+      "file": "c01_073.webp",
+      "blurred_file": "c01_073.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "9C5C34E142D816B1E562A4FEC77242B1CA55F28ECE58351E1263BB8A8EDDF733",
+      "blurred_size_bytes": 1857414
+    },
+    {
+      "file": "c01_074.webp",
+      "blurred_file": "c01_074.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "48205BF494F337BFDD3CFE80E2047870B53E8969A84138D37B3F35899565171A",
+      "blurred_size_bytes": 1740508
+    },
+    {
+      "file": "c01_075.webp",
+      "blurred_file": "c01_075.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "7761D4001A87B2A1495D91190E285D709C5B2EFC33C1F2F169E41625A1C38F39",
+      "blurred_size_bytes": 1284755
+    },
+    {
+      "file": "c01_076.webp",
+      "blurred_file": "c01_076.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "BDBE4C132EB4EF92AF1788F46326DF3F88EFCD73E7BF0232A18F70E3DD7DADB6",
+      "blurred_size_bytes": 1276055
+    },
+    {
+      "file": "c01_077.webp",
+      "blurred_file": "c01_077.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "A2CADC05C81ABB7AD04206EC21B417EF38050265B3E785CE38D76D38C4DF1D44",
+      "blurred_size_bytes": 1290383
+    },
+    {
+      "file": "c01_078.webp",
+      "blurred_file": "c01_078.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "2D19D5B8931EEB8C01AC52F530344FDBF0371AFB9D6AEB1CB814CD181B9D0F40",
+      "blurred_size_bytes": 1022144
+    },
+    {
+      "file": "c01_079.webp",
+      "blurred_file": "c01_079.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "37585A9DFDCEC881874B1056799AD5FFD4970C2C4F6D1A6639F1F94F56087B02",
+      "blurred_size_bytes": 1710126
+    },
+    {
+      "file": "c01_080.webp",
+      "blurred_file": "c01_080.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "17AF3D84DA3AC348F9EBEF5B04416069BF1F7E6923837603C5798864C67BFB1A",
+      "blurred_size_bytes": 1883975
+    },
+    {
+      "file": "c01_081.webp",
+      "blurred_file": "c01_081.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "538BA527826505A988A7A72DCE09A520896F04A0CCFCAE2BA780D4A82736F1DF",
+      "blurred_size_bytes": 1818188
+    },
+    {
+      "file": "c01_082.webp",
+      "blurred_file": "c01_082.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "483CC78CF02211792162F17ADF445EB46F99CA67684821590A73CE2411196CBB",
+      "blurred_size_bytes": 1950064
+    },
+    {
+      "file": "c01_p10_083.webp",
+      "blurred_file": "c01_p10_083.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "D1556F233F77C08CE5BA06BDC570B5626DA245D769263EAB5A60B85CC20E42E6",
+      "blurred_size_bytes": 1000798
+    },
+    {
+      "file": "c01_p11_084.webp",
+      "blurred_file": "c01_p11_084.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "6B53D014993A60A295F7A12A676060866608D5E78DC7E981005F456A90EC3910",
+      "blurred_size_bytes": 881725
+    },
+    {
+      "file": "c01_p11_085.webp",
+      "blurred_file": "c01_p11_085.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "4D0CF32070AEF476688EB23AA30B6CC1A0538128EDCFF7311048440CA2494C5E",
+      "blurred_size_bytes": 756574
+    },
+    {
+      "file": "c01_p11_086.webp",
+      "blurred_file": "c01_p11_086.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "35AA75D9CB2F35A49DC3DD9F61697E8C164AA505C796099DB21606E697C89C1C",
+      "blurred_size_bytes": 851037
+    },
+    {
+      "file": "c01_p12_087.webp",
+      "blurred_file": "c01_p12_087.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "71C4900DD4876F45C756EC4F333C41A9F8954C5A42BBD106F8B5EFB406359045",
+      "blurred_size_bytes": 1518992
+    },
+    {
+      "file": "c01_p12_088.webp",
+      "blurred_file": "c01_p12_088.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "66947FA64FDBF4413FEB27D8FA6FD89981317315D0BE2F0473C3034D7628ADD5",
+      "blurred_size_bytes": 1576656
+    },
+    {
+      "file": "c01_p12_089.webp",
+      "blurred_file": "c01_p12_089.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "0E4552D9A258CF6C660AF5C2BFE3B9B43E850258D7A75943BEB566C4F1ADB3F2",
+      "blurred_size_bytes": 1512267
+    },
+    {
+      "file": "c01_p12_090.webp",
+      "blurred_file": "c01_p12_090.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "E6C76F27EA1B0EA79EC409FA61F582A0554362B9C58111FC01091DFB41CB1AAA",
+      "blurred_size_bytes": 1545054
+    },
+    {
+      "file": "c01_p12_091.webp",
+      "blurred_file": "c01_p12_091.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "03F3EB29170826A4AEA98B8167CC4DD8DB85C7A8BE4D3E7F1D605BD4C5500010",
+      "blurred_size_bytes": 1385674
+    },
+    {
+      "file": "c01_p12_092.webp",
+      "blurred_file": "c01_p12_092.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "634C2C54DE05B3C016D80BDC132CFDA63089F374F45B6CF5A0B093AF09E35F18",
+      "blurred_size_bytes": 1441796
+    },
+    {
+      "file": "c01_p12_093.webp",
+      "blurred_file": "c01_p12_093.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "FFCD4C90D9053C0C80A85CE72AF25039A4DC79C5B92C3AD866EB01619AE2815A",
+      "blurred_size_bytes": 1581441
+    },
+    {
+      "file": "c01_p12_094.webp",
+      "blurred_file": "c01_p12_094.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "F6527732A41D41B100F8E02B2F272B1871ECCCF0683E25A1C57A1982DFD02BCD",
+      "blurred_size_bytes": 1408065
+    },
+    {
+      "file": "c01_p13_095.webp",
+      "blurred_file": "c01_p13_095.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "09528CE27A45AA8AEC99E16FD4F3FFA3AA5108BEB287479B65F1858B15EF25DD",
+      "blurred_size_bytes": 1804836
+    },
+    {
+      "file": "c01_p13_096.webp",
+      "blurred_file": "c01_p13_096.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "BA9884301FE292D1F5CCC51A83D5B2E823B22C060DC0BBD8EA55DD3B49193C65",
+      "blurred_size_bytes": 1824944
+    },
+    {
+      "file": "c01_p14_097.webp",
+      "blurred_file": "c01_p14_097.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "606B80C9B1C518D5354CD151D7557FCE279B910AD0DCA280DC5CAE5C5E353D4E",
+      "blurred_size_bytes": 1771155
+    },
+    {
+      "file": "c01_p14_098.webp",
+      "blurred_file": "c01_p14_098.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "C5CBCAE639FC958507173CD6C1C251FAE0E052E492EFD06EB3017D12A70F1435",
+      "blurred_size_bytes": 1724549
+    },
+    {
+      "file": "c01_p15_099.webp",
+      "blurred_file": "c01_p15_099.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "E2238B2B0D83793D2033E2DC92A1D785A9964C0A6D9D9A307D5AA096A07C04C0",
+      "blurred_size_bytes": 1725640
+    },
+    {
+      "file": "c01_p15_100.webp",
+      "blurred_file": "c01_p15_100.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "B80D0C8BC9EFB37967EE3B2C7E9B2CF19E942FEB8333A18C6AA3CF65773AA97F",
+      "blurred_size_bytes": 1606195
+    },
+    {
+      "file": "c01_p15_101.webp",
+      "blurred_file": "c01_p15_101.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "8532432272922BFCEA826F763CFCB4A41E30D10DBB5836D8E26975D04DB9AE57",
+      "blurred_size_bytes": 1620548
+    },
+    {
+      "file": "c01_p15_102.webp",
+      "blurred_file": "c01_p15_102.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "FE29C3540854A189FC2216ED6BEECA0C6DCB58270A48D933D561511AD94D6498",
+      "blurred_size_bytes": 1508532
+    },
+    {
+      "file": "c01_p16_103.webp",
+      "blurred_file": "c01_p16_103.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "B28AE3ACA76EF74FD5F7527DC7B7B98A61AD685D04DCBA0E45B0D40E16CD0555",
+      "blurred_size_bytes": 1464808
+    },
+    {
+      "file": "c01_p16_104.webp",
+      "blurred_file": "c01_p16_104.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "F6B1342767F0F61DE29B264AEABDEF34B9BE041516683D751195B67FC84CB4CA",
+      "blurred_size_bytes": 1468142
+    },
+    {
+      "file": "c01_p16_105.webp",
+      "blurred_file": "c01_p16_105.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "C3FDF673501494B02AE28C936F8C52C2869AD1725ABB05F721C119E1728187A4",
+      "blurred_size_bytes": 1633268
+    },
+    {
+      "file": "c01_p16_106.webp",
+      "blurred_file": "c01_p16_106.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "D0716E91A46F6A860D11DBADDA96DD070927F928BFFAB9282FE904991235D867",
+      "blurred_size_bytes": 1635880
+    },
+    {
+      "file": "c01_p16_107.webp",
+      "blurred_file": "c01_p16_107.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "4CC2CE79260661BF340BC27E1E8122A9101F2DF942CEAED9ADE26ACD3EAF9E8F",
+      "blurred_size_bytes": 1859450
+    },
+    {
+      "file": "c01_p16_108.webp",
+      "blurred_file": "c01_p16_108.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "310C5FBDC2B14D4883868CFCA74482647C34C1162EC18F3D222695F587DBA104",
+      "blurred_size_bytes": 1693642
+    },
+    {
+      "file": "c01_p16_109.webp",
+      "blurred_file": "c01_p16_109.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "AD8478BB0842D390F80E5210696E93C7FE796A87785ACEA3C7D50A3493941F96",
+      "blurred_size_bytes": 1770095
+    },
+    {
+      "file": "c01_p16_110.webp",
+      "blurred_file": "c01_p16_110.png",
+      "dims": "1376x768",
+      "region": {
+        "x": 1211,
+        "y": 604,
+        "w": 103,
+        "h": 102
+      },
+      "sigma": 18,
+      "feather_px": 15,
+      "original_sha256": "3C90F22344C0B4917F1D0112E377A6A8637C41DD065775671CC475788A95A0AB",
+      "blurred_size_bytes": 1731919
+    }
+  ]
+}

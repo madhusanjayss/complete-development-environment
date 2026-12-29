@@ -1,0 +1,75 @@
+{
+  "verified_date": "2026-12-29",
+  "source": "Live YouTube channel Videos tab (Popular sort) verified via built-in browser subagent",
+  "channel": {
+    "name": "How Money Works",
+    "handle": "@HowMoneyWorks",
+    "url": "https://www.youtube.com/@howmoneyworks",
+    "videos_tab_url": "https://www.youtube.com/@howmoneyworks/videos",
+    "subscribers_displayed": "1.78M",
+    "total_videos_displayed": 338,
+    "monthly_views_30d_est": "7.50M - 8.62M (VidIQ/Viewstats Dec 2026)"
+  },
+  "top_5_videos": [
+    {
+      "rank": 1,
+      "title": "Your Job Achieves Nothing... (probably)",
+      "url": "https://www.youtube.com/watch?v=uK3OBAxCi6k",
+      "views_displayed": "6.1M",
+      "duration": "10:11",
+      "upload_age": "5 yr ago",
+      "topic": "Corporate bureaucracy & David Graeber's 'bullshit jobs' thesis",
+      "category": "Economics & Labor Culture",
+      "thumbnail_style": "Overhead commuter crowd photo; large bold white uppercase text w/ thick black outline ('THE RISE OF BULLS**T JOBS'); green circular '$?' badge top-right",
+      "storytelling_format": "Personal anxiety hook -> sociological thesis -> corporate incentive breakdown -> wry conclusion"
+    },
+    {
+      "rank": 2,
+      "title": "How The Wolf of Wall Street Scam Actually Worked",
+      "url": "https://www.youtube.com/watch?v=bVM76YxNPjQ",
+      "views_displayed": "4.8M",
+      "duration": "10:10",
+      "upload_age": "5 yr ago",
+      "topic": "Pump-and-dump financial fraud mechanics (Stratton Oakmont)",
+      "category": "Financial Crime & Markets",
+      "thumbnail_style": "Pop-culture film still over dark slate-green network diagram icons; bold white outlined text ('BEHIND THE SCHEMES')",
+      "storytelling_format": "Pop-culture anchor -> mechanical breakdown of financial loophole -> escalation -> collapse"
+    },
+    {
+      "rank": 3,
+      "title": "If Nobody Can Afford A Home... Who's Going To Buy Them?",
+      "url": "https://www.youtube.com/watch?v=1zjcZ661ups",
+      "views_displayed": "4.0M",
+      "duration": "11:36",
+      "upload_age": "3 yr ago",
+      "topic": "Housing affordability crisis & institutional buyers",
+      "category": "Macroeconomics & Real Estate",
+      "thumbnail_style": "Aerial suburban roofs photo; centered bold white outlined text ('WHAT IS THE REAL ESTATE END GAME?')",
+      "storytelling_format": "Paradox question -> supply/demand + interest rate math -> institutional incentive reveal -> long-term scenario"
+    },
+    {
+      "rank": 4,
+      "title": "The (Overdue) Collapse Of Short Term Rentals",
+      "url": "https://www.youtube.com/watch?v=vT6qh72wCZk",
+      "views_displayed": "3.9M",
+      "duration": "13:20",
+      "upload_age": "3 yr ago",
+      "topic": "Airbnb saturation, fee inflation & host economics",
+      "category": "Business Models & Consumer Econ",
+      "thumbnail_style": "Street-level apartments photo; coral-red Airbnb outline logo above bold coral-red lowercase 'airbnbust'",
+      "storytelling_format": "Consumer frustration hook -> unit-economics reversal -> supply glut -> market correction"
+    },
+    {
+      "rank": 5,
+      "title": "Here's Why You Want A Really Boring Job",
+      "url": "https://www.youtube.com/watch?v=4hiVQf9MPzg",
+      "views_displayed": "3.9M",
+      "duration": "10:28",
+      "upload_age": "4 yr ago",
+      "topic": "Risk-adjusted career economics & hidden-gem industries",
+      "category": "Personal Finance & Career Economics",
+      "thumbnail_style": "Man sleeping in gray suit chair w/ monitor; bold white outlined text ('A BORING JOB IS A DREAM JOB')",
+      "storytelling_format": "Contrarian career claim -> hype vs cashflow comparison -> hidden-margin industry examples"
+    }
+  ]
+}

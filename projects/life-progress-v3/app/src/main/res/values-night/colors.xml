@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live Timer Notification Palette (Dark shade) -->
+    <color name="notif_timer_title">#FFF2F5EC</color>
+    <color name="notif_flow_running_high">#FFCCFF66</color>
+    <color name="notif_flow_running_mid">#B8CCFF66</color>
+    <color name="notif_flow_running_low">#73CCFF66</color>
+    <color name="notif_flow_paused">#FF9AA391</color>
+
+    <!-- Productive (Green) Accent -->
+    <color name="notif_productive_accent">#FF22C55E</color>
+    <color name="notif_productive_high">#FF4ADE80</color>
+    <color name="notif_productive_mid">#B84ADE80</color>
+    <color name="notif_productive_low">#734ADE80</color>
+
+    <!-- Social Media (Red) Accent -->
+    <color name="notif_social_accent">#FFEF4444</color>
+    <color name="notif_social_high">#FFF87171</color>
+    <color name="notif_social_mid">#B8F87171</color>
+    <color name="notif_social_low">#73F87171</color>
+
+    <color name="notif_pause_btn_bg">#FFCCFF66</color>
+    <color name="notif_pause_btn_text">#FF12160D</color>
+    <color name="notif_pause_productive_bg">#FF22C55E</color>
+    <color name="notif_pause_productive_text">#FF072212</color>
+    <color name="notif_pause_social_bg">#FFEF4444</color>
+    <color name="notif_pause_social_text">#FFFFFFFF</color>
+    <color name="notif_resume_btn_bg">#FF2B3224</color>
+    <color name="notif_resume_btn_text">#FFCCFF66</color>
+</resources>

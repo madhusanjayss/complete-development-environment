@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0B1120; color: #F8FAFC;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  .photo-bg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover;
+    transform: scale(1.02);
+  }
+  /* Subtle watermark corner mask in far bottom-right (keeps Flow framing clean & balanced) */
+  .scrim-cinema {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7,11,20,0.68) 0%, rgba(7,11,20,0.12) 28%, rgba(7,11,20,0.10) 62%, rgba(7,11,20,0.88) 100%);
+  }
+  .scrim-data {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(7,11,20,0.86) 0%, rgba(11,17,32,0.78) 55%, rgba(7,11,20,0.88) 100%);
+    backdrop-filter: blur(2px);
+  }
+  .frame {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 52px 80px 88px 80px;
+    display: flex; flex-direction: column;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 1px solid rgba(248,250,252,0.18);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 14px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 20px; letter-spacing: 2.5px; color: #F59E0B; font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.75);
+  }
+  .brand-mark { width: 15px; height: 15px; background: #F59E0B; border-radius: 3px; }
+  .pill {
+    font-family: Consolas, monospace; font-size: 17px; letter-spacing: 1.5px;
+    padding: 8px 18px; border-radius: 999px;
+    border: 1.5px solid rgba(56,189,248,0.65);
+    background: rgba(7,11,20,0.68); color: #7DD3FC; font-weight: 700;
+  }
+  .pill-amber { border-color: rgba(245,158,11,0.75); color: #FCD34D; }
+  .lower-third {
+    margin-top: auto; max-width: 1320px;
+    border-left: 5px solid #F59E0B; padding: 10px 0 10px 28px;
+    text-shadow: 0 3px 18px rgba(0,0,0,0.88);
+  }
+  .lower-third .k { font-family: Consolas, monospace; font-size: 20px; letter-spacing: 2.5px; color: #38BDF8; font-weight: 700; }
+  .lower-third .h { font-size: 52px; font-weight: 800; line-height: 1.08; margin-top: 6px; }
+  .lower-third .p { font-size: 26px; color: #E2E8F0; line-height: 1.35; margin-top: 8px; }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .kicker { font-family: Consolas, monospace; font-size: 20px; letter-spacing: 3px; color: #38BDF8; font-weight: 700; text-transform: uppercase; }
+  h1.hero { font-size: 72px; line-height: 1.06; font-weight: 800; letter-spacing: -1.5px; max-width: 1520px; text-shadow: 0 4px 20px rgba(0,0,0,0.7); }
+  h1.title { font-size: 54px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; text-shadow: 0 4px 18px rgba(0,0,0,0.65); }
+  .amber { color: #F59E0B; } .cyan { color: #38BDF8; } .muted { color: #CBD5E1; } .green { color: #34D399; } .red { color: #F87171; }
+  .sub { font-size: 29px; line-height: 1.38; color: #E2E8F0; max-width: 1460px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; }
+  .card {
+    background: rgba(11,17,32,0.82);
+    border: 1.5px solid rgba(148,163,184,0.32);
+    border-radius: 16px; padding: 30px 34px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  }
+  .card-amber { border-color: rgba(245,158,11,0.65); background: rgba(17,18,22,0.82); }
+  .card-cyan { border-color: rgba(56,189,248,0.65); background: rgba(10,20,34,0.82); }
+  .card-red { border-color: rgba(248,113,113,0.6); background: rgba(24,14,18,0.84); }
+  .card h3 { font-size: 27px; margin-bottom: 12px; font-weight: 700; }
+  .big-num { font-family: Consolas, monospace; font-size: 66px; font-weight: 800; line-height: 1; }
+  .stat-label { font-size: 21px; color: #CBD5E1; margin-top: 10px; line-height: 1.35; }
+  .footer {
+    position: absolute; bottom: 28px; left: 80px; right: 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: Consolas, monospace; font-size: 16px; color: #CBD5E1; letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+  }
+  .progress-track { width: 320px; height: 6px; background: rgba(248,250,252,0.22); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #38BDF8); }
+</style></head><body>
+    <img class="photo-bg" src="file:///C:/Users/Madhu%20Sanjay/.gemini/antigravity/scratch/YouTube_Audit/Channels/Ch01_The_Bottleneck_Ledger/Ep01_Invisible_Glass_Monopoly/assets/flow_images/flow_05_gpu_thermal.png">
+    <div class="scrim-data"></div>
+    <div class="frame">
+      <div class="topbar">
+        <div class="brand"><div class="brand-mark"></div>THE BOTTLENECK LEDGER &middot; CH 03 / 10</div>
+        <div class="pill pill-amber">DUAL-VIEW CTE DIAGRAM</div>
+      </div>
+      <div class="main">
+      <div class="kicker">THERMAL EXPANSION MISMATCH (CTE)</div>
+      <h1 class="title">The Warpage Trap Under <span class="amber">Reflow Heat</span></h1>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="card card-red">
+          <h3 class="red">&#10007; Without T-Glass (Standard E-Glass)</h3>
+          <svg viewBox="0 0 760 320" style="width:100%;height:320px;">
+            <text x="20" y="34" fill="#CBD5E1" font-family="Consolas" font-size="20">SILICON EXPANDS SLOWLY · RESIN &amp; COPPER FAST</text>
+            <path d="M90 124 Q380 189 670 124" fill="none" stroke="#94A3B8" stroke-width="28"/>
+            <text x="380" y="102" text-anchor="middle" fill="#F8FAFC" font-size="20" font-weight="800">SILICON DIE + HBM</text>
+            <path d="M55 190 Q380 285 705 190" fill="none" stroke="#F87171" stroke-width="46"/>
+            <text x="380" y="244" text-anchor="middle" fill="#0B1120" font-size="20" font-weight="800">WARPED SUBSTRATE CORE</text>
+            <circle cx="150" cy="172" r="14" fill="none" stroke="#FCA5A5" stroke-width="4"/>
+            <circle cx="610" cy="172" r="14" fill="none" stroke="#FCA5A5" stroke-width="4"/>
+            <text x="380" y="306" text-anchor="middle" fill="#FCA5A5" font-size="22" font-weight="700">SOLDER JOINT STRESS &amp; MICRO-CRACKS</text>
+          </svg>
+        </div>
+        <div class="card card-cyan">
+          <h3 class="cyan">&#10003; With Nittobo T-Glass Core</h3>
+          <svg viewBox="0 0 760 320" style="width:100%;height:320px;">
+            <text x="20" y="34" fill="#7DD3FC" font-family="Consolas" font-size="20">LOW-CTE GLASS REBAR PINS PACKAGE FLAT</text>
+            <rect x="90" y="110" width="580" height="32" rx="4" fill="#CBD5E1"/>
+            <text x="380" y="133" text-anchor="middle" fill="#0B1120" font-size="18" font-weight="800">SILICON DIE + HBM STACKS</text>
+            <g fill="#F59E0B"><rect x="130" y="146" width="18" height="22"/><rect x="210" y="146" width="18" height="22"/><rect x="290" y="146" width="18" height="22"/><rect x="370" y="146" width="18" height="22"/><rect x="450" y="146" width="18" height="22"/><rect x="530" y="146" width="18" height="22"/><rect x="610" y="146" width="18" height="22"/></g>
+            <rect x="55" y="172" width="650" height="64" rx="6" fill="#1E3A5F" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="70" y1="204" x2="690" y2="204" stroke="#F59E0B" stroke-width="10" stroke-dasharray="18 10"/>
+            <text x="380" y="266" text-anchor="middle" fill="#FDE68A" font-size="20" font-weight="700">T-GLASS WOVEN REINFORCEMENT SHEET</text>
+            <text x="380" y="306" text-anchor="middle" fill="#34D399" font-size="22" font-weight="700">DIMENSIONALLY STABLE · HIGH YIELD</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="footer">
+      <span>SOURCE: Materials Physics · ABF / Multi-Chip AI Packaging</span>
+      <div style="display:flex;align-items:center;gap:14px;"><span>EP 01</span><div class="progress-track"><div class="progress-fill" style="width:33%"></div></div></div>
+    </div>
+  </body></html>

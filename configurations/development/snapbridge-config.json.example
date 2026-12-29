@@ -1,0 +1,14 @@
+﻿{
+  "pc_id": "<GENERATED_UUID_ON_INSTALL>",
+  "pc_name": "<YOUR_PC_NAME>",
+  "port": 52525,
+  "auto_start_windows": false,
+  "auto_start_receiver": true,
+  "notify_on_screenshot": true,
+  "notify_on_pairing": true,
+  "tls_enabled": false,
+  "max_upload_mb": 50,
+  "theme": "dark",
+  "minimize_to_tray": true,
+  "auto_approve_pairing": false
+}

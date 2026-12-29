@@ -1,0 +1,63 @@
+{
+  "project": "ipc-models-explained",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "postHoldMs": 1800,
+      "text": "What you see in a terminal looks like one command, but it's actually three separate programs running side by side. First, cat reads the log file. Then those pipe bars forward raw bytes into grep, which filters errors and streams the matching lines into wc. How do three isolated programs cooperate like this? Today we'll explore inter-process communication."
+    },
+    {
+      "id": "s02-isolation",
+      "postHoldMs": 1900,
+      "text": "First, let's fix a common assumption. A process is more than just executable code loaded into memory. It also owns a heap, a stack, and saved CPU register state. Thus, a process is not just a program. It's the entire isolated context around it. One crashing process cannot accidentally touch or corrupt another."
+    },
+    {
+      "id": "s03-taxonomy",
+      "postHoldMs": 1800,
+      "text": "This isolation, however, introduces a significant drawback. Operating systems classify running processes as either independent or cooperating. Independent processes never affect one another. Cooperating processes share data for three huge payoffs: information sharing, modularity, and computation speedup. Notice that in all three cases, they hit the exact same wall. They need IPC."
+    },
+    {
+      "id": "s04-naive-fail",
+      "postHoldMs": 1800,
+      "text": "Wait. Why can't process A simply read a pointer inside process B's memory? Remember the baseline rule: the operating system and MMU guard every memory access. If process A attempts that shortcut directly, the OS immediately interrupts and terminates process A with a segmentation fault. So cooperation requires an official, OS-approved channel."
+    },
+    {
+      "id": "s05-two-models",
+      "postHoldMs": 1800,
+      "text": "There are two fundamental models of inter-process communication: shared memory and message passing. Shared memory maps one common slice of physical RAM into both processes. Message passing keeps memory strictly separate and routes explicit packets through the kernel. Keep both icons in mind."
+    },
+    {
+      "id": "s06-shared-mem",
+      "postHoldMs": 2000,
+      "text": "Let's start with shared memory. As the name suggests, processes share one physical region. Slide the logical view left to see physical RAM. First, process A asks the kernel to create and map a frame. Next, process B attaches to that exact same frame. Here's the important detail. Once mapped, the kernel steps out completely. Direct reads and writes bypass the OS."
+    },
+    {
+      "id": "s07-shm-pitfall",
+      "postHoldMs": 2200,
+      "text": "Wait—once the OS grants that region, it no longer manages what the processes put inside it. Flatten that vertical block into raw bytes. Shared memory has zero built-in types. Suppose process A writes the letters A and B. If process B reads those exact four bytes as a little-endian integer, it sees sixteen thousand nine hundred sixty-one instead. Concurrent writes also race, so you need agreed formats and locks."
+    },
+    {
+      "id": "s08-msg-passing",
+      "postHoldMs": 2000,
+      "text": "Now let's examine message passing. Here, A and B never overlap in memory. Notice the logical path runs straight through the kernel. What's actually happening? Picture process A politely asking the OS: I need to send M1 to B, but I cannot touch B's memory, so please handle this for me. The kernel copies M1 into its FIFO queue, buffers M2 behind it, and finally copies M1 out when B calls receive."
+    },
+    {
+      "id": "s09-mp-variants",
+      "postHoldMs": 1800,
+      "text": "Some of these concepts may sound familiar. Message passing can be direct, naming process B, or indirect through a shared mailbox. Modern kernels typically rename that mailbox a port, letting many senders share one endpoint. Transfers can also be blocking, pausing until received, or non-blocking, keeping execution moving. On Linux and POSIX, you meet these as pipes, FIFOs, message queues, and sockets."
+    },
+    {
+      "id": "s10-real-world",
+      "postHoldMs": 1900,
+      "text": "Okay, but are there popular programs using these models? Look inside a modern web browser. It isn't one giant process—each tab runs sandboxed, sending control messages over IPC pipes while sharing pixel buffers via shared memory. And once processes live on separate computers, shared physical RAM disappears entirely. That's why message passing through network sockets powers APIs, microservices, and the whole internet."
+    },
+    {
+      "id": "s11-proof",
+      "postHoldMs": 2800,
+      "text": "Unfortunately, message passing does have a cost. Comparing three exchanges side by side makes it obvious. Shared memory pays just two setup system calls once—then every read and write bypasses the OS entirely. Message passing crosses the kernel and copies data on every single transfer. Just to clarify, I'm not saying message passing is slow—shared memory is simply faster. In ninety-nine percent of cases, message passing is more than enough. Pick wisely."
+    }
+  ]
+}
